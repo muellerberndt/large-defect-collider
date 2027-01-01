@@ -1,0 +1,204 @@
+[
+  {
+    "id": "missing-triple",
+    "title": "Can a perfect decay curve miss a three-window reading?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/fc0e08725142eb53974bb4e110a7abcaebf1580b/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/lattice/CONTROL.md",
+    "preparation": "On the bounded Level 202 patch, weight 16 funding recipes to test a fit. Read both six-window excerpts from each run.",
+    "scope": "The laboratory supplies the weights. The decay fits every sampled lag but fails a test for a positive transfer. The readings give no energy scale.",
+    "frames": [
+      {
+        "label": "Compare the periods",
+        "substrate": "Every 64 turns, each sponsor reads 20 turns of returns. Each turn contains three issues.",
+        "observer": "19 and 40",
+        "clock": "Match windows by number. Write 1 when the periods differ and 0 when they agree.",
+        "reading": "Both answers occur equally often at the middle of the first three windows.",
+        "values": [
+          {
+            "label": "Weighted count",
+            "value": "128"
+          },
+          {
+            "label": "Same",
+            "value": "64"
+          },
+          {
+            "label": "Different",
+            "value": "64"
+          }
+        ]
+      },
+      {
+        "label": "Fit the decay",
+        "substrate": "For two windows score +1 for matching answers and −1 for different answers.",
+        "observer": "19 and 40",
+        "clock": "Average each score by the number of windows separating the readings.",
+        "reading": "A model with an independent one-in-four chance of changing at each step fits all six averages.",
+        "values": [
+          {
+            "label": "Lag zero",
+            "value": "1"
+          },
+          {
+            "label": "Lag one",
+            "value": "1/2"
+          },
+          {
+            "label": "Lag two",
+            "value": "1/4"
+          },
+          {
+            "label": "Lag five",
+            "value": "1/32"
+          }
+        ]
+      },
+      {
+        "label": "Look for 101",
+        "substrate": "A 101 means the two periods disagree, agree and then disagree again.",
+        "observer": "19 and 40",
+        "clock": "Count this sequence across the first three windows of each excerpt.",
+        "reading": "The model predicts one in 32. The observers never record that sequence.",
+        "values": [
+          {
+            "label": "Pairs 01",
+            "value": "16"
+          },
+          {
+            "label": "Expected share",
+            "value": "1/32"
+          },
+          {
+            "label": "Measured count",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Change four weights",
+        "substrate": "Keep the same releases. Change only how often four recipes count.",
+        "observer": "19 and 40",
+        "clock": "Compare every sequence up to five windows before checking the first and sixth answers.",
+        "reading": "Every shorter word keeps its frequency. The last average changes.",
+        "values": [
+          {
+            "label": "First weighting",
+            "value": "1/32"
+          },
+          {
+            "label": "Second weighting",
+            "value": "1/4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "half-rounds",
+    "title": "What do 19 and 40 see halfway through each round?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/fc0e08725142eb53974bb4e110a7abcaebf1580b/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/lattice/complement/GAP.md",
+    "preparation": "Use 80 openings on the bounded Level 202 patch. Fund one worker in the first half of each round and all but one in the second.",
+    "scope": "The negative total rules out reflection positivity for these half-round readings. A model for complete rounds has a different sampling interval. No energy is inferred.",
+    "frames": [
+      {
+        "label": "Keep the middle reading",
+        "substrate": "Each sponsor reads 20 turns of returns every 64 turns, including the midpoint of each round.",
+        "observer": "19 and 40",
+        "clock": "Match windows by number. Write 1 for different periods and 0 for equal periods.",
+        "reading": "Each window has the same counts across the 80 openings. Reversing receipt priority preserves both records of periods.",
+        "values": [
+          {
+            "label": "Different",
+            "value": "42"
+          },
+          {
+            "label": "Same",
+            "value": "38"
+          },
+          {
+            "label": "Windows",
+            "value": "100"
+          }
+        ]
+      },
+      {
+        "label": "Compare two changes",
+        "substrate": "Take four consecutive answers. Read the left pair forward and the right pair backward.",
+        "observer": "19 and 40",
+        "clock": "For each pair score +1 for a rise, −1 for a fall and zero for no change. Multiply the two scores.",
+        "reading": "These changes have opposite signs, so their product is negative.",
+        "values": [
+          {
+            "label": "Answers",
+            "value": "0101"
+          },
+          {
+            "label": "Left",
+            "value": "1"
+          },
+          {
+            "label": "Right",
+            "value": "-1"
+          },
+          {
+            "label": "Product",
+            "value": "−1"
+          }
+        ]
+      },
+      {
+        "label": "Count the products",
+        "substrate": "Start at each window from 26 through 96, numbering from zero.",
+        "observer": "19 and 40",
+        "clock": "Count all four-window comparisons once on each opening.",
+        "reading": "A positive reflection test requires a nonnegative total. The negative products outnumber the positive ones.",
+        "values": [
+          {
+            "label": "Comparisons",
+            "value": "5680"
+          },
+          {
+            "label": "Positive",
+            "value": "515"
+          },
+          {
+            "label": "Negative",
+            "value": "597"
+          },
+          {
+            "label": "Zero",
+            "value": "4568"
+          }
+        ]
+      },
+      {
+        "label": "Check the alignment",
+        "substrate": "Repeat using just the 36 even starts. Every comparison now starts at a round boundary.",
+        "observer": "19 and 40",
+        "clock": "Subtract the number of negative products from the positive count.",
+        "reading": "The total stays negative with either choice of starting windows.",
+        "values": [
+          {
+            "label": "All starts",
+            "value": "-82"
+          },
+          {
+            "label": "Even starts",
+            "value": "-88"
+          },
+          {
+            "label": "Even comparisons",
+            "value": "2880"
+          }
+        ]
+      }
+    ]
+  }
+]

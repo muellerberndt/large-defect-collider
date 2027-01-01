@@ -1,0 +1,128 @@
+[
+  {
+    "id": "paired-phase",
+    "title": "What do the two clocks reveal together?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aaf024db744111af3782441491ca535b2f60403c/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/PAIRED.md",
+    "preparation": "Place one unit at 21 or 38 on the bounded Level 202 patch. Start 40 first. Read later periods on turns 152–159.",
+    "scope": "The paired gaps identify the placement in 400 runs. Equal exposure to A and B is supplied. Classical routing explains these readings.",
+    "frames": [
+      {
+        "label": "Two operations",
+        "substrate": "A gives two units to 21 and one each to 38 and 10. B gives two to 8 and one each to 21 and 10.",
+        "observer": "19 and 40",
+        "clock": "Each recipient takes its grant at 48 receipts, except 8 at 96. Three issues make one sponsor turn.",
+        "reading": "Use A and B equally often for each placement. Each sponsor keeps every entry through its own receipt 35.",
+        "values": [
+          {
+            "label": "Units in A",
+            "value": "4"
+          },
+          {
+            "label": "Units in B",
+            "value": "4"
+          },
+          {
+            "label": "Stop at receipt",
+            "value": "35"
+          }
+        ]
+      },
+      {
+        "label": "One unit at 21",
+        "substrate": "Compare the gaps in local turns for A and B, listing 19 first.",
+        "observer": "19 and 40",
+        "clock": "At 19 use receipts 32 and 33. At 40 use receipts 34 and 35.",
+        "reading": "The gaps differ under both operations.",
+        "values": [
+          {
+            "label": "Gaps in A",
+            "value": "2, 1"
+          },
+          {
+            "label": "Gaps in B",
+            "value": "1, 2"
+          },
+          {
+            "label": "Period at 40 in A",
+            "value": "4"
+          },
+          {
+            "label": "Period at 40 in B",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "One unit at 38",
+        "substrate": "Compare the gaps in local turns for A and B, listing 19 first.",
+        "observer": "19 and 40",
+        "clock": "At 19 use receipts 32 and 33. At 40 use receipts 34 and 35.",
+        "reading": "The gaps agree. Each sponsor alone has the same two full journal prefixes as before.",
+        "values": [
+          {
+            "label": "Gaps in A",
+            "value": "2, 2"
+          },
+          {
+            "label": "Gaps in B",
+            "value": "1, 1"
+          },
+          {
+            "label": "Period at 40 in A",
+            "value": "4"
+          },
+          {
+            "label": "Period at 40 in B",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "One later report",
+        "substrate": "Packets carry the latest receipt count known from 40.",
+        "observer": "19",
+        "clock": "Subtract the mark at receipt 32 from the mark at receipt 36.",
+        "reading": "Four identifies 38. Two or five identifies 21. The order below is A then B.",
+        "values": [
+          {
+            "label": "Advance for 21",
+            "value": "5, 2"
+          },
+          {
+            "label": "Advance for 38",
+            "value": "4, 4"
+          }
+        ]
+      },
+      {
+        "label": "Pay too early",
+        "substrate": "Repeat with grants at three receipts, except 8 at six.",
+        "observer": "40",
+        "clock": "At receipt five, pair the local turn with the mark from 19.",
+        "reading": "Turn alone still gives 9 and 10. Keeping the mark too reveals the placement.",
+        "values": [
+          {
+            "label": "21 · A",
+            "value": "9, 3"
+          },
+          {
+            "label": "21 · B",
+            "value": "10, 4"
+          },
+          {
+            "label": "38 · A",
+            "value": "10, 3"
+          },
+          {
+            "label": "38 · B",
+            "value": "9, 4"
+          }
+        ]
+      }
+    ]
+  }
+]

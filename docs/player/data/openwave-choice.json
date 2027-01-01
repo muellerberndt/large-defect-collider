@@ -1,0 +1,133 @@
+[
+  {
+    "id": "local-choice",
+    "title": "Can a relay reveal a timing difference with fixed payments?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aaf024db744111af3782441491ca535b2f60403c/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/OWN.md",
+    "preparation": "Use either opening on the Level 202 patch. Start one unit at 21 or 38. Relay 8 uses its own first payment to decide when to act.",
+    "scope": "Equal exposure to both openings balances the individual journals. Classical timing explains this comparison. Quantum coherence remains open.",
+    "frames": [
+      {
+        "label": "Read the first issue at 8",
+        "substrate": "Give 21 and 3 fixed grants when each reaches eleven receipts. The first door at 8 picks its own threshold.",
+        "observer": "8",
+        "clock": "Take two units after reaching 17 receipts for door 0, or 21 receipts for door 2.",
+        "reading": "The two openings are used equally often. Both sponsors count turns of three issues.",
+        "values": [
+          {
+            "label": "Door 0",
+            "value": "17"
+          },
+          {
+            "label": "Door 2",
+            "value": "21"
+          }
+        ]
+      },
+      {
+        "label": "Door 0, single at 21",
+        "substrate": "Stop on the tenth receipt at each sponsor. Compare the parity of their turn counts.",
+        "observer": "19 and 40",
+        "clock": "On the next receipt at 19 check the mark carried back from 40.",
+        "reading": "The counts have equal parity. The mark holds.",
+        "values": [
+          {
+            "label": "Turn at 19",
+            "value": "17"
+          },
+          {
+            "label": "Turn at 40",
+            "value": "19"
+          },
+          {
+            "label": "Mark at 19",
+            "value": "6 → 6"
+          }
+        ]
+      },
+      {
+        "label": "Door 0, single at 38",
+        "substrate": "Stop on the tenth receipt at each sponsor. Compare the parity of their turn counts.",
+        "observer": "19 and 40",
+        "clock": "On the next receipt at 19 check the mark carried back from 40.",
+        "reading": "The counts have opposite parity. The mark advances by two.",
+        "values": [
+          {
+            "label": "Turn at 19",
+            "value": "17"
+          },
+          {
+            "label": "Turn at 40",
+            "value": "20"
+          },
+          {
+            "label": "Mark at 19",
+            "value": "6 → 8"
+          }
+        ]
+      },
+      {
+        "label": "Door 2, single at 21",
+        "substrate": "Stop on the tenth receipt at each sponsor. Compare the parity of their turn counts.",
+        "observer": "19 and 40",
+        "clock": "On the next receipt at 19 check the mark carried back from 40.",
+        "reading": "The counts have equal parity. The mark holds.",
+        "values": [
+          {
+            "label": "Turn at 19",
+            "value": "18"
+          },
+          {
+            "label": "Turn at 40",
+            "value": "20"
+          },
+          {
+            "label": "Mark at 19",
+            "value": "6 → 6"
+          }
+        ]
+      },
+      {
+        "label": "Door 2, single at 38",
+        "substrate": "Stop on the tenth receipt at each sponsor. Compare the parity of their turn counts.",
+        "observer": "19 and 40",
+        "clock": "On the next receipt at 19 check the mark carried back from 40.",
+        "reading": "The counts have opposite parity. The mark advances by two.",
+        "values": [
+          {
+            "label": "Turn at 19",
+            "value": "18"
+          },
+          {
+            "label": "Turn at 40",
+            "value": "19"
+          },
+          {
+            "label": "Mark at 19",
+            "value": "6 → 8"
+          }
+        ]
+      },
+      {
+        "label": "Change only the timing",
+        "substrate": "Always give 8 its grant at 17 or always at 21. Keep all grant sizes fixed.",
+        "observer": "40",
+        "clock": "Compare the complete individual records through the tenth receipt.",
+        "reading": "Both controls break the match at 40. The later periods stay the same, so periods alone miss the change.",
+        "values": [
+          {
+            "label": "Local runs",
+            "value": "80"
+          },
+          {
+            "label": "Control runs",
+            "value": "160"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,133 @@
+[
+  {
+    "id": "two-orders",
+    "title": "Can two payment orders cancel four unknown spacings?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aaf024db744111af3782441491ca535b2f60403c/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/visits/ORDERS.md",
+    "preparation": "Compare three receiving books on the bounded Level 202 ring. Then make two deposits at each of two workers.",
+    "scope": "The arrival order follows from the recorded payments and shared priority. The delay comparison uses constructed dates and a common duration scale.",
+    "frames": [
+      {
+        "label": "Two comparisons",
+        "substrate": "Match the issues of 3, 23 and 21 to the receipts at 10 and 38 in split trial 58.",
+        "observer": "10 and 38",
+        "clock": "At 10, 3 arrives before 23. At 38, 23 arrives before 21.",
+        "reading": "The senders use one priority order. Their paired issues predict that 3 reaches 8 before 21.",
+        "values": [
+          {
+            "label": "At 10",
+            "value": "95 then 97"
+          },
+          {
+            "label": "At 38",
+            "value": "97 then 98"
+          }
+        ]
+      },
+      {
+        "label": "Open the third book",
+        "substrate": "At 8, find the matched payment from 3 and the one from 21.",
+        "observer": "8",
+        "clock": "Journal entries count every issue and receipt. Each of the three intervals contains one receipt tick.",
+        "reading": "The order holds. With equal incoming delays at each receiver, 8’s interval must exceed the other two combined.",
+        "values": [
+          {
+            "label": "From 3",
+            "value": "191"
+          },
+          {
+            "label": "From 21",
+            "value": "195"
+          },
+          {
+            "label": "Ticks at 8",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Reverse the order",
+        "substrate": "In a new trial, 10 and 3 each get three units at 25 receipts and five at 49.",
+        "observer": "8, 3, 10 and 23",
+        "clock": "Find two issues through different doors. Find them in the opposite order with one issue between.",
+        "reading": "All four workers supply both orders. Omitting the second deposit breaks the comparison in every control.",
+        "values": [
+          {
+            "label": "With both deposits",
+            "value": "160"
+          },
+          {
+            "label": "Controls",
+            "value": "40"
+          },
+          {
+            "label": "Complete controls",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Cancel four spacings",
+        "substrate": "Assign unequal worker spacings and a common delay. Subtract four signed arrival intervals from two sponsor intervals.",
+        "observer": "19 and 40 with the four workers",
+        "clock": "Call this difference X for adjacent issues and Y for the opposite order. Assume each reversed span is twice as long.",
+        "reading": "Twice X plus Y, divided by six, recovers the assigned delay. Equal weighting misses it.",
+        "values": [
+          {
+            "label": "X",
+            "value": "6398"
+          },
+          {
+            "label": "Y",
+            "value": "6404"
+          },
+          {
+            "label": "Recovered",
+            "value": "3200"
+          },
+          {
+            "label": "Equal weights",
+            "value": "3200.5"
+          }
+        ]
+      },
+      {
+        "label": "Withhold an interval",
+        "substrate": "Use different issues at all four workers. Hide the second reversed interval at 8.",
+        "observer": "8",
+        "clock": "Use the first delay estimate and the remaining intervals to predict the hidden one.",
+        "reading": "All 80 eligible records agree under both assigned delays and both spacing conventions.",
+        "values": [
+          {
+            "label": "Predicted",
+            "value": "12,224,076"
+          },
+          {
+            "label": "Assigned",
+            "value": "12,224,076"
+          }
+        ]
+      },
+      {
+        "label": "Change the clock assignment",
+        "substrate": "Keep all original books and change the dates assigned to their entries.",
+        "observer": "19 and 40",
+        "clock": "Repeat the calculation on the same scale with the second delay.",
+        "reading": "Both choices preserve the recorded order. Independent interval measurements are still needed.",
+        "values": [
+          {
+            "label": "First delay",
+            "value": "3200"
+          },
+          {
+            "label": "Second delay",
+            "value": "6400"
+          }
+        ]
+      }
+    ]
+  }
+]
