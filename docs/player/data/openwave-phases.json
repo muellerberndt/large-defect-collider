@@ -1,0 +1,644 @@
+[
+  {
+    "id": "leaf-order",
+    "title": "Can one payment reveal a swap that both observers missed?",
+    "rows": [
+      "OW-03"
+    ],
+    "preparation": "On a bounded Level 202 patch, P (0) reads the receipt count of H (3). C (8) and D (10) each have two leaves. The laboratory sets their supplies and first doors before release.",
+    "scope": "OW-03 tests a clock signal. Two classical choices explain every date here. A quantum phase and a self-starting, stable frequency remain open.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f69ec0c3f6661504f91739425421c3302a1cd6cd/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/two_returns/orbit/source/rails/cycle/arms/leaf_order/README.md",
+    "frames": [
+      {
+        "label": "Seven payments",
+        "substrate": "On fresh copies swap the opening supplies of the two leaves at C, at D, at both or at neither.",
+        "observer": "P · observer 0",
+        "clock": "Receipts 1 through 7",
+        "reading": "P receives the same seven dates from H in every trial.",
+        "values": [
+          {
+            "label": "H’s dates",
+            "value": "3, 5, 7, 10, 11, 13, 14"
+          }
+        ]
+      },
+      {
+        "label": "Reference",
+        "substrate": "D pays its second leaf first. H starts with seven extra units.",
+        "observer": "P · observer 0",
+        "clock": "Receipt 8 · entry 16 · H’s date",
+        "reading": "The eighth date tells P whether C’s leaves exchanged supplies. Swapping D’s leaves has no effect.",
+        "values": [
+          {
+            "label": "No swap",
+            "value": "16"
+          },
+          {
+            "label": "D only",
+            "value": "16"
+          },
+          {
+            "label": "C only",
+            "value": "15"
+          },
+          {
+            "label": "Both",
+            "value": "15"
+          }
+        ]
+      },
+      {
+        "label": "Both books",
+        "substrate": "Keep C fixed. Compare each reference copy with the copy that swaps D’s supplies.",
+        "observer": "P and H · observers 0 and 3",
+        "clock": "Complete books after settlement",
+        "reading": "All issues, receipts, dates and first-door reports match for each pair. D can tell the difference from its own book.",
+        "values": [
+          {
+            "label": "P entries",
+            "value": "17"
+          },
+          {
+            "label": "H entries",
+            "value": "39"
+          },
+          {
+            "label": "Matching pairs",
+            "value": "2 of 2"
+          }
+        ]
+      },
+      {
+        "label": "Change one door",
+        "substrate": "On fresh copies let D pay its first leaf first. Keep every opening supply the same as in the corresponding reference trial.",
+        "observer": "H · observer 3",
+        "clock": "Receipts between payments 7 and 8 to P",
+        "reading": "H counts one or two new receipts. Add this count to 14 to predict P’s next date.",
+        "values": [
+          {
+            "label": "No swap",
+            "value": "1"
+          },
+          {
+            "label": "D only",
+            "value": "2"
+          },
+          {
+            "label": "C only",
+            "value": "2"
+          },
+          {
+            "label": "Both",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "First difference",
+        "substrate": "H sends its current receipt count with its eighth payment to P.",
+        "observer": "P · observer 0",
+        "clock": "Receipt 8 · entry 16 · H’s date",
+        "reading": "P first sees the D swap here. The date is 15 when the swaps agree and 16 when they differ.",
+        "values": [
+          {
+            "label": "No swap",
+            "value": "15"
+          },
+          {
+            "label": "D only",
+            "value": "16"
+          },
+          {
+            "label": "C only",
+            "value": "16"
+          },
+          {
+            "label": "Both",
+            "value": "15"
+          }
+        ]
+      },
+      {
+        "label": "One unit less",
+        "substrate": "Repeat both settings with six extra units at H.",
+        "observer": "P · observer 0",
+        "clock": "Receipt 8 · entry 16 · H’s date",
+        "reading": "P still sees the same seven earlier dates. Now all four preparations give 16 in either setting.",
+        "values": [
+          {
+            "label": "No swap",
+            "value": "16"
+          },
+          {
+            "label": "D only",
+            "value": "16"
+          },
+          {
+            "label": "C only",
+            "value": "16"
+          },
+          {
+            "label": "Both",
+            "value": "16"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase-table",
+    "title": "Can the neighbours change one comparison while preserving another?",
+    "rows": [
+      "OW-03"
+    ],
+    "preparation": "On bounded Level 202, P pays A and B. H pays C and D. The laboratory funds P and H and sets a payment sequence. Each branch gives a plus for one reply in four groups and a minus for two.",
+    "scope": "These driven returns test relative phase. OW-03’s self-starting frequency remains open. Eight overlapping starts cover one cycle. A single qubit fits five selected comparisons and fails on P’s extra reading.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f69ec0c3f6661504f91739425421c3302a1cd6cd/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/two_returns/orbit/source/rails/cycle/arms/phase_table/README.md",
+    "frames": [
+      {
+        "label": "Before the turn",
+        "substrate": "Pay B and D to prepare T after exchange 64. Count sign agreements at eight consecutive starts.",
+        "observer": "P and H · observers 0 and 3",
+        "clock": "Starts 77 to 84 · read through 87",
+        "reading": "Comparing their books, P and H use A with C as a reference and A with D as a second reading.",
+        "values": [
+          {
+            "label": "A with C",
+            "value": "2 of 8"
+          },
+          {
+            "label": "A with D",
+            "value": "4 of 8"
+          }
+        ]
+      },
+      {
+        "label": "Turn two branches",
+        "substrate": "At exchange 96 give two units to B’s near station and two to D’s outer station.",
+        "observer": "P and H · observers 0 and 3",
+        "clock": "Starts 109 to 116 · read through 119",
+        "reading": "Every A and C sign stays fixed at its matching start. A and D now agree throughout.",
+        "values": [
+          {
+            "label": "Fixed A and C pairs",
+            "value": "8 of 8"
+          },
+          {
+            "label": "A with C",
+            "value": "2 of 8"
+          },
+          {
+            "label": "A with D",
+            "value": "8 of 8"
+          }
+        ]
+      },
+      {
+        "label": "Undo the turn",
+        "substrate": "At 160 put two units outside B and two near D. On a second copy pay the same totals in a different order.",
+        "observer": "P and H · observers 0 and 3",
+        "clock": "Starts 173 to 180 after reversal and 109 to 116 on the control",
+        "reading": "All four signals return to their earlier signs. The control leaves them unchanged.",
+        "values": [
+          {
+            "label": "A with D after reversal",
+            "value": "4 of 8"
+          },
+          {
+            "label": "A with D on control",
+            "value": "4 of 8"
+          }
+        ]
+      },
+      {
+        "label": "Try a mixture",
+        "substrate": "Prepare one L and two R cycles. Compare them with three T cycles.",
+        "observer": "P and H · observers 0 and 3",
+        "clock": "Agreements over 24 starts",
+        "reading": "The mixture reproduces all three earlier comparisons. It misses the A and D reading after the turn.",
+        "values": [
+          {
+            "label": "A–C, A–D, B–C in both",
+            "value": "6, 12, 18"
+          },
+          {
+            "label": "Mixture",
+            "value": "16 of 24"
+          },
+          {
+            "label": "T",
+            "value": "24 of 24"
+          }
+        ]
+      },
+      {
+        "label": "P checks locally",
+        "substrate": "Combine each preparation equally with its opposite. Keep the same turn.",
+        "observer": "P · observer 0",
+        "clock": "Eight starts per sign after exchange 96",
+        "reading": "Both mixtures give equal odds on each of the five selected comparisons. P can still tell them apart by comparing A and B.",
+        "values": [
+          {
+            "label": "A with B on balanced T",
+            "value": "16 of 16"
+          },
+          {
+            "label": "A with B on balanced L",
+            "value": "0 of 16"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase-job",
+    "title": "Can H predict a change in P’s clock and work bill?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "preparation": "On bounded Level 202, P (0) sends its receipt count to H (3). Start two copies of preparation T. At their 96th exchange choose the turn or its control. Buy the same job on separate copies.",
+    "scope": "OW-02 and OW-03 compare a measured cost and a driven clock. This replay uses a rule developed after seeing the histories. The cost has no established conversion to rest energy.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f69ec0c3f6661504f91739425421c3302a1cd6cd/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/two_returns/orbit/source/rails/cycle/arms/phase_table/BENCH.md",
+    "frames": [
+      {
+        "label": "Read P’s dates",
+        "substrate": "Keep the dates P sends on direct receipts 16 to 24 and 88 to 96.",
+        "observer": "H · observer 3",
+        "clock": "Through direct receipt 96",
+        "reading": "The changes between consecutive dates tell H how far branch B leads A in their eight positions.",
+        "values": [
+          {
+            "label": "P’s last date",
+            "value": "169"
+          },
+          {
+            "label": "B’s lead",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "label": "Forecast first change",
+        "substrate": "Advance the two branches for each payment choice using the lead H finds.",
+        "observer": "H · observer 3",
+        "clock": "Forecast at receipt 96",
+        "reading": "H predicts the first different dates and how much P saves with extra funds at the two outer stations.",
+        "values": [
+          {
+            "label": "First difference",
+            "value": "102"
+          },
+          {
+            "label": "Control",
+            "value": "181"
+          },
+          {
+            "label": "Turn",
+            "value": "180"
+          },
+          {
+            "label": "Saving after turn at cut 112",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Read the payment",
+        "substrate": "Compare P’s next 64 dates under the two choices.",
+        "observer": "H · observer 3",
+        "clock": "Direct receipt 102",
+        "reading": "Both dates match their forecasts. The response time includes waiting for a branch to pay.",
+        "values": [
+          {
+            "label": "Control",
+            "value": "181"
+          },
+          {
+            "label": "Turn",
+            "value": "180"
+          },
+          {
+            "label": "Dates matched so far",
+            "value": "12"
+          }
+        ]
+      },
+      {
+        "label": "Measure the cost",
+        "substrate": "After exchange 112 stop both buyers and clear A and B. Compare a blank with four extra units at each outer station.",
+        "observer": "P · observer 0",
+        "clock": "1,026 issues with refunds held",
+        "reading": "P adds funds only when necessary. Moving the extra units to the near stations changes the saving.",
+        "values": [
+          {
+            "label": "Blank cost",
+            "value": "139"
+          },
+          {
+            "label": "Outer cost",
+            "value": "137"
+          },
+          {
+            "label": "Outer saving",
+            "value": "2"
+          },
+          {
+            "label": "Near saving",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Compare the clocks",
+        "substrate": "Keep one original running. Subtract P’s date at H’s receipt 113 from its date at 117.",
+        "observer": "H · observer 3",
+        "clock": "Direct receipts 113 to 117",
+        "reading": "For this orientation the difference equals six plus the saving on the job copy.",
+        "values": [
+          {
+            "label": "Earlier date",
+            "value": "199"
+          },
+          {
+            "label": "Later date",
+            "value": "207"
+          },
+          {
+            "label": "Difference",
+            "value": "8"
+          },
+          {
+            "label": "Six plus saving",
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "label": "Repeat the purchase",
+        "substrate": "Buy on copies from each exchange from 112 to 119. Compare T with one L and two R cycles.",
+        "observer": "P · observer 0",
+        "clock": "Three cycles of eight job copies each",
+        "reading": "The average saving is one in either preparation. Only the mixture sometimes saves exactly one.",
+        "values": [
+          {
+            "label": "T savings",
+            "value": "2, 0, 2, 0, 0, 2, 0, 2"
+          },
+          {
+            "label": "One saved on mixture",
+            "value": "12 of 24"
+          },
+          {
+            "label": "One saved on T",
+            "value": "0 of 24"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "work-ring",
+    "title": "Can observer 0 predict a rhythm from work measurements?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "preparation": "On a bounded Level 202 patch, observer 2 starts with 76 million extra units. No further grants enter the run. The laboratory supplies the contact map and buys work on separate copies.",
+    "scope": "OW-02 asks about rest energy and OW-03 about a stable clock signal. These work counts predict a repeating pattern. Its correlations fail the positivity test needed to infer an energy from their decay.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f69ec0c3f6661504f91739425421c3302a1cd6cd/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/real_time/free/README.md",
+    "frames": [
+      {
+        "label": "Read the ring",
+        "substrate": "Follow the ring through 0, 3, 10, 25, 12 and 5. Each scores its last payment +1 forward, −1 backward or 0 off the ring.",
+        "observer": "Six observers",
+        "clock": "From receipt 513 at 0 from 7",
+        "reading": "The observers add their six scores and square the sum at each mark.",
+        "values": [
+          {
+            "label": "First six readings",
+            "value": "1, 1, 16, 4, 9, 4"
+          }
+        ]
+      },
+      {
+        "label": "Measure work",
+        "substrate": "On two settled copies the laboratory buys different amounts of work at 0. Each observer counts the extra payments through one door.",
+        "observer": "Observers 3 and 10",
+        "clock": "After both purchases clear",
+        "reading": "Subtract the two neighbours’ counts. Look for that many cycles in one repeat of the ring record.",
+        "values": [
+          {
+            "label": "At 3",
+            "value": "373,395"
+          },
+          {
+            "label": "At 10",
+            "value": "192,952"
+          },
+          {
+            "label": "Difference",
+            "value": "180,443"
+          }
+        ]
+      },
+      {
+        "label": "Find the rhythm",
+        "substrate": "The original release continues without the purchases.",
+        "observer": "Observer 0",
+        "clock": "Observer 0 · receipts from 7",
+        "reading": "The strongest rhythm matches that difference. All six leading peaks match the six neighbouring work differences.",
+        "values": [
+          {
+            "label": "Marks per repeat",
+            "value": "1,566,624"
+          },
+          {
+            "label": "Strongest · cycles",
+            "value": "180,443"
+          },
+          {
+            "label": "Matching peaks",
+            "value": "6 of 6"
+          }
+        ]
+      },
+      {
+        "label": "Count every receipt",
+        "substrate": "Keep the same payments. Include returns to 0 from both sides of the ring.",
+        "observer": "Observer 0",
+        "clock": "All receipts at 0",
+        "reading": "The strongest rhythm keeps its place. The difference between 0 and 5 falls down the ranking.",
+        "values": [
+          {
+            "label": "Marks per repeat",
+            "value": "2,292,891"
+          },
+          {
+            "label": "Cycles at 0 and 5",
+            "value": "411,425"
+          },
+          {
+            "label": "Rank using 7",
+            "value": "3"
+          },
+          {
+            "label": "Rank using all",
+            "value": "16"
+          }
+        ]
+      },
+      {
+        "label": "Check the order",
+        "substrate": "Compare consecutive squared scores through one full repeat.",
+        "observer": "Observer 0",
+        "clock": "Observer 0 · receipts from 7",
+        "reading": "A fall from 9 to 4 occurs more often than the reverse. This repeating record has a detectable time direction.",
+        "values": [
+          {
+            "label": "9 then 4",
+            "value": "110,066"
+          },
+          {
+            "label": "4 then 9",
+            "value": "52,892"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "probe-delay",
+    "title": "Can observer 18 predict when a change reaches 8?",
+    "rows": [
+      "OW-27"
+    ],
+    "preparation": "On a bounded Level 202 patch, payer 19 starts with 300 extra units. After settlement the probe and signal use separate copies. The four examples match on the earlier books at 8, 3, 0 and 7.",
+    "scope": "OW-27 tests signal timing. This forecast uses known contacts and separated probe grants. Calibrating physical time and predicting bending remain open.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f69ec0c3f6661504f91739425421c3302a1cd6cd/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/branch/response/signal/README.md",
+    "frames": [
+      {
+        "label": "Local probe",
+        "substrate": "Vary the first door at 35. Give 18 one unit at a time on settled copies.",
+        "observer": "Observer 18",
+        "clock": "First six dispatches towards 35",
+        "reading": "Write 1 for a return and 0 for an exit. The order changes even at the same return fraction.",
+        "values": [
+          {
+            "label": "Door 0",
+            "value": "010010"
+          },
+          {
+            "label": "Door 1",
+            "value": "100100"
+          },
+          {
+            "label": "Probe grants",
+            "value": "27"
+          }
+        ]
+      },
+      {
+        "label": "Forecast",
+        "substrate": "Use the fixed contacts and 18’s probe order to predict the first change from a branch with no worker.",
+        "observer": "Observer 18",
+        "clock": "Forecast in marks at 8",
+        "reading": "18 predicts when 8 first hears a different answer from 3.",
+        "values": [
+          {
+            "label": "Door 0",
+            "value": "137"
+          },
+          {
+            "label": "Door 1",
+            "value": "64"
+          }
+        ]
+      },
+      {
+        "label": "First change",
+        "substrate": "On fresh copies give 19 another 3,000 units together. Let ordinary payments continue.",
+        "observer": "Observer 8",
+        "clock": "8 counts receipts from 19 through intake close",
+        "reading": "At mark 64, only the copy with door 1 brings a payment from 3.",
+        "values": [
+          {
+            "label": "No worker",
+            "value": "0"
+          },
+          {
+            "label": "Door 0",
+            "value": "0"
+          },
+          {
+            "label": "Door 1",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Second change",
+        "substrate": "Keep the same copies running.",
+        "observer": "Observer 8",
+        "clock": "8 counts receipts from 19 through intake close",
+        "reading": "At mark 137, door 0 first differs from the empty branch.",
+        "values": [
+          {
+            "label": "No worker",
+            "value": "0"
+          },
+          {
+            "label": "Door 0",
+            "value": "1"
+          },
+          {
+            "label": "Door 1",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Delay control",
+        "substrate": "Add 56 beyond 35. Both start at door 0. The control allows one mark for every return.",
+        "observer": "Observer 8",
+        "clock": "8 counts receipts from 19 through intake close",
+        "reading": "The control keeps the probe answers but brings a reply one mark too soon.",
+        "values": [
+          {
+            "label": "Control",
+            "value": "241"
+          },
+          {
+            "label": "Forecast",
+            "value": "242"
+          },
+          {
+            "label": "Recorded",
+            "value": "242"
+          }
+        ]
+      },
+      {
+        "label": "All settings",
+        "substrate": "Repeat with payer 21, both intake priorities and every opening choice on up to three branch workers.",
+        "observer": "Observers 18 and 8",
+        "clock": "One mark per payer receipt at 8",
+        "reading": "The forecast matches every reply. The control misses a reply date in 20 trials.",
+        "values": [
+          {
+            "label": "Trials",
+            "value": "160"
+          },
+          {
+            "label": "Marks per trial",
+            "value": "1000"
+          },
+          {
+            "label": "Control misses",
+            "value": "20"
+          }
+        ]
+      }
+    ]
+  }
+]
