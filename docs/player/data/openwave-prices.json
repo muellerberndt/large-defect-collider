@@ -1,0 +1,74 @@
+[
+  {
+    "id": "clock-prices",
+    "title": "Can one price per receipt time this transfer?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7608ebead9d8afa1d706068c697be8263a0d8694/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/visits/ALTERNATING.md",
+    "preparation": "Start at 21 with 40 paying first. Count the early receipts at 8 from 19 on the bounded Level 202 patch.",
+    "scope": "All 160 records have a repeated sender word with one extra receipt at 8. Variable delays and other clock readings remain possible.",
+    "frames": [
+      {
+        "label": "Payment 3 to payment 4",
+        "substrate": "Match 19’s issues to 8’s receipts by counting payments from 19 to 8.",
+        "observer": "19 and 8",
+        "clock": "Exclude the first endpoint and include the second. Digits 0–2 are issues and 3–5 are receipts.",
+        "reading": "Observer 8 also receives through slot 3.",
+        "values": [
+          {
+            "label": "At 19",
+            "value": "0 1 2"
+          },
+          {
+            "label": "At 8",
+            "value": "2 3 4"
+          },
+          {
+            "label": "Receipts at 8",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Payment 5 to payment 6",
+        "substrate": "Match 19’s issues to 8’s receipts by counting payments from 19 to 8.",
+        "observer": "19 and 8",
+        "clock": "Exclude the first endpoint and include the second. Digits 0–2 are issues and 3–5 are receipts.",
+        "reading": "The same three issues at 19 now span one fewer receipt at 8.",
+        "values": [
+          {
+            "label": "At 19",
+            "value": "0 1 2"
+          },
+          {
+            "label": "At 8",
+            "value": "2 4"
+          },
+          {
+            "label": "Receipts at 8",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Test a constant delay",
+        "substrate": "Suppose 19’s repeated word takes equal time and every transfer takes the same time.",
+        "observer": "8",
+        "clock": "The two intervals at 8 would be equal. Slot 3 adds one positive tick under a fixed price per receipt.",
+        "reading": "A counter can still order events. Either the elapsed time rule or the delay assumption must change.",
+        "values": [
+          {
+            "label": "First count",
+            "value": "2"
+          },
+          {
+            "label": "Second count",
+            "value": "1"
+          }
+        ]
+      }
+    ]
+  }
+]
