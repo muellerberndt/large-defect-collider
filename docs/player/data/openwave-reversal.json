@@ -1,0 +1,158 @@
+[
+  {
+    "id": "restored-bill",
+    "title": "Can one payment restore an earlier bill?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0a890668d622053643a72d07f3067a622c7d1d35/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/lattice/complement/AFTER_GRANT.md",
+    "preparation": "Bounded Level 202, seed 1486. Stop the sponsors on copies of 80 histories at four local receipts, before and after the extra unit at 8. Let the workers finish.",
+    "scope": "Two spacings and both priorities repeat each comparison. The restoration concerns future responses. Earlier bills remain recorded. No conversion to physical time or energy was used.",
+    "frames": [
+      {
+        "label": "Match the stops",
+        "substrate": "Give 8 one unit on receipt 59 from 19. Also test a spacing of 83 receipts.",
+        "observer": "8 and 23",
+        "clock": "At each stop, 8 and 23 count the payments from sponsors 19 and 40 respectively. Both get the same count.",
+        "reading": "Every list of six last directions appears once at the early stops and once at the later stops.",
+        "values": [
+          {
+            "label": "Early receipts",
+            "value": "24–27"
+          },
+          {
+            "label": "Later at 59",
+            "value": "83–86"
+          },
+          {
+            "label": "Later at 83",
+            "value": "107–110"
+          },
+          {
+            "label": "Pairs",
+            "value": "320"
+          }
+        ]
+      },
+      {
+        "label": "Read the direction",
+        "substrate": "At each stop let 23 record the destination of its last payment.",
+        "observer": "23",
+        "clock": "Compare the earlier and later answers before spending any test units.",
+        "reading": "The order matters even though the frequencies at the two stops agree. Every nonconstant real score of the direction has negative covariance.",
+        "values": [
+          {
+            "label": "38 then 10",
+            "value": "54"
+          },
+          {
+            "label": "10 then 38",
+            "value": "0"
+          },
+          {
+            "label": "40 both times",
+            "value": "22"
+          }
+        ]
+      },
+      {
+        "label": "Restore the response",
+        "substrate": "Four units apiece at 8 and 23 restore the next doors. The intervening inputs have the same effect as four at 8 and three at 23.",
+        "observer": "8 and 23",
+        "clock": "On a later copy give one unit to 23 and let payments finish. Leave a control unchanged.",
+        "reading": "Give one unit each to 8 and 23 on every copy. The extra unit at 23 restores the earlier bill at every outlet. The control almost always differs.",
+        "values": [
+          {
+            "label": "Outlets",
+            "value": "18"
+          },
+          {
+            "label": "Matches after unit",
+            "value": "320"
+          },
+          {
+            "label": "Control matches",
+            "value": "4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fair-sampling",
+    "title": "Which grant chances allow a positive transfer?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0a890668d622053643a72d07f3067a622c7d1d35/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/SAMPLING.md",
+    "preparation": "Bounded Level 202, seed 1486. In this separate experiment 19 pays 8. The laboratory varies payments to 23. A click requires a payment from 3 at intake and the next issue back to 3.",
+    "scope": "The classification uses a stationary warm-up and independent grants. The signed books use fixed lists and an opening held fixed. They cannot resolve the small negative score.",
+    "frames": [
+      {
+        "label": "Test the chance",
+        "substrate": "Give 23 a fresh independent chance at each intake. Start with a uniform phase.",
+        "observer": "Observer 8",
+        "clock": "Space readings by a fixed integer number of receipts from 19.",
+        "reading": "All grant chances strictly between zero and one give reversible click words. Only fair grants at multiples of 80 receipts also give a positive transfer.",
+        "values": [
+          {
+            "label": "Chance",
+            "value": "1/2"
+          },
+          {
+            "label": "Shortest spacing",
+            "value": "80"
+          },
+          {
+            "label": "Maximum test gaps",
+            "value": "77"
+          }
+        ]
+      },
+      {
+        "label": "Try 160 receipts",
+        "substrate": "At both chances the first seven centered returns are positive and decreasing.",
+        "observer": "Observer 8",
+        "clock": "On either side of a gap, weight four centered clicks by 0, 4, −23 and 25, starting with the nearest.",
+        "reading": "Multiply the scores and divide their predicted mean by the click rate. The quarter-chance answer is negative. These are exact model calculations shown rounded.",
+        "values": [
+          {
+            "label": "Half",
+            "value": "0.00310639"
+          },
+          {
+            "label": "Quarter",
+            "value": "-0.00001651"
+          }
+        ]
+      },
+      {
+        "label": "Count three clicks",
+        "substrate": "Return to the earlier half-chance follow-up books. Count starts at clicks with at least 320 intakes remaining.",
+        "observer": "Observer 8",
+        "clock": "Look for two more clicks at successive gaps of 80 and 160 receipts, then exchange the gaps.",
+        "reading": "The model predicts equal rates in either order. The finite counts differ, with few triples and overlapping starts.",
+        "values": [
+          {
+            "label": "Starts",
+            "value": "6504"
+          },
+          {
+            "label": "80 then 160",
+            "value": "9"
+          },
+          {
+            "label": "160 then 80",
+            "value": "13"
+          },
+          {
+            "label": "Prediction each",
+            "value": "9.11"
+          }
+        ]
+      }
+    ]
+  }
+]

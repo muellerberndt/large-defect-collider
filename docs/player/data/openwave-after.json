@@ -1,0 +1,115 @@
+[
+  {
+    "id": "grant-window",
+    "title": "How long can a payment reveal the preparation?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3a4a16bfca755021b189b8fa6de21a098c57e314/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/AFTER.md",
+    "preparation": "Bounded Level 202, seed 1486. Use 26 matched groups, two receipt priorities and 600 units per sponsor. The two prepared workers keep their books private.",
+    "scope": "The bound covers retained journals and additive grants under fixed service order. A relay can briefly see extra distinctions on arrival before merging marks.",
+    "frames": [
+      {
+        "label": "Probe immediately",
+        "substrate": "Grant three units at 8 on one copy and four at 23 on another. Use the same two probes on every opening.",
+        "observer": "8 and 23",
+        "clock": "At each relay compare the direction and local door of the first ten entries, then include one more.",
+        "reading": "The last two tied pairs separate. The opening and receipt priority are absent from the readings.",
+        "values": [
+          {
+            "label": "Cases",
+            "value": "166"
+          },
+          {
+            "label": "Distinct at ten",
+            "value": "164"
+          },
+          {
+            "label": "Distinct at eleven",
+            "value": "166"
+          }
+        ]
+      },
+      {
+        "label": "Wait one receipt",
+        "substrate": "Repeat both probes. This time each relay waits for its first receipt before taking the extra units.",
+        "observer": "8 and 23",
+        "clock": "Compare eleven entries per relay on each copy again.",
+        "reading": "Seven pairs per priority have lost every distinction the six outside observers can recover with these grants or any later ones.",
+        "values": [
+          {
+            "label": "Distinct",
+            "value": "152"
+          },
+          {
+            "label": "Receipt priorities",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "A difference reaches 19",
+        "substrate": "Start 40 first. Compare 00100020 and 00100210. Give 21 one unit after its first issue and 8 one after its first receipt from 21.",
+        "observer": "19",
+        "clock": "Count a turn every three issues. On receipt three read the latest count carried from 40.",
+        "reading": "Both copies deliver the same payment on the same turn. The carried count reveals which preparation was used.",
+        "values": [
+          {
+            "label": "Turn on both",
+            "value": "6"
+          },
+          {
+            "label": "First opening",
+            "value": "0"
+          },
+          {
+            "label": "Second opening",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Spend both units later",
+        "substrate": "Give 8 both units when its receipt count reaches five. Compare the next payment from 3 before the marks merge.",
+        "observer": "8 and 19",
+        "clock": "Reconstruct the incoming count from 40 at 8. Read the retained count on receipt three at 19.",
+        "reading": "Another payment brings the larger count in that intake. The incoming difference disappears from both sponsors’ records.",
+        "values": [
+          {
+            "label": "8 · first copy",
+            "value": "0"
+          },
+          {
+            "label": "8 · second copy",
+            "value": "2"
+          },
+          {
+            "label": "19 · both copies",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "What survives?",
+        "substrate": "On fresh copies, compare quiet trials with one unit given to 8 at the intake reaching receipt 93.",
+        "observer": "8 and 23",
+        "clock": "Read the first 210 signed entries at each relay. Keep 19 and 40 registered throughout.",
+        "reading": "After five turns each, no grants chosen from the six outside journals can recover more cases. The sponsors’ marks and every future payment obey the same update.",
+        "values": [
+          {
+            "label": "Quiet",
+            "value": "52"
+          },
+          {
+            "label": "Pulse at 8",
+            "value": "104"
+          },
+          {
+            "label": "Pulse at 23 instead",
+            "value": "104"
+          }
+        ]
+      }
+    ]
+  }
+]

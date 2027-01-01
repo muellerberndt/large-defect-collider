@@ -1,0 +1,111 @@
+[
+  {
+    "id": "neighbor-reflection",
+    "title": "Can three neighbors recover a positive spatial transfer?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0a890668d622053643a72d07f3067a622c7d1d35/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/lattice/complement/NEIGHBORHOOD.md",
+    "preparation": "Bounded Level 202, seed 1486. In 80 openings stop both sponsors on copies at four local receipt counts and let the workers finish their payments.",
+    "scope": "This concerns the complete panel and a common scalar reading unchanged by reflection. The successful fixed-end comparisons remain valid. No elapsed time or energy was measured.",
+    "frames": [
+      {
+        "label": "Compare neighbors",
+        "substrate": "Keep all the stopped copies. The cyclic order is 8, 21, 38, 23, 10, 3. Call a last payment to the next worker R.",
+        "observer": "8, 21, 38 and 23",
+        "clock": "Each adjacent pair writes one when exactly one member reads R.",
+        "reading": "This rule and the corresponding rule for the other direction pass the initial tests on products at fixed separations.",
+        "values": [
+          {
+            "label": "Stopped copies",
+            "value": "320"
+          },
+          {
+            "label": "Pair rules",
+            "value": "127"
+          },
+          {
+            "label": "Passing",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Keep a one in the middle",
+        "substrate": "On the same four workers, keep trials where the pair 21 and 38 writes one.",
+        "observer": "8 and 21, then 38 and 23",
+        "clock": "Read each outer pair. Both give one equally often.",
+        "reading": "A positive transfer needs the joint count to reach the square of the one-sided count divided by the number of trials. The measured count falls short.",
+        "values": [
+          {
+            "label": "Middle one",
+            "value": "110"
+          },
+          {
+            "label": "Per side",
+            "value": "47"
+          },
+          {
+            "label": "Minimum joint",
+            "value": "21"
+          },
+          {
+            "label": "Both one",
+            "value": "16"
+          }
+        ]
+      },
+      {
+        "label": "Include both neighbors",
+        "substrate": "Try every nonconstant yes or no question about three consecutive last payments. Count a question and its opposite once.",
+        "observer": "All six workers",
+        "clock": "Ask the same question at every worker. Match words on one side to reversed words on the other.",
+        "reading": "Two rules survive through five answers, including all the initial product checks.",
+        "values": [
+          {
+            "label": "Rules",
+            "value": "1,048,575"
+          },
+          {
+            "label": "After three",
+            "value": "7,087"
+          },
+          {
+            "label": "After four",
+            "value": "199"
+          },
+          {
+            "label": "After five",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Use the sixth answer",
+        "substrate": "For the first survivor read the first three answers and the last three in reverse order. For the second also exchange the two bit names.",
+        "observer": "All six workers",
+        "clock": "On each side score +1 for 001, −1 for 100 and zero otherwise. Multiply and sum over the copies.",
+        "reading": "The sum must be nonnegative. Both rules fail. Any richer reading passing every reflection test would also pass after grouping its answers into two classes.",
+        "values": [
+          {
+            "label": "Matching nonzero",
+            "value": "6"
+          },
+          {
+            "label": "Opposite nonzero",
+            "value": "10"
+          },
+          {
+            "label": "Sum",
+            "value": "-4"
+          },
+          {
+            "label": "Surviving rules",
+            "value": "0"
+          }
+        ]
+      }
+    ]
+  }
+]

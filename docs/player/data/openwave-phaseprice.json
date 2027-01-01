@@ -1,0 +1,183 @@
+[
+  {
+    "id": "phase-return",
+    "title": "Can 40 read a phase twice?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3a4a16bfca755021b189b8fa6de21a098c57e314/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/SWITCH.md",
+    "preparation": "Bounded Level 202, seed 1486. Use doors 01100010. Everyone but 10 holds a unit. Give one to 3 or 10. Give 19 then 40 another 900 each.",
+    "scope": "Payment shares count exclusive destinations on a cycle. A classical memory and supplied instructions explain the results. Restoring a gap leaves other records of the operation.",
+    "frames": [
+      {
+        "label": "Same shares",
+        "substrate": "Observer 3 forwards the unit to 10 or 10 receives it directly. Both start the run occupied.",
+        "observer": "10",
+        "clock": "Count receipts from paying 23 to paying 3. Read the most recent complete gap at receipt 18.",
+        "reading": "Each live neighbour gets one payment per cycle. The two rhythms repeat after three receipts. Their relative timing differs.",
+        "values": [
+          {
+            "label": "Unit to 3",
+            "value": "3"
+          },
+          {
+            "label": "Unit to 10",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Switch twice",
+        "substrate": "At their receipts 30 and 66, 10 and 3 spend four units between them. Each uses its own earlier records.",
+        "observer": "10",
+        "clock": "Read the gap on receipts 18, 54 and 90. The other worker remembers its earlier spending.",
+        "reading": "The first operation changes the gap. The second restores it. All 2,624 main trials passed for the four combinations of holding and switching.",
+        "values": [
+          {
+            "label": "Via 3 · gaps",
+            "value": "3 1 3"
+          },
+          {
+            "label": "Direct · gaps",
+            "value": "1 3 1"
+          }
+        ]
+      },
+      {
+        "label": "Read the phase",
+        "substrate": "Give 8 one unit at receipt 195.",
+        "observer": "40",
+        "clock": "Count turns of three issues. Read the dates of receipts 69 through 73.",
+        "reading": "Two turns between returns means gap three at 10. Alternating one and three turns means gap one. Both rhythms have two returns per four turns.",
+        "values": [
+          {
+            "label": "Via 3 · dates",
+            "value": "135 137 139 141 143"
+          },
+          {
+            "label": "Direct · dates",
+            "value": "135 136 139 140 143"
+          }
+        ]
+      },
+      {
+        "label": "Disturb and restore",
+        "substrate": "Give 23 a unit at receipt 237. On controls omit the earlier pulse at 8.",
+        "observer": "10",
+        "clock": "Read the gap at receipts 115 and 138. Compare the same cuts on the controls.",
+        "reading": "A current gap of two can lead to either one or three under the same next operation. The current gap leaves out useful history.",
+        "values": [
+          {
+            "label": "Via 3",
+            "value": "2 3"
+          },
+          {
+            "label": "Direct",
+            "value": "2 1"
+          },
+          {
+            "label": "Omit · via 3",
+            "value": "3 2"
+          },
+          {
+            "label": "Omit · direct",
+            "value": "1 2"
+          }
+        ]
+      },
+      {
+        "label": "Repeat the readout",
+        "substrate": "Give 8 one more unit at receipt 291.",
+        "observer": "40",
+        "clock": "Read the dates of receipts 101 through 105 on the same continuing book.",
+        "reading": "All 256 predictions of the second rhythm passed. In this example both date lists have shifted by 63 turns.",
+        "values": [
+          {
+            "label": "Via 3 · dates",
+            "value": "198 200 202 204 206"
+          },
+          {
+            "label": "Direct · dates",
+            "value": "198 199 202 203 206"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "notice-limit",
+    "title": "What does the longer wait cost?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3a4a16bfca755021b189b8fa6de21a098c57e314/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/LIMIT.md",
+    "preparation": "Bounded Level 202, seed 1486. Use doors 01100010. Everyone but 10 holds a unit. Give one to 3 or 10. Give 19 then 40 another 900 each. Switch twice. Give one unit at 8 on receipt 195, at 23 on 237 and at 8 on 315.",
+    "scope": "Both sponsors give the same signed change in capacity for different frequencies. That change cannot by itself identify excitation energy. The timing includes waiting.",
+    "frames": [
+      {
+        "label": "Predict the next five dates",
+        "substrate": "Move the second pulse at 8 from receipt 291 to 315.",
+        "observer": "40",
+        "clock": "Count turns of three issues. The shorter test gave 63 turns between matching receipts. Another 24 relay receipts predict 16 more turns.",
+        "reading": "The new dates should be 79 turns later in both rhythms. Compare receipts 69 through 73 against 109 through 113.",
+        "values": [
+          {
+            "label": "Via 3 · first",
+            "value": "135 137 139 141 143"
+          },
+          {
+            "label": "Via 3 · later",
+            "value": "214 216 218 220 222"
+          },
+          {
+            "label": "Direct · first",
+            "value": "135 136 139 140 143"
+          },
+          {
+            "label": "Direct · later",
+            "value": "214 215 218 219 222"
+          }
+        ]
+      },
+      {
+        "label": "When does the news arrive?",
+        "substrate": "Match reports of 19 reaching receipts 70 and 110.",
+        "observer": "40",
+        "clock": "Record the first receipt carrying each report or a later one.",
+        "reading": "The first news arrives 40 receipts and 79 local turns later in both trials. The reply dates include service along the route.",
+        "values": [
+          {
+            "label": "Via 3 · receipts",
+            "value": "72 112"
+          },
+          {
+            "label": "Direct · receipts",
+            "value": "72 112"
+          }
+        ]
+      },
+      {
+        "label": "Buy until refusal",
+        "substrate": "At receipts 70 and 110 take copies. Hold all the other workers and buy one issue at a time.",
+        "observer": "40",
+        "clock": "Count successful purchases before the first refusal. The clock predicts 237 payments and 40 receipts in between.",
+        "reading": "The difference of 197 matches. Every one of the 256 histories passed on both clocks. Different rhythms can consume the same number of units.",
+        "values": [
+          {
+            "label": "Via 3 · purchases",
+            "value": "559 362"
+          },
+          {
+            "label": "Direct · purchases",
+            "value": "562 365"
+          },
+          {
+            "label": "Difference",
+            "value": "197"
+          }
+        ]
+      }
+    ]
+  }
+]

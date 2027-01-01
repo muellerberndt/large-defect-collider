@@ -1,0 +1,124 @@
+[
+  {
+    "id": "crossed-arrivals",
+    "title": "Why do the same two payments arrive in reverse order?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3a4a16bfca755021b189b8fa6de21a098c57e314/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/CROSSED.md",
+    "preparation": "Bounded Level 202, seed 1486. Start 40 first with reversed intake priority. Compare the two initial doors at 10 and then vary the grant at 8.",
+    "scope": "Retrospective selector on 190 preparation pairs, 95 per arm. The two timing assignments are controls. Neither supplies physical travel time.",
+    "frames": [
+      {
+        "label": "Choose between two openings",
+        "substrate": "Start 40 first. On separate copies, register 23 with 10 and compare the reports received at 23.",
+        "observer": "23",
+        "clock": "At receipt 13, 23 first hears different counts from 10. Choose the opening with the smaller count.",
+        "reading": "On this opening the senders will have identical signed entries through their two competing payments.",
+        "values": [
+          {
+            "label": "00100000",
+            "value": "4"
+          },
+          {
+            "label": "00100200",
+            "value": "3"
+          },
+          {
+            "label": "Choice",
+            "value": "00100200"
+          }
+        ]
+      },
+      {
+        "label": "Match four earlier payments",
+        "substrate": "Start two fresh copies with 19 and 40 registered. In one copy, give 8 an extra unit when its intake reaches receipt 93.",
+        "observer": "10",
+        "clock": "Use signed entry numbers. Match directed payments by ordinal. Each arrow goes from the issue to its receipt at 10.",
+        "reading": "At 10, both books agree through entry 91. Compare the next issue from each sender.",
+        "values": [
+          {
+            "label": "From 23",
+            "value": "180 → 86"
+          },
+          {
+            "label": "From 23",
+            "value": "185 → 90"
+          },
+          {
+            "label": "From 3",
+            "value": "82 → 81"
+          },
+          {
+            "label": "From 3",
+            "value": "88 → 87"
+          }
+        ]
+      },
+      {
+        "label": "The arrivals reverse",
+        "substrate": "Both senders have the same signed entries through payment with and without the grant.",
+        "observer": "10, 23 and 3",
+        "clock": "Read the two new receipt positions at 10.",
+        "reading": "If each observer repeats interval ratios on matching prefixes and each link repeats its delay for three payments, arrival order cannot reverse.",
+        "values": [
+          {
+            "label": "23 at 192 · ordinary",
+            "value": "92"
+          },
+          {
+            "label": "3 at 94 · ordinary",
+            "value": "93"
+          },
+          {
+            "label": "23 at 192 · grant",
+            "value": "94"
+          },
+          {
+            "label": "3 at 94 · grant",
+            "value": "92"
+          }
+        ]
+      },
+      {
+        "label": "Keep the local dates",
+        "substrate": "Hold all sender dates through payment and 10’s earlier dates fixed across copies.",
+        "observer": "23 to 10",
+        "clock": "One compatible assignment gives every delivery one unit except the last payment from 23 in the grant copy.",
+        "reading": "A single extra wait fits the full books. The units are illustrative and the delay can include booking.",
+        "values": [
+          {
+            "label": "Ordinary delay",
+            "value": "1"
+          },
+          {
+            "label": "Grant delay",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Keep the deliveries fixed instead",
+        "substrate": "Repeat on copies with 3 registered with 8. The first different report at 3 comes one entry before it pays.",
+        "observer": "3",
+        "clock": "At signed entry 93, read the latest receipt number heard from 8.",
+        "reading": "A local response to that difference permits every delivery to take one unit. The records alone leave the timing explanation open.",
+        "values": [
+          {
+            "label": "Ordinary report",
+            "value": "96"
+          },
+          {
+            "label": "Grant report",
+            "value": "95"
+          },
+          {
+            "label": "Next issue",
+            "value": "94"
+          }
+        ]
+      }
+    ]
+  }
+]
