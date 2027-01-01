@@ -1,0 +1,124 @@
+[
+  {
+    "id": "three-bills",
+    "title": "Can three purchases predict a later frequency?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3ad4a9bb3fc8fb4a53dbbac4d1ba6bcfcd8effe4/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/lattice/complement/BILLS.md",
+    "preparation": "Use two Level 202 openings with the same echo times at 19. The earlier clock comparison locates the measurement window. Buy a full turn on separate copies.",
+    "scope": "Each bill includes the service flag from 10. The test measures how payments are ordered. No independent energy scale follows.",
+    "frames": [
+      {
+        "label": "Three purchases in A",
+        "substrate": "On copies at three consecutive intakes, ask 23 to issue three times. Pay one unit after each refusal.",
+        "observer": "23 and 10",
+        "clock": "Start at intake 1622. Read the price and whether 10 was served before any refusal.",
+        "reading": "From these three readings the service rule predicts a period of 4 turns at 40.",
+        "values": [
+          {
+            "label": "First",
+            "value": "0 / yes"
+          },
+          {
+            "label": "Second",
+            "value": "2 / no"
+          },
+          {
+            "label": "Third",
+            "value": "2 / yes"
+          }
+        ]
+      },
+      {
+        "label": "Check the period in A",
+        "substrate": "Return to the original history. No purchase has affected it.",
+        "observer": "40",
+        "clock": "Count three issues per turn. Write one if a return arrives before the next turn.",
+        "reading": "Eight turns of later returns confirm the prediction.",
+        "values": [
+          {
+            "label": "First turn",
+            "value": "1630"
+          },
+          {
+            "label": "Returns",
+            "value": "11001100"
+          },
+          {
+            "label": "Period",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Three purchases in B",
+        "substrate": "On copies at three consecutive intakes, ask 23 to issue three times. Pay one unit after each refusal.",
+        "observer": "23 and 10",
+        "clock": "Start at intake 1617. Read the price and whether 10 was served before any refusal.",
+        "reading": "From these three readings the service rule predicts a period of 2 turns at 40.",
+        "values": [
+          {
+            "label": "First",
+            "value": "2 / no"
+          },
+          {
+            "label": "Second",
+            "value": "2 / yes"
+          },
+          {
+            "label": "Third",
+            "value": "0 / yes"
+          }
+        ]
+      },
+      {
+        "label": "Check the period in B",
+        "substrate": "Return to the original history. No purchase has affected it.",
+        "observer": "40",
+        "clock": "Count three issues per turn. Write one if a return arrives before the next turn.",
+        "reading": "Eight turns of later returns confirm the prediction.",
+        "values": [
+          {
+            "label": "First turn",
+            "value": "1625"
+          },
+          {
+            "label": "Returns",
+            "value": "10101010"
+          },
+          {
+            "label": "Period",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Forget the order",
+        "substrate": "Include the fourth purchase. Sort the prices of reaching each of the three doors.",
+        "observer": "23",
+        "clock": "Count the extra units spent up to each first delivery.",
+        "reading": "The same four price vectors accompany both frequencies. An unordered total loses the distinction.",
+        "values": [
+          {
+            "label": "Vector 1",
+            "value": "0, 0, 0"
+          },
+          {
+            "label": "Vector 2",
+            "value": "0, 1, 2"
+          },
+          {
+            "label": "Vector 3",
+            "value": "1, 2, 0"
+          },
+          {
+            "label": "Vector 4",
+            "value": "2, 0, 1"
+          }
+        ]
+      }
+    ]
+  }
+]
