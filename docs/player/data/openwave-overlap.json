@@ -1,0 +1,406 @@
+[
+  {
+    "id": "returned-phase",
+    "title": "Can 0 undo a shift while both return rates stay fixed?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7c0bed1f8c35a62c0169a90a9393a944d7542599/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/choice/trine/quarter/four/stream/local/late/overlap/README.md",
+    "preparation": "On bounded Level 202, preparation B at seed 1479, give 0 a single grant of 60,000 units. Count replies between groups of three outward payments.",
+    "scope": "OW-03 timing comparison on one continuing history. Both service orders and both priorities agree. Cyclic returns explain this phase change. A quantum interpretation remains open.",
+    "frames": [
+      {
+        "label": "Hear both rhythms",
+        "substrate": "Watch 5 and 7 for 5,445 groups. Keep both ordered return lists.",
+        "observer": "Observer 0",
+        "clock": "Start at group 3,000",
+        "reading": "Only the receiver’s own payment order defines a group.",
+        "values": [
+          {
+            "label": "From 5",
+            "value": "2,144"
+          },
+          {
+            "label": "From 7",
+            "value": "1,815"
+          },
+          {
+            "label": "Both",
+            "value": "700"
+          },
+          {
+            "label": "Advance",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Shift one rhythm",
+        "substrate": "At 75’s 285th new receipt give 75 one unit.",
+        "observer": "Observer 0",
+        "clock": "Start at group 16,000",
+        "reading": "One complete pattern moves forward. The individual counts stay fixed and five more returns coincide.",
+        "values": [
+          {
+            "label": "From 5",
+            "value": "2,144"
+          },
+          {
+            "label": "From 7",
+            "value": "1,815"
+          },
+          {
+            "label": "Both",
+            "value": "705"
+          },
+          {
+            "label": "Advance",
+            "value": "2,593"
+          }
+        ]
+      },
+      {
+        "label": "Apply the inverse",
+        "substrate": "Supply the remaining eleven units at each station’s own receipt trigger.",
+        "observer": "Observer 0",
+        "clock": "Start at group 26,000",
+        "reading": "The entire original pattern returns. The earlier entries are still in the book.",
+        "values": [
+          {
+            "label": "From 5",
+            "value": "2,144"
+          },
+          {
+            "label": "From 7",
+            "value": "1,815"
+          },
+          {
+            "label": "Both",
+            "value": "700"
+          },
+          {
+            "label": "Advance",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Move one grant",
+        "substrate": "In a control run move 75’s final unit to 29. Keep the total fixed.",
+        "observer": "Observer 0",
+        "clock": "Start at group 26,000",
+        "reading": "Counting coincidences alone misses the difference between this shift and the first one.",
+        "values": [
+          {
+            "label": "From 5",
+            "value": "2,144"
+          },
+          {
+            "label": "From 7",
+            "value": "1,815"
+          },
+          {
+            "label": "Both",
+            "value": "705"
+          },
+          {
+            "label": "Advance",
+            "value": "1,816"
+          }
+        ]
+      },
+      {
+        "label": "Try other stations",
+        "substrate": "In fresh trials start 0 with 48,000. Change the station that receives one unit.",
+        "observer": "Observer 0",
+        "clock": "Groups 16,001 through 21,445",
+        "reading": "A single grant at 27 changes the shape. No shift of the earlier pattern fits it.",
+        "values": [
+          {
+            "label": "Both with grant at 75",
+            "value": "705"
+          },
+          {
+            "label": "Both with grant at 29",
+            "value": "739"
+          },
+          {
+            "label": "Both with grant at 46",
+            "value": "700"
+          },
+          {
+            "label": "Both with grant at 27",
+            "value": "699"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clock-forecast",
+    "title": "Can 0 forecast two periods and a distant signal?",
+    "rows": [
+      "OW-02",
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7c0bed1f8c35a62c0169a90a9393a944d7542599/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/choice/trine/quarter/four/stream/local/late/overlap/README.md#a-signal-forecast-using-the-same-calibration",
+    "preparation": "Use seed 1479 B, 48,000 units at 0 and the known contacts. Withhold the seed from the reader. Compare the original purchase with an extra unit at 27 on its own 190th new receipt.",
+    "scope": "OW-02, OW-03 and OW-27 calibration. Work is measured in payments. Signal response includes handling. A physical energy scale and a flight time still require independent measurements.",
+    "frames": [
+      {
+        "label": "Freeze the forecast",
+        "substrate": "Retain 0’s own entries and, early on, one parity bit per direct return from 5.",
+        "observer": "Observer 0",
+        "clock": "First issue of group 1,925",
+        "reading": "Predict the complete words, marks and collection bills before running the remaining payments.",
+        "values": [
+          {
+            "label": "Complete groups",
+            "value": "1924"
+          },
+          {
+            "label": "With clock parity",
+            "value": "375"
+          }
+        ]
+      },
+      {
+        "label": "Match two periods",
+        "substrate": "Compare matched contacts on each sender’s own receipt clock.",
+        "observer": "Observers 0, 3 and 5",
+        "clock": "Baseline with ordinary priority",
+        "reading": "The first interval at 3 takes 2,582 receipts. Every later matched span takes 2,583.",
+        "values": [
+          {
+            "label": "Groups for 3",
+            "value": "1,919"
+          },
+          {
+            "label": "Receipts at 3",
+            "value": "2,583"
+          },
+          {
+            "label": "Groups for 5",
+            "value": "5,445"
+          },
+          {
+            "label": "Receipts at 5",
+            "value": "6,432"
+          }
+        ]
+      },
+      {
+        "label": "Follow the pulse",
+        "substrate": "Let 27 receive the extra unit. Compare the first change in the sequence of returns from 5.",
+        "observer": "Observer 0",
+        "clock": "First changed group 5,548",
+        "reading": "The return moves one group earlier. The first changed entry at 0 survives the priority reversal.",
+        "values": [
+          {
+            "label": "First change at 5",
+            "value": "13,102"
+          },
+          {
+            "label": "First change at 0",
+            "value": "23,167"
+          }
+        ]
+      },
+      {
+        "label": "Read 5’s clock",
+        "substrate": "Check the corresponding credit carried by the changed payment.",
+        "observer": "Observer 0",
+        "clock": "Direct return 2,184 from 5",
+        "reading": "The report shows one additional receipt at 5 on the earlier arrival.",
+        "values": [
+          {
+            "label": "Original",
+            "value": "6,551"
+          },
+          {
+            "label": "With pulse",
+            "value": "6,552"
+          }
+        ]
+      },
+      {
+        "label": "Check the bills",
+        "substrate": "Count payments to collection across all stations in each trial.",
+        "observer": "All 22 stations",
+        "clock": "End of both purchases",
+        "reading": "The extra payment exits at 27. The order effect reached 0 without changing its final delivery totals.",
+        "values": [
+          {
+            "label": "Baseline",
+            "value": "48,000"
+          },
+          {
+            "label": "With pulse",
+            "value": "48,001"
+          },
+          {
+            "label": "Books matched",
+            "value": "88"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "leaf-overlap",
+    "title": "Can 0 distinguish two preparations that agree on every isolated payment?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7c0bed1f8c35a62c0169a90a9393a944d7542599/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/choice/trine/quarter/four/stream/local/late/overlap/READOUT.md",
+    "preparation": "After B at seed 1478, give 27 and 71 one unit each or give 71 both. After clearance ask observer 0 to distinguish the two choices.",
+    "scope": "OW-03. The serial comparison waits for clearance. Each batch is a separate continuation. The theorem for isolated payments includes all later repetitions on this tree.",
+    "frames": [
+      {
+        "label": "Ask one at a time",
+        "substrate": "Give 0 one unit and wait for clearance before each new grant.",
+        "observer": "Observer 31",
+        "clock": "Successive payments to 46",
+        "reading": "The same seven answers recur forever. Observer 0 receives identical serial replies.",
+        "values": [
+          {
+            "label": "27 and 71",
+            "value": "1010100"
+          },
+          {
+            "label": "71 twice",
+            "value": "1010100"
+          }
+        ]
+      },
+      {
+        "label": "Overlap the payments",
+        "substrate": "Change the size of a single grant at 0. Compare the signed payment order.",
+        "observer": "Observer 0",
+        "clock": "First 404 purchase sizes",
+        "reading": "Only one size changes the signed sequence on this preparation. Every channel count still agrees.",
+        "values": [
+          {
+            "label": "Sizes",
+            "value": "404"
+          },
+          {
+            "label": "Decisive size",
+            "value": "72"
+          }
+        ]
+      },
+      {
+        "label": "Read a direction",
+        "substrate": "Give 72 at once. Look at the direction of a single entry.",
+        "observer": "Observer 0",
+        "clock": "Entry 164",
+        "reading": "Both priorities and service traversals preserve the difference.",
+        "values": [
+          {
+            "label": "27 and 71",
+            "value": "Receives"
+          },
+          {
+            "label": "71 twice",
+            "value": "Pays"
+          }
+        ]
+      },
+      {
+        "label": "Use the clock report",
+        "substrate": "Give 73 instead. The entire signed word agrees again. Keep the dates that 0 hears from 5.",
+        "observer": "Observer 0",
+        "clock": "Receipt 47",
+        "reading": "This one-unit difference remains through every larger size tested.",
+        "values": [
+          {
+            "label": "27 and 71",
+            "value": "17,316"
+          },
+          {
+            "label": "71 twice",
+            "value": "17,315"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "variable-interval",
+    "title": "Do all 729 triples determine the clock at N?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7c0bed1f8c35a62c0169a90a9393a944d7542599/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/half_step/PAIRED_GENERATOR.md",
+    "preparation": "On each bounded Level 202 collar, supply the paired donor program. Observer N records a pair of three-valued answers every 14 receipts.",
+    "scope": "OW-03 and OW-30 timing test. The generator, sharp measurements and three duration mixtures are hypotheses. The final comparison is a prediction for a detector operation that remains open.",
+    "frames": [
+      {
+        "label": "Read three correlations",
+        "substrate": "Compare adjacent reports for each question. Use these three values to fit the timing laws.",
+        "observer": "Observer 33358336",
+        "clock": "14 receipts apart",
+        "reading": "A constant duration misses at least one of the measured correlations.",
+        "values": [
+          {
+            "label": "A",
+            "value": "7/16"
+          },
+          {
+            "label": "B",
+            "value": "1/16"
+          },
+          {
+            "label": "A + B",
+            "value": "1/4"
+          }
+        ]
+      },
+      {
+        "label": "Check two steps",
+        "substrate": "With the middle measurement present, count how often A ends where it started.",
+        "observer": "Observer 33358336",
+        "clock": "28 receipts apart",
+        "reading": "Three different distributions of time intervals fit every triple count in the same programmed census.",
+        "values": [
+          {
+            "label": "Windows",
+            "value": "20,736"
+          },
+          {
+            "label": "A repeats",
+            "value": "9,558"
+          },
+          {
+            "label": "Triple cells",
+            "value": "729"
+          }
+        ]
+      },
+      {
+        "label": "Separate the clocks",
+        "substrate": "Consider a proposed experiment that prevents the middle measurement while preserving both evolutions.",
+        "observer": "Observer 33358336",
+        "clock": "Forecast for two steps",
+        "reading": "Predicted A repeat fractions now differ. Hiding a written result would leave the previous fraction unchanged.",
+        "values": [
+          {
+            "label": "Clock 1",
+            "value": "0.65384"
+          },
+          {
+            "label": "Clock 2",
+            "value": "0.48639"
+          },
+          {
+            "label": "Clock 3",
+            "value": "0.73643"
+          }
+        ]
+      }
+    ]
+  }
+]
