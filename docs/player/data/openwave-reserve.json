@@ -1,0 +1,156 @@
+[
+  {
+    "id": "three-questions",
+    "title": "Which questions can one qubit answer?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/564a7c7a155d5a03cc4d73b251c0539706657ef3/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/blind/RESERVE.md",
+    "preparation": "Level 202, seed 1486. Start 40 first with doors 00020101. Use the new threshold of 32 and read the answers in turns of three issues at 40.",
+    "scope": "The equal pairs and the reserve rules are supplied. The six balanced preparations pass the three qubit tests. A larger menu or the reports from 19 can reveal more information.",
+    "frames": [
+      {
+        "label": "One question for one unit",
+        "substrate": "Start with one unit at 21 or 38. Advance the same grant at 8 to switch from A to D. At 23 reserve one extra unit.",
+        "observer": "40",
+        "clock": "Find the first two-turn gap starting at gap six. Read it and the following two gaps on the local clock.",
+        "reading": "The third return in this group comes one turn earlier or later. Those are the two answers.",
+        "values": [
+          {
+            "label": "A · unit at 21",
+            "value": "44, 46, 48, 49"
+          },
+          {
+            "label": "A · unit at 38",
+            "value": "44, 46, 47, 49"
+          },
+          {
+            "label": "Yes",
+            "value": "212"
+          },
+          {
+            "label": "No",
+            "value": "221"
+          }
+        ]
+      },
+      {
+        "label": "Read relative phase",
+        "substrate": "In the selected pair of intakes, release the reserve when neither side pays. If unused, release at the third intake.",
+        "observer": "23 and 40",
+        "clock": "Each side pays once over two intakes. Look for the earlier return at 40.",
+        "reading": "Advancing the grant reverses which placement gives aligned arrivals.",
+        "values": [
+          {
+            "label": "A · at 21",
+            "value": "221"
+          },
+          {
+            "label": "A · at 38",
+            "value": "212"
+          },
+          {
+            "label": "D · at 21",
+            "value": "212"
+          },
+          {
+            "label": "D · at 38",
+            "value": "221"
+          }
+        ]
+      },
+      {
+        "label": "Change the question",
+        "substrate": "For placement, use the reserve if the first intake lacks 38. For setting, use it if the first intake lacks 10. Otherwise wait until the third intake.",
+        "observer": "40",
+        "clock": "Read each row in order A21, A38, D21, D38. Compare the entire signed payment record as well as the return gaps.",
+        "reading": "All twelve trials give just two signed records. This comparison leaves out the extra reports from 19.",
+        "values": [
+          {
+            "label": "Placement",
+            "value": "221   212   221   212"
+          },
+          {
+            "label": "Setting",
+            "value": "212   212   221   221"
+          },
+          {
+            "label": "Phase",
+            "value": "221   212   212   221"
+          },
+          {
+            "label": "Signed records",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Keep the placement balanced",
+        "substrate": "Take A38 and D21 once each. Then take A21 and D38 once each. Each pair has both placements and both settings.",
+        "observer": "40",
+        "clock": "Count yes answers within the aligned pair, then within the opposite pair.",
+        "reading": "One question separates the pairs with certainty. The other two divide each pair equally.",
+        "values": [
+          {
+            "label": "Phase",
+            "value": "2 and 0"
+          },
+          {
+            "label": "Placement",
+            "value": "1 and 1"
+          },
+          {
+            "label": "Setting",
+            "value": "1 and 1"
+          }
+        ]
+      },
+      {
+        "label": "Try a late payment",
+        "substrate": "Always release the reserve at the third intake. The budget is unchanged.",
+        "observer": "40",
+        "clock": "Now also watch for two successive one-turn gaps and include the preceding gap.",
+        "reading": "Only A38 gives 311. No qubit calibrated to all three previous questions can account for this reading.",
+        "values": [
+          {
+            "label": "Late release",
+            "value": "221   311   221   221"
+          },
+          {
+            "label": "Middle release",
+            "value": "212   311   212   212"
+          },
+          {
+            "label": "Immediate release",
+            "value": "212   212   212   212"
+          }
+        ]
+      },
+      {
+        "label": "Count all release rules",
+        "substrate": "For each of four first intakes choose one of three release times. Predict from the fixed-time trials.",
+        "observer": "23 and 40",
+        "clock": "Compare frequencies on all six balanced pairs. Check the eigenvalues required of each qubit effect.",
+        "reading": "The three questions fit a qubit on this restricted menu. The full menu exposes further distinctions.",
+        "values": [
+          {
+            "label": "Informative fits",
+            "value": "6"
+          },
+          {
+            "label": "Constant",
+            "value": "8"
+          },
+          {
+            "label": "Outside",
+            "value": "67"
+          },
+          {
+            "label": "Rules",
+            "value": "81"
+          }
+        ]
+      }
+    ]
+  }
+]

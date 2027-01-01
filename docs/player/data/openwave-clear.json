@@ -1,0 +1,123 @@
+[
+  {
+    "id": "clearing-payment",
+    "title": "Who receives the clearing payment?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50de691ffe56b4f5fc8767bed647ac0b95585dbd/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/blind/CLEAR.md",
+    "preparation": "Bounded Level 202, seed 1486. Use opening 00020101 and start 40 first. Place one unit at 21 or 38. Each sponsor gets 600 units.",
+    "scope": "Each active trial has one clearing payment among five issues. The customer registrations use matched copies. Classical timing explains these readings.",
+    "frames": [
+      {
+        "label": "One extra unit",
+        "substrate": "Give 38 one unit at receipt 23. Give 8 four units at receipt 45 in A or 44 in D.",
+        "observer": "23",
+        "clock": "At the intake bringing 23 above 47 receipts, give it one extra unit before it issues.",
+        "reading": "Watch the first issue that brings the balance back to zero. Doors 0, 1 and 2 lead to 40, 10 and 38.",
+        "values": [
+          {
+            "label": "First intake",
+            "value": "34"
+          },
+          {
+            "label": "Payments from each side",
+            "value": "1"
+          },
+          {
+            "label": "Issues in two intakes",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "label": "One unit at 21",
+        "substrate": "Count a credit for each receipt and the extra unit, then subtract one per issue.",
+        "observer": "23",
+        "clock": "Use intakes 34 and 35. Compare which customer receives the first payment clearing the balance.",
+        "reading": "In D all three arrivals come at once. With the grant, one unit must wait until intake 35.",
+        "values": [
+          {
+            "label": "A · customer",
+            "value": "10 · receipt 25"
+          },
+          {
+            "label": "D · customer",
+            "value": "40 · receipt 18"
+          },
+          {
+            "label": "A · clears at",
+            "value": "34"
+          },
+          {
+            "label": "D · clears at",
+            "value": "35"
+          }
+        ]
+      },
+      {
+        "label": "One unit at 38",
+        "substrate": "Count a credit for each receipt and the extra unit, then subtract one per issue.",
+        "observer": "23",
+        "clock": "Use intakes 34 and 35. Compare which customer receives the first payment clearing the balance.",
+        "reading": "In A only 40 pays at intake 34. The grant funds one more issue, through door 0.",
+        "values": [
+          {
+            "label": "A · customer",
+            "value": "40 · receipt 17"
+          },
+          {
+            "label": "D · customer",
+            "value": "10 · receipt 25"
+          },
+          {
+            "label": "A · clears at",
+            "value": "34"
+          },
+          {
+            "label": "D · clears at",
+            "value": "34"
+          }
+        ]
+      },
+      {
+        "label": "Can 40 tell?",
+        "substrate": "With D, both customers have identical payment sequences across placements. Register each with 23 on a separate copy.",
+        "observer": "40",
+        "clock": "On payments from 23, subtract 47 from the carried receipt number. Accept 1 or a 4 directly after a 3.",
+        "reading": "Only the 50 then 51 sequence qualifies here. On its own copy, 10 accepts a difference of 2.",
+        "values": [
+          {
+            "label": "Unit at 21 · reports",
+            "value": "50, 51"
+          },
+          {
+            "label": "Unit at 38 · reports",
+            "value": "49, 51"
+          }
+        ]
+      },
+      {
+        "label": "Delay the grant",
+        "substrate": "Give 23 its extra unit only after its receipt count exceeds 51. Keep the other settings.",
+        "observer": "40 and 10",
+        "clock": "Apply exactly the same tests to the two direct journals.",
+        "reading": "Neither accepts. Door 2 clears the grant. The full arrival lists from both sides stay unchanged.",
+        "values": [
+          {
+            "label": "Clearing customer",
+            "value": "38"
+          },
+          {
+            "label": "Accepted payments",
+            "value": "0"
+          },
+          {
+            "label": "Intakes checked",
+            "value": "160"
+          }
+        ]
+      }
+    ]
+  }
+]

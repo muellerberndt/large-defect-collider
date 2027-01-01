@@ -1,0 +1,136 @@
+[
+  {
+    "id": "fifth-observer",
+    "title": "Can the same clock time a fifth observer?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/564a7c7a155d5a03cc4d73b251c0539706657ef3/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/blind/DURATIONS.md",
+    "preparation": "Bounded Level 202, seed 1486. Use the advanced grant at 8, reversed priority and a threshold of 23. Then test all six intake orders on a separate preparation.",
+    "scope": "Test of a shared table and fixed delivery times within each history. The example durations are supplied. No independent physical time or propagation speed is inferred.",
+    "frames": [
+      {
+        "label": "Two placements, one sponsor record",
+        "substrate": "Start the single unit at 21 or 38. At 23, watch the arrivals from 40 on intakes 34, 35 and 36.",
+        "observer": "40",
+        "clock": "Compare the sponsor’s complete signed book and every carried report through its 36th payment to 23.",
+        "reading": "Both agree. Any clock reading derived from this prefix alone gives the same ratio of the two dispatch intervals.",
+        "values": [
+          {
+            "label": "Signed entries",
+            "value": "124"
+          },
+          {
+            "label": "Reports",
+            "value": "17"
+          },
+          {
+            "label": "Last reported credit",
+            "value": "16"
+          }
+        ]
+      },
+      {
+        "label": "Where is the extra entry?",
+        "substrate": "At 23, match the same payments by ordinal. Each interval includes both endpoints.",
+        "observer": "23",
+        "clock": "Digits 0–2 are issues and 3–5 are receipts. The longer word contains the shorter with extra entries.",
+        "reading": "At 21’s placement the first word is longer and the second shorter. A positive duration per entry would change the ratio, contrary to fixed delivery time and the sponsor reading.",
+        "values": [
+          {
+            "label": "21 · first",
+            "value": "3 4 5 2 0 1 3"
+          },
+          {
+            "label": "21 · second",
+            "value": "3 2 3"
+          },
+          {
+            "label": "38 · first",
+            "value": "3 5 2 0 3"
+          },
+          {
+            "label": "38 · second",
+            "value": "3 4 1 2 3"
+          }
+        ]
+      },
+      {
+        "label": "Time each adjacent pair",
+        "substrate": "Charge each step by the two entries it connects. Apply the same table at both sponsors and both relays.",
+        "observer": "19, 8, 23 and 40",
+        "clock": "The example units come from one possible timing assignment. Splitting an interval can preserve its total.",
+        "reading": "Both ratios agree. All first-arm and reflected-arm payments fit stationary delays on each tested history.",
+        "values": [
+          {
+            "label": "21 · first",
+            "value": "18"
+          },
+          {
+            "label": "21 · second",
+            "value": "9"
+          },
+          {
+            "label": "38 · first",
+            "value": "18"
+          },
+          {
+            "label": "38 · second",
+            "value": "9"
+          }
+        ]
+      },
+      {
+        "label": "Ask a fifth observer",
+        "substrate": "Change preparations. On the six-unit trial, 23’s entries 12, 19 and 24 pay 38’s entries 2, 6 and 8.",
+        "observer": "23 and 38",
+        "clock": "The adjacent-pair table stays fixed. Match all three tickets before comparing gaps.",
+        "reading": "The two departures are equally spaced. The first arrival gap lasts twice as long as the second.",
+        "values": [
+          {
+            "label": "23 · first",
+            "value": "27"
+          },
+          {
+            "label": "23 · second",
+            "value": "27"
+          },
+          {
+            "label": "38 · first",
+            "value": "18"
+          },
+          {
+            "label": "38 · second",
+            "value": "9"
+          }
+        ]
+      },
+      {
+        "label": "Can another table fix this?",
+        "substrate": "Subtract consecutive transfer times on each direct arm. This yields 130 distinct comparisons from the phase trials.",
+        "observer": "23 and 38",
+        "clock": "Exact elimination forces these two ratios for every shared positive adjacent-pair table fitting the sponsor links.",
+        "reading": "A change of units cannot repair this difference. Booking delays, other delivery times or clocks using more information could account for it.",
+        "values": [
+          {
+            "label": "Departure ratio",
+            "value": "1"
+          },
+          {
+            "label": "Arrival ratio",
+            "value": "2"
+          },
+          {
+            "label": "Intake orders",
+            "value": "6"
+          },
+          {
+            "label": "Histories",
+            "value": "168"
+          }
+        ]
+      }
+    ]
+  }
+]

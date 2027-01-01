@@ -1,0 +1,107 @@
+[
+  {
+    "id": "last-payments",
+    "title": "What do three last payments predict across the ring?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50de691ffe56b4f5fc8767bed647ac0b95585dbd/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/lattice/complement/FOREST.md",
+    "preparation": "Bounded Level 202, seed 1486. Use 80 openings and four cuts of each history. Both receipt priorities and paces repeat the comparison.",
+    "scope": "The positive matrix describes a spatial path with specified ends. The laboratory supplies the copies and two test units. No elapsed time or energy follows.",
+    "frames": [
+      {
+        "label": "Read the last payment",
+        "substrate": "Stop the sponsors on a copy. Let workers 8, 21, 38, 23, 10 and 3 finish their payments in this ring.",
+        "observer": "3, 8 and 21",
+        "clock": "Stop at 8’s 24th through 27th receipts from 19, each on a separate copy.",
+        "reading": "Write one for a last payment to the next worker and zero otherwise. A last payment to a worker requires a later issue there, so the arrows cannot form a cycle.",
+        "values": [
+          {
+            "label": "Openings",
+            "value": "80"
+          },
+          {
+            "label": "Cuts each",
+            "value": "4"
+          },
+          {
+            "label": "Lists",
+            "value": "320"
+          }
+        ]
+      },
+      {
+        "label": "Read 010 at 3, 8 and 21",
+        "substrate": "Two successive zeros allow two directions for the later payment. Each other bit pair allows one. Count the resulting possibilities across the other side.",
+        "observer": "38, 23 and 10",
+        "clock": "Read the first discharge. Then fund 8 and 23 once each and read the new bill.",
+        "reading": "The counts agree with the spatial prediction. The final count also uses the service rule. Neighboring positions have different frequencies.",
+        "values": [
+          {
+            "label": "Cases",
+            "value": "34"
+          },
+          {
+            "label": "38 reads one",
+            "value": "8"
+          },
+          {
+            "label": "23 reads one",
+            "value": "9"
+          },
+          {
+            "label": "23 then pays 38",
+            "value": "15"
+          }
+        ]
+      },
+      {
+        "label": "Read 101 at 3, 8 and 21",
+        "substrate": "Two successive zeros allow two directions for the later payment. Each other bit pair allows one. Count the resulting possibilities across the other side.",
+        "observer": "38, 23 and 10",
+        "clock": "Read the first discharge. Then fund 8 and 23 once each and read the new bill.",
+        "reading": "The counts agree with the spatial prediction. The final count also uses the service rule. Neighboring positions have different frequencies.",
+        "values": [
+          {
+            "label": "Cases",
+            "value": "13"
+          },
+          {
+            "label": "38 reads one",
+            "value": "5"
+          },
+          {
+            "label": "23 reads one",
+            "value": "4"
+          },
+          {
+            "label": "23 then pays 38",
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "label": "Remove the condition",
+        "substrate": "Include all the copies. A rule that counts every bit pair independently would accidentally include two directed cycles.",
+        "observer": "8 and 23",
+        "clock": "Count three worker steps across the ring.",
+        "reading": "Each worker has the same frequency. The opposite readings have negative covariance, incompatible with a stationary positive transfer for this bit.",
+        "values": [
+          {
+            "label": "One at 8",
+            "value": "11/40"
+          },
+          {
+            "label": "Both one",
+            "value": "3/40"
+          },
+          {
+            "label": "Covariance",
+            "value": "-1/1600"
+          }
+        ]
+      }
+    ]
+  }
+]
