@@ -275,6 +275,8 @@ export const openwaveCases = [
   {id: 'two-optical-catches', file: 'followups', revision: 'ca5ace46e', rows: ['OW-02', 'OW-09'], question: 'What can the other optical catch pay?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'two-clock-bits', file: 'phases', group: '2b', revision: 'b25459a3f', rows: ['OW-26', 'OW-27'], question: 'How much must observer 186 remember from one clock report?'},
+  {id: 'phase-at-38', file: 'phaseclock', revision: 'e0f96d8cb', rows: ['OW-03'], question: 'Can 38 predict the phase before 10 checks it?'},
+  {id: 'nine-schedules', file: 'phaseclock', revision: 'e0f96d8cb', rows: ['OW-03', 'OW-27'], question: 'How steady can 40’s clock be across nine schedules?'},
   {id: 'which-neighbour', file: 'neighbour', revision: '0b312aca8', rows: ['OW-03', 'OW-27'], question: 'Which neighbour lets 38 predict the next report?'},
   {id: 'eight-payments', file: 'eight', revision: '0de25f95b', rows: ['OW-03', 'OW-27'], question: 'How long does 19 wait for a reply from 8?'},
   {id: 'one-more-receipt', file: 'questions', revision: 'f9bc104fd', rows: ['OW-02', 'OW-03'], question: 'Can one more receipt hide a phase change from 19?'},

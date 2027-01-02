@@ -1,0 +1,211 @@
+[
+  {
+    "id": "phase-at-38",
+    "title": "Can 38 predict the phase before 10 checks it?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e0f96d8cb78121347be4e46473e5658f54f1e60a/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/PHASE_CLOCK.md",
+    "preparation": "Bounded Level 202, seed 1486. Fund 10 directly and switch. Register 38 with 23. Compare relay 8 waiting 68 or 69 receipts with omitting the purchase.",
+    "scope": "The phase is a gap between payments. The same reading survives without a probe at 8. A classical controller with memory can explain the comparison.",
+    "frames": [
+      {
+        "label": "Find the first excess",
+        "substrate": "Use ordinary priority and the unshifted preparation. Keep 38’s local book.",
+        "observer": "38",
+        "clock": "Every third receipt, compare the count from 23 with twice the receipt number.",
+        "reading": "The first excess starts the test. No worker purchase date is needed.",
+        "values": [
+          {
+            "label": "Receipt",
+            "value": "30"
+          },
+          {
+            "label": "Twice the count",
+            "value": "60"
+          },
+          {
+            "label": "Report",
+            "value": "61"
+          }
+        ]
+      },
+      {
+        "label": "Read the phase",
+        "substrate": "Take the report two receipts later. Subtract it from twice the starting count plus five.",
+        "observer": "38",
+        "clock": "Keep the probe setting hidden. All three settings return the same bit.",
+        "reading": "One predicts a temporary gap of two at 10 and then four gaps of three. The bit alone leaves two possible preparations.",
+        "values": [
+          {
+            "label": "Receipt",
+            "value": "32"
+          },
+          {
+            "label": "With probe",
+            "value": "64"
+          },
+          {
+            "label": "Without",
+            "value": "64"
+          },
+          {
+            "label": "Bit",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Check four gaps at 10",
+        "substrate": "Count own receipts between paying 23 and paying 3. Compare with 38 after both readings.",
+        "observer": "10",
+        "clock": "Read the last gap at receipt 33. At receipt 54 check the last four.",
+        "reading": "The sample at 33 and the phase report at 38 have no established order. The later check follows both.",
+        "values": [
+          {
+            "label": "First gap",
+            "value": "2"
+          },
+          {
+            "label": "No probe",
+            "value": "2"
+          },
+          {
+            "label": "Predicted",
+            "value": "3"
+          },
+          {
+            "label": "Four agree",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "label": "Ask 19 to compare",
+        "substrate": "Check the gap ending at return 44. Now also try holding the original phase.",
+        "observer": "19",
+        "clock": "Count one turn per three issues. Keep the same probe while comparing commands.",
+        "reading": "With wait 68, the phase changes the gap. With wait 69, the two commands agree.",
+        "values": [
+          {
+            "label": "68 · hold",
+            "value": "1"
+          },
+          {
+            "label": "68 · switch",
+            "value": "2"
+          },
+          {
+            "label": "69 · hold",
+            "value": "2"
+          },
+          {
+            "label": "69 · switch",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Find the first difference",
+        "substrate": "Check which of the original forecasts required paying 8. The report histories at 38 match through receipt 70.",
+        "observer": "38",
+        "clock": "At receipt 71 compare the report from 23 with the no-purchase control.",
+        "reading": "38 can now tell the purchase was omitted. It could not have known this when it read the phase.",
+        "values": [
+          {
+            "label": "Receipt",
+            "value": "71"
+          },
+          {
+            "label": "With probe",
+            "value": "142"
+          },
+          {
+            "label": "Omitted",
+            "value": "143"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nine-schedules",
+    "title": "How steady can 40’s clock be across nine schedules?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e0f96d8cb78121347be4e46473e5658f54f1e60a/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/PHASE_CLOCK.md",
+    "preparation": "Bounded Level 202, seed 1486. Keep 38 registered with 21. Use nine even worker shifts from 0 through 16. Match ten receipts from 23 by ordinal.",
+    "scope": "Assume the ratios at 38 transfer across identical journals and total delay on each link stays constant within each trial. The test allows different rates and delays across trials.",
+    "frames": [
+      {
+        "label": "Match ten receipts",
+        "substrate": "In each schedule, 38 has the same complete journal. Match the ten payments with 23’s issues.",
+        "observer": "38 and 23",
+        "clock": "Count payments from 40 that 23 had received before each issue to 38.",
+        "reading": "Both endpoints have the same counts in every schedule. Intermediate counts change.",
+        "values": [
+          {
+            "label": "First entry",
+            "value": "129"
+          },
+          {
+            "label": "Last entry",
+            "value": "233"
+          },
+          {
+            "label": "First count",
+            "value": "86"
+          },
+          {
+            "label": "Last count",
+            "value": "154"
+          }
+        ]
+      },
+      {
+        "label": "Follow the shorter gap",
+        "substrate": "Subtract consecutive counts at 23. Each new schedule moves the reduction to the next gap.",
+        "observer": "23",
+        "clock": "Compare the first, middle and last schedules. The proof uses all nine.",
+        "reading": "The smaller count gives an upper bound on that interval if 40’s turns stay within a given range.",
+        "values": [
+          {
+            "label": "Shift 0",
+            "value": "6 8 8 8 8 8 8 8 6"
+          },
+          {
+            "label": "Shift 8",
+            "value": "8 8 8 8 6 8 8 8 6"
+          },
+          {
+            "label": "Shift 16",
+            "value": "8 8 8 8 8 8 8 8 4"
+          }
+        ]
+      },
+      {
+        "label": "Split at entry 189",
+        "substrate": "Allow each test its own turn lengths. Try a longest turn at most 1.12 times the shortest.",
+        "observer": "38",
+        "clock": "Bound the fractions before and after entry 189 using all nine schedules.",
+        "reading": "The lower bounds alone add to more than one. At least one schedule needs a larger ratio, or a timing assumption must fail.",
+        "values": [
+          {
+            "label": "Before",
+            "value": "0.573576"
+          },
+          {
+            "label": "After",
+            "value": "0.427012"
+          },
+          {
+            "label": "Sum",
+            "value": "1.000588"
+          }
+        ]
+      }
+    ]
+  }
+]
