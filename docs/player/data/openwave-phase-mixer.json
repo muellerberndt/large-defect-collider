@@ -250,6 +250,80 @@
           }
         ],
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cbab517d948c3c1a828b2086e69709d5e1182cdd/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/balance/mixer/ordinal.py"
+      },
+      {
+        "label": "Move one grant between receipts",
+        "substrate": "Keep the left grant fixed. Give the right one on the intervening receipt instead of either primary. Use the double middle launch at the first appointment.",
+        "observer": "65252 · count triples before the split",
+        "clock": "Swap only the right launch. The earlier primaries give three or two triples. The later primaries give three or four. In between, both give three.",
+        "reading": "Only seven stations change their signed pages in these paired intervening trials. All seven are on the right circuit. The forecast of a match to the later primary missed half the trials.",
+        "values": [
+          {
+            "label": "First launch · before / between / after",
+            "value": "3 / 3 / 3"
+          },
+          {
+            "label": "Opposite · before / between / after",
+            "value": "2 / 3 / 4"
+          },
+          {
+            "label": "Later forecast correct",
+            "value": "224 of 448"
+          },
+          {
+            "label": "Neighbour’s deadline correct",
+            "value": "448 of 448"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/09773d99ed490e2c2303d0fc7454d3ac568674b9/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/balance/mixer/between/README.md"
+      },
+      {
+        "label": "Let each station set its own appointment",
+        "substrate": "The left station acts when 65275 pays it. On the right use a receipt from 62081 for a primary trial or an issue to 65153 for the intervening one.",
+        "observer": "65252 · begin after 65255 pays",
+        "clock": "In the native rerun the right station can act one service earlier on the intervening trials. It has no opportunity to spend in between.",
+        "reading": "The local instructions reproduce all signed operations on this panel. Nobody has to watch a shared timer.",
+        "values": [
+          {
+            "label": "Original starts",
+            "value": "320"
+          },
+          {
+            "label": "Delayed starts",
+            "value": "448"
+          },
+          {
+            "label": "Intervening starts",
+            "value": "448"
+          },
+          {
+            "label": "Complete matches",
+            "value": "1,216 of 1,216"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/09773d99ed490e2c2303d0fc7454d3ac568674b9/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/balance/mixer/between/README.md"
+      },
+      {
+        "label": "Follow an unprobed return",
+        "substrate": "Remove both grants. On the middle ring use two companion readings at 65180 to predict when 65166 will hear from 65165.",
+        "observer": "65166 · between clock receipts or alongside one",
+        "clock": "On the patch and the small sphere every positive answer has eight matched payments, four out and four back. The reverse route breaks after one or three.",
+        "reading": "This is a directed pattern of payments inside one circuit. Its wavelength between circuits is still unknown.",
+        "values": [
+          {
+            "label": "Correct comparisons",
+            "value": "2,048 of 2,048"
+          },
+          {
+            "label": "Forward returns",
+            "value": "1,024"
+          },
+          {
+            "label": "Reverse returns",
+            "value": "0"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/09773d99ed490e2c2303d0fc7454d3ac568674b9/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/balance/mixer/free_wave/README.md"
       }
     ],
     "payments": [

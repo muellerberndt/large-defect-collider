@@ -14,6 +14,7 @@ from openwave_signal_balance import PATH as BALANCE, ROOT
 from openwave_six_receipts import payment
 
 REV = "cbab517d948c3c1a828b2086e69709d5e1182cdd"
+LOCAL_REV = "09773d99ed490e2c2303d0fc7454d3ac568674b9"
 PLAN_REV = "5376d4df8db935473e32c3e3204e5ed497c94cd4"
 DIGEST = "f37d6cf6fbd74036181fee5b96de1a822babae8a2129ced55875b543b06be91c"
 PATH = BALANCE / "mixer"
@@ -166,6 +167,8 @@ def export(candidate):
     # Verify both clocks against the complete signed records before replay.
     reader(candidate / PATH / "read.py")["check"]()
     reader(candidate / PATH / "ordinal.py")["check"]()
+    reader(candidate / PATH / "between/read.py")["check"]()
+    reader(candidate / PATH / "free_wave/read.py")["check"]()
     source = f"{ROOT}/{REV}/model/candidate_laws/level_indexed_repair/{PATH}"
 
     def names(values):
@@ -287,11 +290,58 @@ def export(candidate):
             ("Entry shift on 5", 1),
         ),
     ]
-    frames[-3]["source"] = source.replace(
-        REV, "c3e0fb8b04c8f29f691d998d1d0ab78c4b171723"
-    ) + "/DELAY_PLAN.md"
+    frames[-3]["source"] = (
+        source.replace(REV, "c3e0fb8b04c8f29f691d998d1d0ab78c4b171723")
+        + "/DELAY_PLAN.md"
+    )
     frames[-1]["source"] = source + "/ordinal.py"
     frames[2]["source"] = source.replace(REV, PLAN_REV) + "/PLAN.md"
+    more = [
+        (
+            "between",
+            frame(
+                "Move one grant between receipts",
+                "Keep the left grant fixed. Give the right one on the intervening receipt instead of either primary. Use the double middle launch at the first appointment.",
+                "65252 · count triples before the split",
+                "Swap only the right launch. The earlier primaries give three or two triples. The later primaries give three or four. In between, both give three.",
+                "Only seven stations change their signed pages in these paired intervening trials. All seven are on the right circuit. The forecast of a match to the later primary missed half the trials.",
+                ("First launch · before / between / after", "3 / 3 / 3"),
+                ("Opposite · before / between / after", "2 / 3 / 4"),
+                ("Later forecast correct", "224 of 448"),
+                ("Neighbour’s deadline correct", "448 of 448"),
+            ),
+        ),
+        (
+            "between",
+            frame(
+                "Let each station set its own appointment",
+                "The left station acts when 65275 pays it. On the right use a receipt from 62081 for a primary trial or an issue to 65153 for the intervening one.",
+                "65252 · begin after 65255 pays",
+                "In the native rerun the right station can act one service earlier on the intervening trials. It has no opportunity to spend in between.",
+                "The local instructions reproduce all signed operations on this panel. Nobody has to watch a shared timer.",
+                ("Original starts", 320),
+                ("Delayed starts", 448),
+                ("Intervening starts", 448),
+                ("Complete matches", "1,216 of 1,216"),
+            ),
+        ),
+        (
+            "free_wave",
+            frame(
+                "Follow an unprobed return",
+                "Remove both grants. On the middle ring use two companion readings at 65180 to predict when 65166 will hear from 65165.",
+                "65166 · between clock receipts or alongside one",
+                "On the patch and the small sphere every positive answer has eight matched payments, four out and four back. The reverse route breaks after one or three.",
+                "This is a directed pattern of payments inside one circuit. Its wavelength between circuits is still unknown.",
+                ("Correct comparisons", "2,048 of 2,048"),
+                ("Forward returns", "1,024"),
+                ("Reverse returns", 0),
+            ),
+        ),
+    ]
+    for directory, step in more:
+        step["source"] = source.replace(REV, LOCAL_REV) + f"/{directory}/README.md"
+        frames.append(step)
     return [
         dict(
             id="phase-mixer",
