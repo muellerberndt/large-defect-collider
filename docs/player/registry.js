@@ -279,6 +279,8 @@ export const openwaveCases = [
   {id: 'two-currents', file: 'repeated', revision: 'd4bdb2f6a', rows: ['OW-02', 'OW-03'], question: 'Can four early changes predict two later currents?'},
   {id: 'paired-probe', file: 'repeated', revision: 'd4bdb2f6a', rows: ['OW-03'], question: 'Can one report change while both sponsors keep the same dates?'},
   {id: 'three-probes', file: 'repeated', revision: 'd4bdb2f6a', rows: ['OW-02', 'OW-03'], question: 'Can 19 read the first and third reports while skipping the second?'},
+  {id: 'six-receipts', file: 'six-receipts', revision: '4c31107d5', rows: ['OW-03', 'OW-30'], question: 'Can six receipts predict a distant rhythm?'},
+  {id: 'return-path', file: 'six-receipts', revision: '4c31107d5', rows: ['OW-03', 'OW-30'], question: 'Can eight payments return in three gaps and then four?'},
   {id: 'turn-pair', file: 'turn-pair', revision: '12f03f01c', rows: ['OW-03', 'OW-30'], question: 'Can two payments switch a distant rhythm and predict the next price?'},
   {id: 'price-rotation', file: 'clock-prices', revision: '9c4122526', rows: ['OW-03', 'OW-30'], question: 'Can three buyers predict a fourth observer’s rhythm?'},
   {id: 'midpoint', file: 'clock-prices', revision: '9c4122526', rows: ['OW-03', 'OW-27'], question: 'Does the second signal mark half the first clock’s interval?'},

@@ -1,0 +1,343 @@
+[
+  {
+    "id": "six-receipts",
+    "title": "Can six receipts predict a distant rhythm?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/4c31107d5775b25e736e6553ede38aa15a43a07a/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/SIX_RECEIPTS.md",
+    "preparation": "Compare 96 passive openings on two bounded Level 202 patches and a complete Level 5 sphere. Let payments run without further commands. Count receipts from release.",
+    "scope": "An archived comparison. The flags predict the slower phase or the faster rhythm on this interval. They give no absolute frequency, energy or wavelength.",
+    "payments": [
+      {
+        "from": 65176,
+        "to": 65183,
+        "door": 1,
+        "ordinal": 7,
+        "sendEntry": 40,
+        "receiveEntry": 39,
+        "sendCredit": 21,
+        "receiveCredit": 20
+      },
+      {
+        "from": 65183,
+        "to": 65180,
+        "door": 1,
+        "ordinal": 7,
+        "sendEntry": 42,
+        "receiveEntry": 43,
+        "sendCredit": 21,
+        "receiveCredit": 21
+      }
+    ],
+    "paymentsLabel": "Opening 54. Follow two matched payments after 65176 reads its flags. They precede the ninth arrival from 65157 at 65180.",
+    "frames": [
+      {
+        "label": "Read two flags",
+        "substrate": "On opening 54 take receipts 13 through 18. Check the pairs 14 and 15, then 17 and 18.",
+        "observer": "65176",
+        "clock": "Write one if no payment goes out between the two receipts. Otherwise write zero.",
+        "reading": "Only the first pair stays together. Predict the four marks at the distant receiver before comparing books.",
+        "values": [
+          {
+            "label": "14 and 15",
+            "value": "1"
+          },
+          {
+            "label": "17 and 18",
+            "value": "0"
+          },
+          {
+            "label": "Forecast",
+            "value": "0011"
+          }
+        ]
+      },
+      {
+        "label": "Check the distant marks",
+        "substrate": "Call arrivals from 65157 and 65171 P and S. Read P9, S9, P10 and S10.",
+        "observer": "65180",
+        "clock": "Write one when 65183 also pays in that intake. Otherwise write zero.",
+        "reading": "Opening 54 agrees. On opening 1 only the second pair stays together and the receiver sees the opposite phase.",
+        "values": [
+          {
+            "label": "54 observed",
+            "value": "0011"
+          },
+          {
+            "label": "1 forecast",
+            "value": "1100"
+          },
+          {
+            "label": "1 observed",
+            "value": "1100"
+          }
+        ]
+      },
+      {
+        "label": "Try matching flags",
+        "substrate": "Compare openings 0 and 2. Both have two zero flags and no group of three receipts at the sender.",
+        "observer": "65176 and 65180",
+        "clock": "Read the four marks from P5 to S6. Matching flags allow either alternating word.",
+        "reading": "The same flags allow opposite fast phases. Both repeat after two marks.",
+        "values": [
+          {
+            "label": "Opening 0",
+            "value": "1010"
+          },
+          {
+            "label": "Opening 2",
+            "value": "0101"
+          }
+        ]
+      },
+      {
+        "label": "Test the later window",
+        "substrate": "Use the same flags again on every passive opening. Score the slower phase exactly and accept either fast phase for matching flags.",
+        "observer": "65180 and 2034",
+        "clock": "Check P9 through S10 on each patch and on the complete sphere.",
+        "reading": "The rule holds on both patches. Ten late tests miss on Level 5 as the signal changes.",
+        "values": [
+          {
+            "label": "Openings",
+            "value": "96"
+          },
+          {
+            "label": "Patch A",
+            "value": "96"
+          },
+          {
+            "label": "Patch B",
+            "value": "96"
+          },
+          {
+            "label": "Level 5",
+            "value": "86"
+          }
+        ]
+      },
+      {
+        "label": "Can a burst count weigh the rhythm?",
+        "substrate": "Compare passive opening 2 with a separate test on opening 3 using two launch pulses.",
+        "observer": "65176 and 65180",
+        "clock": "At the sender count bursts of three issues in the six-receipt window. At the receiver compare P5 through S6.",
+        "reading": "The same fast rhythm comes with two full bursts or none. On each patch 27 passive openings give 0101 with none. The count gives no universal energy scale.",
+        "values": [
+          {
+            "label": "Shared marks",
+            "value": "0101"
+          },
+          {
+            "label": "Two pulses",
+            "value": "2"
+          },
+          {
+            "label": "Passive",
+            "value": "0"
+          },
+          {
+            "label": "Such openings",
+            "value": "27"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "return-path",
+    "title": "Can eight payments return in three gaps and then four?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/4c31107d5775b25e736e6553ede38aa15a43a07a/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/RETURN_PATH.md",
+    "preparation": "Opening 3 on a bounded Level 202 patch. At receipt 9, 65176 pays 65165, who pays 65166. Follow the same eight links twice. Only the first traversal includes the launch.",
+    "scope": "The comparison assumes that priority reversals identify ties. Repeating positive gaps imply a longer second traversal. The books leave the location of the delay open.",
+    "payments": [
+      {
+        "from": 65180,
+        "to": 65183,
+        "door": 1,
+        "ordinal": 3,
+        "sendEntry": 16,
+        "receiveEntry": 15,
+        "sendCredit": 8,
+        "receiveCredit": 8
+      },
+      {
+        "from": 65183,
+        "to": 65176,
+        "door": 2,
+        "ordinal": 3,
+        "sendEntry": 17,
+        "receiveEntry": 17,
+        "sendCredit": 9,
+        "receiveCredit": 9
+      },
+      {
+        "from": 65176,
+        "to": 65165,
+        "door": 0,
+        "ordinal": 3,
+        "sendEntry": 18,
+        "receiveEntry": 17,
+        "sendCredit": 9,
+        "receiveCredit": 9
+      },
+      {
+        "from": 65165,
+        "to": 65166,
+        "door": 1,
+        "ordinal": 3,
+        "sendEntry": 18,
+        "receiveEntry": 20,
+        "sendCredit": 9,
+        "receiveCredit": 10
+      },
+      {
+        "from": 65166,
+        "to": 65163,
+        "door": 0,
+        "ordinal": 5,
+        "sendEntry": 23,
+        "receiveEntry": 22,
+        "sendCredit": 10,
+        "receiveCredit": 12
+      },
+      {
+        "from": 65163,
+        "to": 65178,
+        "door": 0,
+        "ordinal": 4,
+        "sendEntry": 24,
+        "receiveEntry": 22,
+        "sendCredit": 12,
+        "receiveCredit": 11
+      },
+      {
+        "from": 65178,
+        "to": 65183,
+        "door": 1,
+        "ordinal": 5,
+        "sendEntry": 24,
+        "receiveEntry": 22,
+        "sendCredit": 11,
+        "receiveCredit": 12
+      },
+      {
+        "from": 65183,
+        "to": 65180,
+        "door": 1,
+        "ordinal": 5,
+        "sendEntry": 26,
+        "receiveEntry": 24,
+        "sendCredit": 13,
+        "receiveCredit": 12
+      }
+    ],
+    "paymentsLabel": "From P3 to S4. Match each payment to its receipt by link and ordinal. Steps three and four are the two launch payments. The chain need not carry a single unit.",
+    "frames": [
+      {
+        "label": "Follow the first return",
+        "substrate": "Begin at the third payment from 65157. At each receiver take the payment to the next neighbour in its next block of issues.",
+        "observer": "65180",
+        "clock": "Mark arrivals from 65157 as P and from 65171 as S. Count gaps in their alternating sequence.",
+        "reading": "The fifth payment from 65183 arrives beside S4. The first route spans three gaps.",
+        "values": [
+          {
+            "label": "Start",
+            "value": "P3"
+          },
+          {
+            "label": "Transfers",
+            "value": "8"
+          },
+          {
+            "label": "Return",
+            "value": "S4"
+          },
+          {
+            "label": "Gaps",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "label": "Follow the next return",
+        "substrate": "Start at P4 and trace the next payment on each of the same eight links. Neither launch payment appears again.",
+        "observer": "65180",
+        "clock": "Find the clock mark beside the sixth payment from 65183.",
+        "reading": "This time it arrives beside P6. Both matched paths are visible across all 24 launches.",
+        "values": [
+          {
+            "label": "Start",
+            "value": "P4"
+          },
+          {
+            "label": "Transfers",
+            "value": "8"
+          },
+          {
+            "label": "Return",
+            "value": "P6"
+          },
+          {
+            "label": "Gaps",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Reverse the receiving order",
+        "substrate": "Call the return from 65183 C. Reverse the priority of payments arriving together.",
+        "observer": "65180",
+        "clock": "Compare the order of the last two payers at each return on the matched copies.",
+        "reading": "The payers exchange places both times. If that means a tie, each return can be dated by its neighbouring mark.",
+        "values": [
+          {
+            "label": "First",
+            "value": "CS"
+          },
+          {
+            "label": "First reversed",
+            "value": "SC"
+          },
+          {
+            "label": "Second",
+            "value": "CP"
+          },
+          {
+            "label": "Second reversed",
+            "value": "PC"
+          }
+        ]
+      },
+      {
+        "label": "Test the gap assumption",
+        "substrate": "If each kind of gap repeats, the second traversal takes one extra S-to-P interval. Try a clock whose first two gaps take two units each and the next four take one each.",
+        "observer": "65180",
+        "clock": "Add the first three gaps from P3 and the next four starting at P4. The intervals overlap.",
+        "reading": "The order stays the same but the second route is now shorter. Durations need a clock calibration.",
+        "values": [
+          {
+            "label": "First gaps",
+            "value": "3"
+          },
+          {
+            "label": "Second gaps",
+            "value": "4"
+          },
+          {
+            "label": "Varying first",
+            "value": "5"
+          },
+          {
+            "label": "Varying second",
+            "value": "4"
+          }
+        ]
+      }
+    ]
+  }
+]
