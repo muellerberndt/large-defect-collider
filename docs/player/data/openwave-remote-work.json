@@ -6,7 +6,7 @@
       "OW-04"
     ],
     "title": "Can two settled changes buy one job at a remote receiver?",
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/abc641e47cc54e81ec07697d25191a61485fd027/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/README.md",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b4a59cc682cd39e47006356ce9d07d952af9a796/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/README.md",
     "preparation": "Use ordinary settlement with every working station occupied. Earlier payments change the next doors at two separated sites. Worker 16 counts the arrivals of a later free flight.",
     "scope": "OW-02 tests anchored work. OW-04 supplies the freely travelling response until collection. The site selection, collector and job are part of the apparatus.",
     "frames": [
@@ -130,6 +130,58 @@
             "value": "0"
           }
         ]
+      },
+      {
+        "label": "Fix two listeners before testing",
+        "substrate": "Use 2,048 fresh openings with the same two listeners, 13 and 16, and the same probe from 26. Each needs a third receipt on that one free flight.",
+        "observer": "13 and 16 · one price for both",
+        "clock": "Only 96 openings supply any eligible pair. Among 114 pairs, 15 have the required joint prices when bidding finishes before launch.",
+        "reading": "One pair passes every control, including both duplicate payments and the timing check at both listeners. This is an existence result.",
+        "values": [
+          {
+            "label": "Openings",
+            "value": "2,048"
+          },
+          {
+            "label": "Eligible pairs",
+            "value": "114"
+          },
+          {
+            "label": "Joint prices",
+            "value": "15"
+          },
+          {
+            "label": "All controls",
+            "value": "1"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b4a59cc682cd39e47006356ce9d07d952af9a796/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/TWO.md"
+      },
+      {
+        "label": "Compare two local clocks on 1744",
+        "substrate": "Let 34 and 37 each pay once to collection. With the same pulse from 26, count only arrivals during free flight.",
+        "observer": "Both start at 93 receipts",
+        "clock": "At local credits 94–96, worker 13 hears 2, 22, 14. Worker 16 hears 27, 5, 19. The matching numbers do not establish simultaneity.",
+        "reading": "Even counting arrivals during the bid, a single extra unit anywhere gives at most two receipts at 13 and one at 16. Both can report three when both sites are prepared.",
+        "values": [
+          {
+            "label": "Blank",
+            "value": "0 at 13, 0 at 16"
+          },
+          {
+            "label": "34 only",
+            "value": "2 at 13, 0 at 16"
+          },
+          {
+            "label": "37 only",
+            "value": "0 at 13, 0 at 16"
+          },
+          {
+            "label": "Both",
+            "value": "3 at 13, 3 at 16"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b4a59cc682cd39e47006356ce9d07d952af9a796/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/TWO.md"
       }
     ],
     "payments": [

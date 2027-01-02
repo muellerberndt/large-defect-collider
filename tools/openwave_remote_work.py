@@ -10,7 +10,7 @@ from openwave_flight import frame
 from openwave_reflection import reader
 from openwave_six_receipts import payment
 
-REV = "abc641e47cc54e81ec07697d25191a61485fd027"
+REV = "b4a59cc682cd39e47006356ce9d07d952af9a796"
 PATH = "openwave/anchor_test/full_opening/exits"
 SOURCE = f"https://github.com/FloatingPragma/observer-patch-holography/blob/{REV}/model/candidate_laws/level_indexed_repair/{PATH}"
 OUT = Path(__file__).resolve().parents[1] / "docs/player/data/openwave-remote-work.json"
@@ -116,6 +116,39 @@ def export(candidate):
             ("Both", 0),
         ),
     ]
+    fresh = reader(folder / "two.py")
+    (winner,) = fresh["check"]()
+    seed, a, b, counts, peak = winner
+    assert (seed, a, b, peak) == (1744, 34, 37, (2, 1))
+    follow = [
+        frame(
+            "Fix two listeners before testing",
+            "Use 2,048 fresh openings with the same two listeners, 13 and 16, and the same probe from 26. Each needs a third receipt on that one free flight.",
+            "13 and 16 · one price for both",
+            "Only 96 openings supply any eligible pair. Among 114 pairs, 15 have the required joint prices when bidding finishes before launch.",
+            "One pair passes every control, including both duplicate payments and the timing check at both listeners. This is an existence result.",
+            ("Openings", "2,048"),
+            ("Eligible pairs", 114),
+            ("Joint prices", 15),
+            ("All controls", 1),
+        ),
+        frame(
+            "Compare two local clocks on 1744",
+            "Let 34 and 37 each pay once to collection. With the same pulse from 26, count only arrivals during free flight.",
+            "Both start at 93 receipts",
+            "At local credits 94–96, worker 13 hears 2, 22, 14. Worker 16 hears 27, 5, 19. The matching numbers do not establish simultaneity.",
+            "Even counting arrivals during the bid, a single extra unit anywhere gives at most two receipts at 13 and one at 16. Both can report three when both sites are prepared.",
+            *(
+                (label, f"{v[0]} at 13, {v[1]} at 16")
+                for label, v in zip(
+                    ("Blank", "34 only", "37 only", "Both"), counts[:4], strict=True
+                )
+            ),
+        ),
+    ]
+    for step in follow:
+        step["source"] = SOURCE + "/TWO.md"
+    steps.extend(follow)
     return [
         dict(
             id="remote-work",
