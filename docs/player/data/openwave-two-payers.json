@@ -1,0 +1,197 @@
+[
+  {
+    "id": "two-payers",
+    "rows": [
+      "OW-03"
+    ],
+    "title": "Can C identify five preparations from two receipts?",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7f842d2f1b05d0b1a5b25c93258d38af945928e0/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/price_current/choice_at_six/return_check/README.md",
+    "preparation": "Two bounded Level 202 patches. U marks payments from P and S. C reads its own receipts. No new funding enters during the test.",
+    "scope": "OW-03 asks about a persistent particle rhythm. C can distinguish earlier preparations at a later mark. A classical circuit can give the same reports. The receipts supply no physical period.",
+    "frames": [
+      {
+        "label": "Count five receipts",
+        "substrate": "On opening 3, offer U then C one payment each at P6, S6, P7 and S7. P6 means U has just received P’s sixth payment.",
+        "observer": "C · 65183",
+        "clock": "Count from just before the first offer. C’s neighbours are U (65180), X (65176) and D (65178).",
+        "reading": "C hears from X second and D fifth. Choose Matched payments to see both ends of each transfer.",
+        "values": [
+          {
+            "label": "Second payer",
+            "value": "X"
+          },
+          {
+            "label": "Entry at C",
+            "value": "35"
+          },
+          {
+            "label": "Fifth payer",
+            "value": "D"
+          },
+          {
+            "label": "Later entry at C",
+            "value": "41"
+          }
+        ]
+      },
+      {
+        "label": "Remove one unit",
+        "substrate": "Leave station 65163 empty on another copy of opening 3. Keep the same offers.",
+        "observer": "C · 65183",
+        "clock": "Keep only the second and fifth new payers. Ignore earlier ticket numbers.",
+        "reading": "The second payer agrees. The fifth changes from D to X.",
+        "values": [
+          {
+            "label": "Occupied 3",
+            "value": "X then D"
+          },
+          {
+            "label": "Blank 3",
+            "value": "X then X"
+          }
+        ]
+      },
+      {
+        "label": "Separate five starts",
+        "substrate": "Compare four occupied openings with the blank. On untouched copies U records the same repeating work count on all five.",
+        "observer": "C · 65183",
+        "clock": "Read the two names in order. The blank gives X then X.",
+        "reading": "The four occupied pairs differ from each other and from the blank. Both patches agree.",
+        "values": [
+          {
+            "label": "Occupied 0",
+            "value": "X then U"
+          },
+          {
+            "label": "Occupied 3",
+            "value": "X then D"
+          },
+          {
+            "label": "Occupied 5",
+            "value": "D then X"
+          },
+          {
+            "label": "Occupied 6",
+            "value": "D then D"
+          }
+        ]
+      },
+      {
+        "label": "Reverse the offers",
+        "substrate": "On fresh copies offer C a payment before U each time. On another set make no offers.",
+        "observer": "C · 65183",
+        "clock": "At the same starting mark, count the distinct pairs of payers across the five starts.",
+        "reading": "Only the original order distinguishes all five. We chose these two receipt numbers after seeing the records.",
+        "values": [
+          {
+            "label": "U first",
+            "value": "5"
+          },
+          {
+            "label": "C first",
+            "value": "2"
+          },
+          {
+            "label": "No offers",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Move the start",
+        "substrate": "Check all 96 occupied openings. Compare starting at P’s fifth payment to U with starting at its sixth.",
+        "observer": "All 166 stations",
+        "clock": "Count issues and receipts between the two marks. Three of each restore a station’s balance and next door.",
+        "reading": "In 91 openings all stations repeat their payment conditions. In five openings six stations change.",
+        "values": [
+          {
+            "label": "Repeat",
+            "value": "91"
+          },
+          {
+            "label": "Change",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "label": "Watch the offer switch",
+        "substrate": "On the five changed openings offer U then C one payment each at four successive marks, alternating P and S.",
+        "observer": "C · 65183",
+        "clock": "Record which offer C accepts. Compare starts at P5 and P6 on separate copies.",
+        "reading": "Each switch agrees with the prediction from the earlier books on both patches and with either receipt order.",
+        "values": [
+          {
+            "label": "1 and 12 · P5",
+            "value": "First only"
+          },
+          {
+            "label": "1 and 12 · P6",
+            "value": "Third only"
+          },
+          {
+            "label": "54, 71, 84 · P5",
+            "value": "Third only"
+          },
+          {
+            "label": "54, 71, 84 · P6",
+            "value": "First only"
+          }
+        ]
+      }
+    ],
+    "payments": [
+      {
+        "from": 65180,
+        "to": 65183,
+        "door": 1,
+        "ordinal": 6,
+        "sendEntry": 34,
+        "receiveEntry": 33,
+        "sendCredit": 17,
+        "receiveCredit": 17
+      },
+      {
+        "from": 65183,
+        "to": 65176,
+        "door": 2,
+        "ordinal": 6,
+        "sendEntry": 34,
+        "receiveEntry": 33,
+        "sendCredit": 17,
+        "receiveCredit": 18
+      },
+      {
+        "from": 65176,
+        "to": 65183,
+        "door": 1,
+        "ordinal": 6,
+        "sendEntry": 34,
+        "receiveEntry": 35,
+        "sendCredit": 18,
+        "receiveCredit": 18
+      },
+      {
+        "from": 65183,
+        "to": 65178,
+        "door": 0,
+        "ordinal": 6,
+        "sendEntry": 36,
+        "receiveEntry": 35,
+        "sendCredit": 18,
+        "receiveCredit": 17
+      },
+      {
+        "from": 65178,
+        "to": 65183,
+        "door": 1,
+        "ordinal": 8,
+        "sendEntry": 42,
+        "receiveEntry": 41,
+        "sendCredit": 20,
+        "receiveCredit": 21
+      }
+    ],
+    "paymentsLabel": "Occupied 3, first patch. Follow five selected transfers. Payments 3 and 5 reach C at its second and fifth new receipts. Other contacts occur between these transfers."
+  }
+]
