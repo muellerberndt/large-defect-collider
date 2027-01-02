@@ -6,10 +6,10 @@
       "OW-03",
       "OW-30"
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7a1788ce623b17459c8c5038a27c73d2367206e8/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/JOB_LADDER.md",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e69967b7e38cf59f65a069fb59325464faaf88ce/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/JOB_LADDER.md",
     "preparation": "Test the same purchase on separate copies. Compare the answers against the actual release and predict four more on changed preparations.",
-    "scope": "The time comparison assumes repeatable passage durations. The fit applies over a short window. The readings leave the physical origin of a material frequency open.",
-    "paymentsLabel": "Opening 1 on the first Level 202 patch. Follow P’s fifth payment to U and the second job U pays afterwards on the untouched release.",
+    "scope": "The time comparison assumes repeatable passage durations. The first fit works at intake and fails after spending. The readings leave the physical origin of a material frequency open.",
+    "paymentsLabel": "Opening 1 on the first Level 202 patch. Follow P’s fifth payment to U and the second job U pays afterwards on the untouched release, then S’s fifth payment to U.",
     "payments": [
       {
         "from": 65157,
@@ -30,6 +30,16 @@
         "receiveEntry": 27,
         "sendCredit": 14,
         "receiveCredit": 14
+      },
+      {
+        "from": 65171,
+        "to": 65180,
+        "door": 0,
+        "ordinal": 5,
+        "sendEntry": 29,
+        "receiveEntry": 31,
+        "sendCredit": 15,
+        "receiveCredit": 16
       }
     ],
     "frames": [
@@ -57,7 +67,7 @@
             "value": "0101"
           }
         ],
-        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7a1788ce623b17459c8c5038a27c73d2367206e8/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/EXTERIOR_CHANGE.md"
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e69967b7e38cf59f65a069fb59325464faaf88ce/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/EXTERIOR_CHANGE.md"
       },
       {
         "label": "Align the two clocks",
@@ -83,7 +93,7 @@
             "value": "27"
           }
         ],
-        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7a1788ce623b17459c8c5038a27c73d2367206e8/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/EXTERIOR_CHANGE.md"
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e69967b7e38cf59f65a069fb59325464faaf88ce/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/EXTERIOR_CHANGE.md"
       },
       {
         "label": "Change the exterior",
@@ -109,7 +119,7 @@
             "value": "0100"
           }
         ],
-        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7a1788ce623b17459c8c5038a27c73d2367206e8/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/EXTERIOR_CHANGE.md"
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e69967b7e38cf59f65a069fb59325464faaf88ce/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/EXTERIOR_CHANGE.md"
       },
       {
         "label": "Price the working blank",
@@ -187,11 +197,11 @@
         ]
       },
       {
-        "label": "A reading still to make",
-        "substrate": "Two choices of energy levels preserve every sampled answer and the same difference in mean energy.",
+        "label": "Forecast between receipts",
+        "substrate": "Two choices of energy levels preserve all the intake answers and the same difference in mean energy.",
         "observer": "U · 65180",
         "clock": "Ask a quarter of a P interval after P5 on occupied 1.",
-        "reading": "These are predicted chances of a second success using the quantum probability rule. No such intermediate reading was taken.",
+        "reading": "These are the smallest chances of paying twice anywhere between P5 and S5 in the two examples. Each reaches its minimum at the quarter mark.",
         "values": [
           {
             "label": "First fit",
@@ -202,6 +212,110 @@
             "value": "14.6%"
           }
         ]
+      },
+      {
+        "label": "Try again after spending",
+        "substrate": "On copies of occupied 1, U tries two jobs after each intake and again after paying out. Add a grant for each refusal and check the new ticket.",
+        "observer": "U · 65180",
+        "clock": "Follow the same release between P5 and S5. Count successes before adding funds.",
+        "reading": "No funds remain at entry 29. Both forecasts fail here for the fixed question, even though the exact date of entry 29 is unknown.",
+        "values": [
+          {
+            "label": "Entry 27",
+            "value": "2"
+          },
+          {
+            "label": "Entry 29",
+            "value": "0"
+          },
+          {
+            "label": "Entry 31",
+            "value": "2"
+          },
+          {
+            "label": "Empty checks",
+            "value": "1632"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e69967b7e38cf59f65a069fb59325464faaf88ce/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/BETWEEN_JOBS.md"
+      },
+      {
+        "label": "What the blank costs",
+        "substrate": "Repeat on blank 1 from P5 through P6. Record zero, one or two jobs available at each mark.",
+        "observer": "U · 65180",
+        "clock": "Assume a single passive quantum detector and certain answers. Use one P interval as the time unit.",
+        "reading": "The least mean energy forces four equal gaps. Translating that cost into grants assumes the proposed conversion. This includes the clock apparatus.",
+        "values": [
+          {
+            "label": "Blank",
+            "value": "20102"
+          },
+          {
+            "label": "Occupied",
+            "value": "20201"
+          },
+          {
+            "label": "Blank minimum",
+            "value": "3 grants"
+          },
+          {
+            "label": "Short fit",
+            "value": "16 dimensions"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e69967b7e38cf59f65a069fb59325464faaf88ce/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/BETWEEN_JOBS.md"
+      },
+      {
+        "label": "Make a second choice",
+        "substrate": "At P5 offer one job to U and then one to C. In test X repeat at S5, P6 and S6. In test Y skip S5 and ask U and S at P6.",
+        "observer": "U · 65180 and C · 65183",
+        "clock": "X asks whether C’s presence changes between S5 and S6. Y asks whether C joins P7. Use a separate release for each test.",
+        "reading": "The same passive rhythm gives four different answer pairs. One proposed phase model predicts X always gives 1 on the blank.",
+        "values": [
+          {
+            "label": "Paid 0",
+            "value": "11"
+          },
+          {
+            "label": "Paid 3",
+            "value": "10"
+          },
+          {
+            "label": "Paid 5",
+            "value": "01"
+          },
+          {
+            "label": "Paid 6",
+            "value": "00"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e69967b7e38cf59f65a069fb59325464faaf88ce/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/JOINT_CHOICES.md"
+      },
+      {
+        "label": "Check the recipient’s copy",
+        "substrate": "Blank 3 gives X equal to zero. Both bits now match paid 5. The first two payment tickets agree too.",
+        "observer": "Recipient · 65176",
+        "clock": "Continue test X through P6. Find the receipt for C’s issue 17 in each copy.",
+        "reading": "The recipient separates a fifth preparation. A model predicting the full tickets needs more memory. A classical record can still explain the difference.",
+        "values": [
+          {
+            "label": "Both tests",
+            "value": "01"
+          },
+          {
+            "label": "C issue",
+            "value": "17"
+          },
+          {
+            "label": "Blank receipt",
+            "value": "17"
+          },
+          {
+            "label": "Paid receipt",
+            "value": "18"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e69967b7e38cf59f65a069fb59325464faaf88ce/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/CHOICE_PRICE.md"
       }
     ]
   }

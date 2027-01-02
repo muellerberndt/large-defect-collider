@@ -10,7 +10,7 @@ from openwave_flight import frame
 from openwave_reflection import reader
 from openwave_six_receipts import payment
 
-REV = "7a1788ce623b17459c8c5038a27c73d2367206e8"
+REV = "e69967b7e38cf59f65a069fb59325464faaf88ce"
 ROOT = f"https://github.com/FloatingPragma/observer-patch-holography/blob/{REV}/model/candidate_laws/level_indexed_repair/{PASSIVE}/"
 OUT = Path(__file__).resolve().parents[1] / "docs/player/data/openwave-blind-jobs.json"
 
@@ -50,6 +50,21 @@ def export(candidate):
         model["observe"](model["evolve"](basis[1, "1100"], model[k], 0.25), yes)
         for k in ("LADDER", "ALIAS")
     ]
+
+    fit = reader(candidate / PASSIVE / "purchase_clock.py")
+    fresh, follow, _ = fit["check"]()
+    paid = fresh[*base, 1, "base", 1]
+    blank = fresh[*base, 1, "base", 0]
+    spent = Counter(
+        x for word in [*fresh.values(), *follow.values()] for x in word[1::2]
+    )
+    assert spent == {"0": 1632}
+    next_ticket = payment(chart, first, data["S"], u, 5)
+    labels, receipts = reader(candidate / PASSIVE / "choice_price.py")["check"]()
+    bare = receipts[False, 3, 0]
+    five = receipts[False, 5, 1]
+    assert bare[0] == five[0] and bare[1][:2] == five[1][:2]
+    assert labels[False, 3, 0] == labels[False, 5, 1]
 
     def arm(c, setting="base", occ=1):
         return answers[*base, c, setting, occ]
@@ -122,15 +137,60 @@ def export(candidate):
             ("Sphere reads", sphere[12:14]),
         ),
         frame(
-            "A reading still to make",
-            "Two choices of energy levels preserve every sampled answer and the same difference in mean energy.",
+            "Forecast between receipts",
+            "Two choices of energy levels preserve all the intake answers and the same difference in mean energy.",
             "U · 65180",
             "Ask a quarter of a P interval after P5 on occupied 1.",
-            "These are predicted chances of a second success using the quantum probability rule. No such intermediate reading was taken.",
+            "These are the smallest chances of paying twice anywhere between P5 and S5 in the two examples. Each reaches its minimum at the quarter mark.",
             ("First fit", f"{q[0]:.1%}"),
             ("Second fit", f"{q[1]:.1%}"),
         ),
+        frame(
+            "Try again after spending",
+            "On copies of occupied 1, U tries two jobs after each intake and again after paying out. Add a grant for each refusal and check the new ticket.",
+            "U · 65180",
+            "Follow the same release between P5 and S5. Count successes before adding funds.",
+            "No funds remain at entry 29. Both forecasts fail here for the fixed question, even though the exact date of entry 29 is unknown.",
+            (f"Entry {ticket['receiveEntry']}", paid[0]),
+            (f"Entry {out['sendEntry']}", paid[1]),
+            (f"Entry {next_ticket['receiveEntry']}", paid[2]),
+            ("Empty checks", spent["0"]),
+        ),
+        frame(
+            "What the blank costs",
+            "Repeat on blank 1 from P5 through P6. Record zero, one or two jobs available at each mark.",
+            "U · 65180",
+            "Assume a single passive quantum detector and certain answers. Use one P interval as the time unit.",
+            "The least mean energy forces four equal gaps. Translating that cost into grants assumes the proposed conversion. This includes the clock apparatus.",
+            ("Blank", blank[:5]),
+            ("Occupied", paid[:5]),
+            ("Blank minimum", "3 grants"),
+            ("Short fit", f"{fit['dimension']()} dimensions"),
+        ),
+        frame(
+            "Make a second choice",
+            "At P5 offer one job to U and then one to C. In test X repeat at S5, P6 and S6. In test Y skip S5 and ask U and S at P6.",
+            "U · 65180 and C · 65183",
+            "X asks whether C’s presence changes between S5 and S6. Y asks whether C joins P7. Use a separate release for each test.",
+            "The same passive rhythm gives four different answer pairs. One proposed phase model predicts X always gives 1 on the blank.",
+            *((f"Paid {i}", labels[False, i, 1]) for i in (0, 3, 5, 6)),
+        ),
+        frame(
+            "Check the recipient’s copy",
+            "Blank 3 gives X equal to zero. Both bits now match paid 5. The first two payment tickets agree too.",
+            f"Recipient · {bare[1][0]}",
+            "Continue test X through P6. Find the receipt for C’s issue 17 in each copy.",
+            "The recipient separates a fifth preparation. A model predicting the full tickets needs more memory. A classical record can still explain the difference.",
+            ("Both tests", labels[False, 3, 0]),
+            ("C issue", bare[1][1]),
+            ("Blank receipt", bare[1][2]),
+            ("Paid receipt", five[1][2]),
+        ),
     ]
+    for f in frames[7:9]:
+        f["source"] = ROOT + "BETWEEN_JOBS.md"
+    frames[9]["source"] = ROOT + "JOINT_CHOICES.md"
+    frames[10]["source"] = ROOT + "CHOICE_PRICE.md"
     for f in frames[:3]:
         f["source"] = ROOT + "EXTERIOR_CHANGE.md"
     return [
@@ -140,9 +200,9 @@ def export(candidate):
             rows=["OW-03", "OW-30"],
             source=ROOT + "JOB_LADDER.md",
             preparation="Test the same purchase on separate copies. Compare the answers against the actual release and predict four more on changed preparations.",
-            scope="The time comparison assumes repeatable passage durations. The fit applies over a short window. The readings leave the physical origin of a material frequency open.",
-            paymentsLabel="Opening 1 on the first Level 202 patch. Follow P’s fifth payment to U and the second job U pays afterwards on the untouched release.",
-            payments=[ticket, out],
+            scope="The time comparison assumes repeatable passage durations. The first fit works at intake and fails after spending. The readings leave the physical origin of a material frequency open.",
+            paymentsLabel="Opening 1 on the first Level 202 patch. Follow P’s fifth payment to U and the second job U pays afterwards on the untouched release, then S’s fifth payment to U.",
+            payments=[ticket, out, next_ticket],
             frames=frames,
         )
     ]
