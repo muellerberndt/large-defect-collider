@@ -279,6 +279,8 @@ export const openwaveCases = [
   {id: 'two-currents', file: 'repeated', revision: 'd4bdb2f6a', rows: ['OW-02', 'OW-03'], question: 'Can four early changes predict two later currents?'},
   {id: 'paired-probe', file: 'repeated', revision: 'd4bdb2f6a', rows: ['OW-03'], question: 'Can one report change while both sponsors keep the same dates?'},
   {id: 'three-probes', file: 'repeated', revision: 'd4bdb2f6a', rows: ['OW-02', 'OW-03'], question: 'Can 19 read the first and third reports while skipping the second?'},
+  {id: 'phase-power', file: 'phase-pair', revision: '596b5d790', rows: ['OW-03', 'OW-30'], question: 'Can a neighbour see a signal without learning its sign?'},
+  {id: 'phase-pair', file: 'phase-pair', revision: '596b5d790', rows: ['OW-03', 'OW-30'], question: 'Can a different peer reveal a change of phase?'},
   {id: 'pulse-rates', file: 'pulse-rates', revision: '55d57c829', rows: ['OW-03', 'OW-27'], question: 'Does a later pulse end on the same clock mark?'},
   {id: 'passive-current', file: 'pulse-rates', revision: '55d57c829', rows: ['OW-03', 'OW-30'], question: 'Can two delivered bits predict seven loop currents?'},
   {id: 'outer-payers', file: 'outer-payers', revision: '2bd3e15dd', rows: ['OW-03', 'OW-30'], question: 'Can three outside payers time a distant rhythm?'},

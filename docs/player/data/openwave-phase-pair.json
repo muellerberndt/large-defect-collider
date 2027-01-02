@@ -1,0 +1,322 @@
+[
+  {
+    "id": "phase-power",
+    "title": "Can a neighbour see a signal without learning its sign?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/596b5d7908845c5baeecbfd25bfd4b8fb8c306f1/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/PHASE_PAIR.md",
+    "preparation": "On a bounded Level 202 patch use table 4 and reverse receipt priority. Keep the middle launch fixed and the right quiet. Try the two left launches f and o, then omit the left launch.",
+    "scope": "The experiment supplies two local instructions on separate copies. Classical relative signs explain these results. No quantum origin follows from separating strength and sign.",
+    "payments": [
+      {
+        "from": 65166,
+        "to": 65165,
+        "door": 1,
+        "ordinal": 2,
+        "sendEntry": 11,
+        "receiveEntry": 11,
+        "sendCredit": 5,
+        "receiveCredit": 6
+      },
+      {
+        "from": 65165,
+        "to": 65166,
+        "door": 1,
+        "ordinal": 3,
+        "sendEntry": 15,
+        "receiveEntry": 14,
+        "sendCredit": 8,
+        "receiveCredit": 7
+      }
+    ],
+    "paymentsLabel": "After a payment from W, H sends its strength answer on the left f launch. W receives it at entry 14, before the other payer.",
+    "frames": [
+      {
+        "label": "Compare two reports",
+        "substrate": "H follows the receipt count carried from 65266. H and W have the same payment histories across the three settings up to this test.",
+        "observer": "H · 65165",
+        "clock": "Subtract the count delivered at H’s sixth receipt from the count at its eighth. Call the difference Δ.",
+        "reading": "Both launches shift the advance by one from the quiet left reading. They shift it in opposite directions.",
+        "values": [
+          {
+            "label": "Left f",
+            "value": "2"
+          },
+          {
+            "label": "Left quiet",
+            "value": "3"
+          },
+          {
+            "label": "Left o",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Send the strength",
+        "substrate": "Tell H to pay W once if (Δ − 3)² equals one. Otherwise leave the run alone.",
+        "observer": "W · 65166",
+        "clock": "Read the payer at entry 14, the next entry in W’s own book.",
+        "reading": "H arrives first for either launch. With the left quiet, a different neighbour arrives first.",
+        "values": [
+          {
+            "label": "Left f",
+            "value": "65165"
+          },
+          {
+            "label": "Left quiet",
+            "value": "65161"
+          },
+          {
+            "label": "Left o",
+            "value": "65165"
+          }
+        ]
+      },
+      {
+        "label": "Send the sign",
+        "substrate": "Repeat from the same records. This time tell H to pay only for Δ above three.",
+        "observer": "W · 65166",
+        "clock": "Read the payer at the same entry.",
+        "reading": "W now distinguishes the two launches. Only the o launch brings H first.",
+        "values": [
+          {
+            "label": "Left f",
+            "value": "65161"
+          },
+          {
+            "label": "Left quiet",
+            "value": "65161"
+          },
+          {
+            "label": "Left o",
+            "value": "65165"
+          }
+        ]
+      },
+      {
+        "label": "Check every later entry",
+        "substrate": "Return to the strength instruction. Compare W’s whole payment record for f and o across four preparations.",
+        "observer": "W · 65166",
+        "clock": "Follow both records through settlement. Look for the first unequal entry.",
+        "reading": "Three tables hide the sign throughout. On table 6 the signs eventually give different records even though the strength answer agrees.",
+        "values": [
+          {
+            "label": "Identical tables",
+            "value": "4, 5, 7"
+          },
+          {
+            "label": "Table 4 entries",
+            "value": "719"
+          },
+          {
+            "label": "Table 6 first difference",
+            "value": "38"
+          }
+        ]
+      },
+      {
+        "label": "Restore ordinary priority",
+        "substrate": "Use table 4 again. Keep both instructions and restore the original order for receiving payments.",
+        "observer": "W · 65166",
+        "clock": "Compare each run with the corresponding run without an instruction.",
+        "reading": "H arrives first even when no early payment was ordered. Every full record at W now matches its ordinary run.",
+        "values": [
+          {
+            "label": "Trials",
+            "value": "6"
+          },
+          {
+            "label": "Early payments",
+            "value": "3"
+          },
+          {
+            "label": "H first",
+            "value": "6"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase-pair",
+    "title": "Can a different peer reveal a change of phase?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/596b5d7908845c5baeecbfd25bfd4b8fb8c306f1/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/PHASE_PAIR.md",
+    "preparation": "Three circuits on one bounded Level 202 patch. Choose one launch on each. Enrol one peer before each run. Copies with different peers have matching payment histories at the same launch setting.",
+    "scope": "These are local counts. The eight settings helped find the later comparison. This test leaves its quantum origin and transfer to new preparations open.",
+    "paymentsLabel": "On fff, five matched payments carry the news of 65266’s seventh receipt to 65165. Each relay pays after receiving.",
+    "payments": [
+      {
+        "from": 65266,
+        "to": 65277,
+        "door": 0,
+        "ordinal": 3,
+        "sendEntry": 15,
+        "receiveEntry": 15,
+        "sendCredit": 7,
+        "receiveCredit": 8
+      },
+      {
+        "from": 65277,
+        "to": 65252,
+        "door": 0,
+        "ordinal": 3,
+        "sendEntry": 16,
+        "receiveEntry": 14,
+        "sendCredit": 8,
+        "receiveCredit": 7
+      },
+      {
+        "from": 65252,
+        "to": 65163,
+        "door": 0,
+        "ordinal": 3,
+        "sendEntry": 18,
+        "receiveEntry": 15,
+        "sendCredit": 9,
+        "receiveCredit": 8
+      },
+      {
+        "from": 65163,
+        "to": 65166,
+        "door": 1,
+        "ordinal": 3,
+        "sendEntry": 18,
+        "receiveEntry": 18,
+        "sendCredit": 9,
+        "receiveCredit": 9
+      },
+      {
+        "from": 65166,
+        "to": 65165,
+        "door": 1,
+        "ordinal": 4,
+        "sendEntry": 20,
+        "receiveEntry": 21,
+        "sendCredit": 10,
+        "receiveCredit": 11
+      }
+    ],
+    "frames": [
+      {
+        "label": "Read the three signs",
+        "substrate": "Read left, middle and right in that order. Change only the left launch from fff to off.",
+        "observer": "65266, 65180 and 64128",
+        "clock": "After launch, count payments made in response to each of eight receipt groups. Repeating 1122 gives f (+1) and repeating 2211 gives o (−1).",
+        "reading": "The left reader’s work changes. The other two start the same way.",
+        "values": [
+          {
+            "label": "Left on fff",
+            "value": "11221122"
+          },
+          {
+            "label": "Left on off",
+            "value": "22112211"
+          }
+        ]
+      },
+      {
+        "label": "Listen to the right",
+        "substrate": "H enrols 64772 on the right. It records the latest receipt count from that peer delivered by the payments.",
+        "observer": "H · 65165",
+        "clock": "Read the count on the first payment H sends after each group of receipts. Compare groups 4 and 6.",
+        "reading": "H’s entire payment record and every report from this peer agree across the two launches.",
+        "values": [
+          {
+            "label": "fff",
+            "value": "4 → 6"
+          },
+          {
+            "label": "off",
+            "value": "4 → 6"
+          },
+          {
+            "label": "Advance in both",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Listen to the left",
+        "substrate": "On fresh copies H enrols 65266 on the left. Keep the two launches unchanged.",
+        "observer": "H · 65165",
+        "clock": "Use the same rule after receipt groups 5 and 7.",
+        "reading": "The advance now tells H whether left and middle agree. Equal signs give four and opposite signs give zero on all eight settings.",
+        "values": [
+          {
+            "label": "fff",
+            "value": "3 → 7"
+          },
+          {
+            "label": "off",
+            "value": "4 → 4"
+          },
+          {
+            "label": "fff advance",
+            "value": "4"
+          },
+          {
+            "label": "off advance",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Try the right receiver",
+        "substrate": "Let 64775 enrol 65266. Try the rule that matching signs give an advance above three, and unlike signs below three.",
+        "observer": "64775",
+        "clock": "Compare groups 5 to 7, then 7 to 9 on this receiver’s own record.",
+        "reading": "The early comparison fails even on fff. In the later comparison this threshold separates matching and opposite left and right signs on all eight settings.",
+        "values": [
+          {
+            "label": "Early fff",
+            "value": "2"
+          },
+          {
+            "label": "Early off",
+            "value": "4"
+          },
+          {
+            "label": "Later fff",
+            "value": "4"
+          },
+          {
+            "label": "Later off",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Check the exact count",
+        "substrate": "Call the three measured signs l, m and r. Try 3 + 2lr − mr for the later advance.",
+        "observer": "64775",
+        "clock": "Check groups 7 to 9 on all eight settings, including ofo.",
+        "reading": "The formula overestimates one count. The sign comparison still works because four and six both exceed three.",
+        "values": [
+          {
+            "label": "Exact matches",
+            "value": "7"
+          },
+          {
+            "label": "Settings",
+            "value": "8"
+          },
+          {
+            "label": "ofo formula",
+            "value": "6"
+          },
+          {
+            "label": "ofo measured",
+            "value": "4"
+          }
+        ]
+      }
+    ]
+  }
+]
