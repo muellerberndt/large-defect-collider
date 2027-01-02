@@ -1,0 +1,208 @@
+[
+  {
+    "id": "blind-jobs",
+    "title": "Can one detector predict both rhythms?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7a1788ce623b17459c8c5038a27c73d2367206e8/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/JOB_LADDER.md",
+    "preparation": "Test the same purchase on separate copies. Compare the answers against the actual release and predict four more on changed preparations.",
+    "scope": "The time comparison assumes repeatable passage durations. The fit applies over a short window. The readings leave the physical origin of a material frequency open.",
+    "paymentsLabel": "Opening 1 on the first Level 202 patch. Follow P’s fifth payment to U and the second job U pays afterwards on the untouched release.",
+    "payments": [
+      {
+        "from": 65157,
+        "to": 65180,
+        "door": 2,
+        "ordinal": 5,
+        "sendEntry": 28,
+        "receiveEntry": 27,
+        "sendCredit": 14,
+        "receiveCredit": 14
+      },
+      {
+        "from": 65180,
+        "to": 65171,
+        "door": 2,
+        "ordinal": 5,
+        "sendEntry": 29,
+        "receiveEntry": 27,
+        "sendCredit": 14,
+        "receiveCredit": 14
+      }
+    ],
+    "frames": [
+      {
+        "label": "Ask for a second payment",
+        "substrate": "U tries to pay twice on a fresh copy after each intake. It sees no payer names in this test.",
+        "observer": "U · 65180",
+        "clock": "Count groups of receipts from release. Read intakes 9 through 12. A second success gives 1.",
+        "reading": "Every probe agrees with the outgoing jobs on the untouched release. The blank already alternates.",
+        "values": [
+          {
+            "label": "Probe copies",
+            "value": "576"
+          },
+          {
+            "label": "Blank",
+            "value": "1010"
+          },
+          {
+            "label": "Occupied 1",
+            "value": "1100"
+          },
+          {
+            "label": "Occupied 2",
+            "value": "0101"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7a1788ce623b17459c8c5038a27c73d2367206e8/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/EXTERIOR_CHANGE.md"
+      },
+      {
+        "label": "Align the two clocks",
+        "substrate": "Compare 17 receipts using responses outside the seven buyers, including both deliveries at U. Add forward durations and subtract backward ones.",
+        "observer": "P · 65157 and S · 65171",
+        "clock": "On occupied 1, U receives P5 and then pays twice. Follow the second payment to S.",
+        "reading": "Equal durations for matching passages fix a common S position across the original openings. Several positions fit. The quantum example uses the midpoint.",
+        "values": [
+          {
+            "label": "Passages",
+            "value": "16"
+          },
+          {
+            "label": "P5 at U",
+            "value": "27"
+          },
+          {
+            "label": "Second issue",
+            "value": "29"
+          },
+          {
+            "label": "Receipt at S",
+            "value": "27"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7a1788ce623b17459c8c5038a27c73d2367206e8/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/EXTERIOR_CHANGE.md"
+      },
+      {
+        "label": "Change the exterior",
+        "substrate": "Move the ready door at 65153 forward or back. On another copy withhold one release grant at 65158.",
+        "observer": "U · 65180",
+        "clock": "Keep opening 1 with its resting capture. Read the same four intakes.",
+        "reading": "Turning the door forward changes the answers. With one grant withheld P5 and S5 arrive in the same intake, breaking the original timing comparison.",
+        "values": [
+          {
+            "label": "Original",
+            "value": "1100"
+          },
+          {
+            "label": "Forward",
+            "value": "0101"
+          },
+          {
+            "label": "Back",
+            "value": "1100"
+          },
+          {
+            "label": "Less funding",
+            "value": "0100"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7a1788ce623b17459c8c5038a27c73d2367206e8/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/EXTERIOR_CHANGE.md"
+      },
+      {
+        "label": "Price the working blank",
+        "substrate": "One grant buys the first job at occupied Y. A vacancy needs two. Interpret the saving as an energy difference.",
+        "observer": "Y · 65163 and U · 65180",
+        "clock": "Use equally spaced marks. Fit one autonomous quantum detector to both rhythms.",
+        "reading": "At the lowest blank energy this fit needs eight levels. Four answers must then repeat. The energy conversion and the midpoint are assumptions.",
+        "values": [
+          {
+            "label": "Blank mean",
+            "value": "1 grant"
+          },
+          {
+            "label": "Paid mean",
+            "value": "2 grants"
+          },
+          {
+            "label": "Levels",
+            "value": "8"
+          },
+          {
+            "label": "Quiet 3",
+            "value": "1010"
+          }
+        ]
+      },
+      {
+        "label": "Predict four more answers",
+        "substrate": "Change one outside door at each of three sites in turn, in both directions. Use five openings with and without the capture.",
+        "observer": "U · 65180",
+        "clock": "Read intakes 9 through 12 and predict the answers at 13 through 16 before opening that part of the book.",
+        "reading": "All 35 trials retaining both the clock comparison and intake alignment agree. The last count is a subset of the 58 exact forecasts. A classical cycle gives the same forecast.",
+        "values": [
+          {
+            "label": "Exact",
+            "value": "58"
+          },
+          {
+            "label": "Miss",
+            "value": "1"
+          },
+          {
+            "label": "No fit",
+            "value": "1"
+          },
+          {
+            "label": "Clocks match",
+            "value": "35"
+          }
+        ]
+      },
+      {
+        "label": "Watch the repeat break",
+        "substrate": "Try 3 with the door at 65173 turned back. Separately, use the original occupied 1 on a complete Level 5 sphere.",
+        "observer": "U · 65180 and 2034",
+        "clock": "Compare the next four answers on the patch and the first two of the next block on the sphere.",
+        "reading": "The patch misses after a clock change. The sphere breaks the repeat by S7 while the clock comparison still holds.",
+        "values": [
+          {
+            "label": "Patch expects",
+            "value": "0101"
+          },
+          {
+            "label": "Patch reads",
+            "value": "0001"
+          },
+          {
+            "label": "Sphere expects",
+            "value": "11"
+          },
+          {
+            "label": "Sphere reads",
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "label": "A reading still to make",
+        "substrate": "Two choices of energy levels preserve every sampled answer and the same difference in mean energy.",
+        "observer": "U · 65180",
+        "clock": "Ask a quarter of a P interval after P5 on occupied 1.",
+        "reading": "These are predicted chances of a second success using the quantum probability rule. No such intermediate reading was taken.",
+        "values": [
+          {
+            "label": "First fit",
+            "value": "85.4%"
+          },
+          {
+            "label": "Second fit",
+            "value": "14.6%"
+          }
+        ]
+      }
+    ]
+  }
+]
