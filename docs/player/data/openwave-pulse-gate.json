@@ -1,0 +1,243 @@
+[
+  {
+    "id": "pulse-gate",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "title": "Can 31 tell which pulse 18 tested?",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d96a9fed69872057e183d091a4ef27be41c33387/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/rhythm/frequency/gate/README.md",
+    "preparation": "Give 18 one grant on a pulse or six issues later. Read two signs at 31 and one at 18.",
+    "scope": "Opening 1744. The laboratory supplies the switch and reading positions. A rest frequency and matter wavelength remain open.",
+    "frames": [
+      {
+        "label": "Choose when to pay",
+        "substrate": "On Level 0 opening 1744, clear a grant at 34 for A and at 37 for B. Try each alone and both orders of the pair.",
+        "observer": "18 · outgoing payments since launch",
+        "clock": "Give 240 grants to 1 at launch and 240 to 0 on its second receipt. After 18 has made 120 payments, listen for a pulse from 11.",
+        "reading": "Choose the switch in advance. Give 18 one grant after the pulse intake, or wait for a direct payment from 11 at least six issues later.",
+        "values": [
+          {
+            "label": "Now",
+            "value": "First pulse"
+          },
+          {
+            "label": "Later",
+            "value": "Wait 6 issues"
+          },
+          {
+            "label": "Control",
+            "value": "Wait for clearance"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d96a9fed69872057e183d091a4ef27be41c33387/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/rhythm/frequency/gate/PLAN.md"
+      },
+      {
+        "label": "Hear two different pulses",
+        "substrate": "Follow A then B with the later switch. Watch the receipt count that 11 reports to 18.",
+        "observer": "18 · payments from 11",
+        "clock": "Payment 51 carries a jump from 150 to 155. It arrives alone. The next three carry 156, 160 and 163. The jumps of four then three mark the next pulse.",
+        "reading": "Payment 54 arrives with two others. The pulses are six issues apart, yet 18 can tell them apart by who pays alongside 11.",
+        "values": [
+          {
+            "label": "121 issues",
+            "value": "11 alone"
+          },
+          {
+            "label": "127 issues",
+            "value": "11, 17 and 31"
+          }
+        ]
+      },
+      {
+        "label": "Give the grant after all three arrive",
+        "substrate": "18 enters the three receipts at 255, 256 and 257. It gets the grant after that intake and pays 31 at entry 258.",
+        "observer": "31 · entries 192 and 202",
+        "clock": "At 192, 31 pays 18. That payment is already in the three receipts. At 202, 31 pays 36. Both entries are outgoing.",
+        "reading": "18 receives from 11 at entry 268. The observers agree on the result using different local entries. The ledger shows ten payments from this trial.",
+        "values": [
+          {
+            "label": "31 at 192",
+            "value": "Pays 18"
+          },
+          {
+            "label": "31 at 202",
+            "value": "Pays 36"
+          },
+          {
+            "label": "18 at 268",
+            "value": "Receives"
+          }
+        ]
+      },
+      {
+        "label": "Flip the switch",
+        "substrate": "Repeat the pair with the same grants. This time 18 gets one grant just after the first pulse, when 11 pays alone.",
+        "observer": "31 · the same two entries",
+        "clock": "At 192, 31 receives from 28. At 202 it pays 36. Now the signs differ. At 268, 18 pays 31.",
+        "reading": "With B alone the pair’s answers repeat. With A alone the first pulse comes after 127 issues and the answers reverse.",
+        "values": [
+          {
+            "label": "A · signs match",
+            "value": "Now"
+          },
+          {
+            "label": "B · signs match",
+            "value": "Later"
+          },
+          {
+            "label": "Pair · signs match",
+            "value": "Later"
+          }
+        ]
+      },
+      {
+        "label": "Move the grant past clearance",
+        "substrate": "Allow one extra grant per worker at 6–9 and 12–19. After the discharge, give the remaining eleven, or all twelve in the control.",
+        "observer": "18 and 31 · three listening windows",
+        "clock": "In all 24 control runs 31 sees differing signs and 18 pays. Both readings match the forecast in 144 active runs across three budgets and both receipt priorities.",
+        "reading": "For fixed loads every directed total agrees after the final grants. The later probe from 26 also agrees for each preparation. Local timing alone can explain the switch.",
+        "values": [
+          {
+            "label": "Active",
+            "value": "144 of 144"
+          },
+          {
+            "label": "Control",
+            "value": "24 of 24"
+          },
+          {
+            "label": "Quantum phase",
+            "value": "Open"
+          }
+        ]
+      },
+      {
+        "label": "Cover the report from 11",
+        "substrate": "Keep the payer visible. Let 18 use only its own issue count to decide when to spend.",
+        "observer": "31 · matching signs",
+        "clock": "Test the next payment from 11 at 121, 127 or 133 issues. Shift these dates together in the two later windows. Only the middle date gives matching signs.",
+        "reading": "All 216 trials agree. At a fixed spending date 31 gets the same answer for A, B and either pair. The pulse switch lets 18 send its phase comparison to 31.",
+        "values": [
+          {
+            "label": "121 issues",
+            "value": "Differ"
+          },
+          {
+            "label": "127 issues",
+            "value": "Match"
+          },
+          {
+            "label": "133 issues",
+            "value": "Differ"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d96a9fed69872057e183d091a4ef27be41c33387/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/rhythm/frequency/gate/BLIND.md"
+      }
+    ],
+    "payments": [
+      {
+        "from": 11,
+        "to": 18,
+        "door": 1,
+        "ordinal": 50,
+        "sendEntry": 300,
+        "receiveEntry": 237,
+        "sendCredit": 150,
+        "receiveCredit": 119
+      },
+      {
+        "from": 11,
+        "to": 18,
+        "door": 1,
+        "ordinal": 51,
+        "sendEntry": 308,
+        "receiveEntry": 243,
+        "sendCredit": 155,
+        "receiveCredit": 122
+      },
+      {
+        "from": 11,
+        "to": 18,
+        "door": 1,
+        "ordinal": 52,
+        "sendEntry": 312,
+        "receiveEntry": 245,
+        "sendCredit": 156,
+        "receiveCredit": 123
+      },
+      {
+        "from": 11,
+        "to": 18,
+        "door": 1,
+        "ordinal": 53,
+        "sendEntry": 319,
+        "receiveEntry": 251,
+        "sendCredit": 160,
+        "receiveCredit": 126
+      },
+      {
+        "from": 11,
+        "to": 18,
+        "door": 1,
+        "ordinal": 54,
+        "sendEntry": 325,
+        "receiveEntry": 255,
+        "sendCredit": 163,
+        "receiveCredit": 128
+      },
+      {
+        "from": 17,
+        "to": 18,
+        "door": 0,
+        "ordinal": 44,
+        "sendEntry": 262,
+        "receiveEntry": 256,
+        "sendCredit": 131,
+        "receiveCredit": 129
+      },
+      {
+        "from": 31,
+        "to": 18,
+        "door": 2,
+        "ordinal": 32,
+        "sendEntry": 192,
+        "receiveEntry": 257,
+        "sendCredit": 96,
+        "receiveCredit": 130
+      },
+      {
+        "from": 18,
+        "to": 31,
+        "door": 1,
+        "ordinal": 43,
+        "sendEntry": 258,
+        "receiveEntry": 193,
+        "sendCredit": 130,
+        "receiveCredit": 97
+      },
+      {
+        "from": 11,
+        "to": 18,
+        "door": 1,
+        "ordinal": 56,
+        "sendEntry": 338,
+        "receiveEntry": 268,
+        "sendCredit": 170,
+        "receiveCredit": 134
+      },
+      {
+        "from": 31,
+        "to": 36,
+        "door": 1,
+        "ordinal": 34,
+        "sendEntry": 202,
+        "receiveEntry": 133,
+        "sendCredit": 101,
+        "receiveCredit": 67
+      }
+    ],
+    "paymentsLayout": "ledger",
+    "paymentsLabel": "A then B, later grant, 240 at each source. Entries and payment numbers start at launch. The payment from 31 at 192 reaches 18 at 257 before the grant."
+  }
+]
