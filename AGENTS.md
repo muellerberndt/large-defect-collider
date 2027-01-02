@@ -4,6 +4,10 @@
 
 **IT'S NEVER ABOUT THE STATE, IT'S ALWAYS ABOUT WHAT OBSERVERS MEASURE, COMPARE AND RECORD AS SHARED AGREED-ON CONSENSUS FACTS.**
 
+**OPH research premise**
+
+**Unification is impossible for the observers.** In OPH there is no pre-existing spacetime container for observers to describe. Observers reconstruct two effective descriptions from their shared records. Quantum field theory must fit their microscopic observations. General relativity in 3+1 dimensions must fit their macroscopic observations. Wherever both descriptions apply, observers must agree on the predictions for the same measurements after accounting for their perspectives, information and units.
+
 - One law: the repair law, with its two forms, the rule alone and the sketch. The Collider offers no other law and names no other law. Its full name appears once, where the README introduces it; everywhere else it is the repair law.
 - The kernel executes the moves of the rule alone and nothing else. It must reproduce the law's Python reference record for record before it carries a published experiment (`node tools/level-indexed-test.mjs`, `node tools/ldc.mjs verify`, and `node tools/level-view-replay-test.mjs DIR` on the archives of the release). The browser worker and the command line run the same kernel.
 - Every experiment has the settling screen on the left (what happens in the substrate) and the experiment's view or readings on the right. A reading uses only the entries a named observer holds at the entry shown. State what the reader supplies: a detector, a chart, the filling between homes, a choice of comparison or a calibration.
