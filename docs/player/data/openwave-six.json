@@ -1,0 +1,311 @@
+[
+  {
+    "id": "six-units",
+    "title": "Can one payment reveal a phase hidden from 19?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0358363195e1d325b2118adf481863b508c86473/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/SIX.md",
+    "preparation": "Bounded Level 202, seed 1486. Six workers share six units. Hold gives one to each. Switch gives three to 21, one to 38 and two to 3. Neither instruction reads the initial route.",
+    "scope": "These are driven payments. A third of a cycle and alignment are distinguishable. Classical memory fits this measurement. The work limits give no independent excitation energy.",
+    "frames": [
+      {
+        "label": "Look for a trace at 19",
+        "substrate": "Route the initial unit directly to 10 or via 3. Hold or switch. Keep 40 registered and omit the later purchase at 8.",
+        "observer": "19",
+        "clock": "Count one turn for every three issues. Compare entire journals on the four matched copies.",
+        "reading": "All four agree, including every report from 40.",
+        "values": [
+          {
+            "label": "Preparations",
+            "value": "4"
+          },
+          {
+            "label": "Turns",
+            "value": "200"
+          },
+          {
+            "label": "Journals",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Predict the increase",
+        "substrate": "Take the direct route. Count receipts between paying 23 and paying 3 on each of the last four cycles.",
+        "observer": "10",
+        "clock": "Compare hold and switch at receipt 54. Both trains repeat every three receipts.",
+        "reading": "For a probe at 114, subtract the gap from three and halve the result. This predicts how much 40’s report will rise at 19.",
+        "values": [
+          {
+            "label": "Hold gap",
+            "value": "1"
+          },
+          {
+            "label": "Switch gap",
+            "value": "3"
+          },
+          {
+            "label": "Hold rise",
+            "value": "1"
+          },
+          {
+            "label": "Switch rise",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Check two returns",
+        "substrate": "Use direct hold. Give 8 one unit at the intake reaching receipt 114.",
+        "observer": "19",
+        "clock": "From the first one-turn return gap, wait 20 more receipts. Compare this report with the next.",
+        "reading": "The count rises by one. With the switch it stays level. Both routes obey the prediction across all five schedules and two priorities.",
+        "values": [
+          {
+            "label": "First short gap",
+            "value": "21"
+          },
+          {
+            "label": "Receipt 41",
+            "value": "40"
+          },
+          {
+            "label": "Receipt 42",
+            "value": "41"
+          },
+          {
+            "label": "Rise",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Move the probe by one",
+        "substrate": "Stay on direct hold. Give 8 the same unit at threshold 115. Stop copies on each of the two returns and let only 19 issue until refusal.",
+        "observer": "19",
+        "clock": "Read 40’s reports again. Count successful issues at each stop.",
+        "reading": "The rise vanishes. Both purchase limits are unchanged. The ten direct holds account for every missed prediction at the later threshold.",
+        "values": [
+          {
+            "label": "Receipt 41",
+            "value": "40"
+          },
+          {
+            "label": "Receipt 42",
+            "value": "40"
+          },
+          {
+            "label": "Issues at 41",
+            "value": "401"
+          },
+          {
+            "label": "Issues at 42",
+            "value": "396"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "three-registers",
+    "title": "Can one observer recover both report streams?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0358363195e1d325b2118adf481863b508c86473/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/SIX.md#a-nonconstant-first-reading",
+    "preparation": "Bounded Level 202, seed 1486. This time 10 and 3 use their earlier gaps to set prices. Relay 8 waits 69 receipts. Change which peer 19 monitors on matched copies.",
+    "scope": "Every payment is unchanged by monitoring. The earlier joint reading admits a common classical explanation. No prior odds are needed.",
+    "frames": [
+      {
+        "label": "Monitor 40",
+        "substrate": "Take the route through 3 and switch. Compare copies with either command on each route.",
+        "observer": "19",
+        "clock": "Find the first short return at receipt 21. Read the report 28 receipts later.",
+        "reading": "A count of 47 means the route went through 3. The complete journal reveals only the route.",
+        "values": [
+          {
+            "label": "Receipt",
+            "value": "49"
+          },
+          {
+            "label": "Count",
+            "value": "47"
+          },
+          {
+            "label": "Via 3",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Monitor 8",
+        "substrate": "Repeat the same preparation with 8 registered. Keep the entire local journal again.",
+        "observer": "19",
+        "clock": "This time read 23 receipts after the first short gap.",
+        "reading": "The count gives the phase alone. Both routes can produce this value. The gap measured by 10 is one.",
+        "values": [
+          {
+            "label": "Receipt",
+            "value": "44"
+          },
+          {
+            "label": "Count",
+            "value": "134"
+          },
+          {
+            "label": "Phase bit",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Monitor 10",
+        "substrate": "On a third copy follow the reports from 10 carried through the ring.",
+        "observer": "19",
+        "clock": "Read receipt 2 and the return that ends the first short gap.",
+        "reading": "Zero identifies the route via 3. The later 31 identifies phase zero. Both answers are available before the previous two tests.",
+        "values": [
+          {
+            "label": "Receipt 2",
+            "value": "0"
+          },
+          {
+            "label": "Receipt 21",
+            "value": "31"
+          },
+          {
+            "label": "Predicted at 44",
+            "value": "134"
+          },
+          {
+            "label": "Predicted at 49",
+            "value": "47"
+          }
+        ]
+      },
+      {
+        "label": "Compare the full records",
+        "substrate": "Check every return at both priorities, five schedules, both routes and both instructions.",
+        "observer": "19",
+        "clock": "Use only reports already received from 10 and the local issues and returns.",
+        "reading": "All predicted dates and reports agree. The settings offer different amounts of information about the same payments.",
+        "values": [
+          {
+            "label": "Settings",
+            "value": "40"
+          },
+          {
+            "label": "Returns",
+            "value": "4040"
+          },
+          {
+            "label": "Misses",
+            "value": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fourth-square",
+    "title": "Can three counts around the ring predict a fourth?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0358363195e1d325b2118adf481863b508c86473/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/lattice/complement/CIRCULATION.md",
+    "preparation": "Bounded Level 202, seed 1486. Stop copies at 8’s sponsor receipts 24 to 27. Finish outstanding payments. Give 8 and 23 one unit each and record the second bill.",
+    "scope": "This is a retrospective comparison on separate stopped copies. Equal weighting of four origins is supplied. A repeatable response alone gives no energy spectrum.",
+    "frames": [
+      {
+        "label": "Count around the ring",
+        "substrate": "Use the opening without extra units. Count payments along 8, 21, 38, 23, 10, 3 and back to 8 as positive. Count the opposite direction as negative.",
+        "observer": "Six workers",
+        "clock": "Read the first three signed totals. Over four tests each worker pays equally through its three doors.",
+        "reading": "All four totals must add to zero. Negate the sum of the first three to predict the last.",
+        "values": [
+          {
+            "label": "Cut 24",
+            "value": "2"
+          },
+          {
+            "label": "Cut 25",
+            "value": "-1"
+          },
+          {
+            "label": "Cut 26",
+            "value": "-1"
+          },
+          {
+            "label": "Forecast",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Check the missing count",
+        "substrate": "Compare the original fourth test with a later copy missing the restoring unit at 23.",
+        "observer": "8 and 23",
+        "clock": "Match the opening and the position before squaring each total.",
+        "reading": "The original forecast passes on every opening. Leaving out the restoration changes 78 of the 80 fourth squares.",
+        "values": [
+          {
+            "label": "Fourth count",
+            "value": "0"
+          },
+          {
+            "label": "Its square",
+            "value": "0"
+          },
+          {
+            "label": "Omitted",
+            "value": "-4"
+          },
+          {
+            "label": "New square",
+            "value": "16"
+          }
+        ]
+      },
+      {
+        "label": "Test the correlations",
+        "substrate": "Give the four starting positions equal weight. Compare the sequence of squares with its reversal.",
+        "observer": "Six workers",
+        "clock": "Read centered correlations at lags one to three, multiplied by 6,400.",
+        "reading": "Every correlation is positive and the reversed frequencies agree. A positive transfer would also require the first minus twice the second plus the third to be nonnegative.",
+        "values": [
+          {
+            "label": "Lag 1",
+            "value": "7519"
+          },
+          {
+            "label": "Lag 2",
+            "value": "16039"
+          },
+          {
+            "label": "Lag 3",
+            "value": "7519"
+          }
+        ]
+      },
+      {
+        "label": "Compare adjacent changes",
+        "substrate": "Remove the common factor of 6,400 after combining the three correlations.",
+        "observer": "Six workers",
+        "clock": "Reflect the first change across the gap and compare it with the last.",
+        "reading": "The negative result rules out a positive self-adjoint transfer at this spacing. A four-step repetition still describes the counts.",
+        "values": [
+          {
+            "label": "Required minimum",
+            "value": "0"
+          },
+          {
+            "label": "Measured",
+            "value": "-213/80"
+          }
+        ]
+      }
+    ]
+  }
+]
