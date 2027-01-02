@@ -1,0 +1,210 @@
+[
+  {
+    "id": "caught-signal",
+    "title": "Can observers weigh a captured payment at rest?",
+    "rows": [
+      "OW-02",
+      "OW-03",
+      "OW-30"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/690eef31aa539e3574663a6fd12222daf3f47fcd/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/CAUGHT_SIGNAL.md",
+    "preparation": "Compare two settled preparations on a bounded Level 202 patch. Test the first payment on copies. Release the same surrounding activity on untouched copies and read U’s own clock.",
+    "scope": "A grant measures local work here. The preparations, release and probe are supplied. The price alone leaves the later rhythm open and does not establish a universal rest energy.",
+    "paymentsLabel": "Opening 1. G’s third payment reaches Y. On a copy after settlement, one grant lets Y pay G back. The release uses a separate copy.",
+    "payments": [
+      {
+        "from": 65252,
+        "to": 65163,
+        "door": 0,
+        "ordinal": 1,
+        "sendEntry": 3,
+        "receiveEntry": 1,
+        "sendCredit": 0,
+        "receiveCredit": 1
+      },
+      {
+        "from": 65163,
+        "to": 65252,
+        "door": 2,
+        "ordinal": 1,
+        "sendEntry": 2,
+        "receiveEntry": 4,
+        "sendCredit": 1,
+        "receiveCredit": 1
+      }
+    ],
+    "frames": [
+      {
+        "label": "Catch the third payment",
+        "substrate": "Start with J, K and Y empty. Give G three grants. Its three issues fill J, K and Y in order and bring its door back to the start.",
+        "observer": "G · 65252 and Y · 65163",
+        "clock": "Wait until payments stop. On the blank, fill only J and K directly. Y has no receipt there.",
+        "reading": "Y has received one payment on the first preparation. It has yet to issue any payment on either preparation.",
+        "values": [
+          {
+            "label": "To J",
+            "value": "65255"
+          },
+          {
+            "label": "To K",
+            "value": "65277"
+          },
+          {
+            "label": "To Y",
+            "value": "65163"
+          },
+          {
+            "label": "G issue",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "label": "Price Y’s first job",
+        "substrate": "On a copy of each preparation, add grants to Y one at a time. Stop at its first payment.",
+        "observer": "Y · 65163",
+        "clock": "On opening 1, check the payment to G at both ends.",
+        "reading": "The capture saves one grant on the same first job. Both prices repeat on six openings, two receiving priorities and three placements.",
+        "values": [
+          {
+            "label": "Blank price",
+            "value": "2"
+          },
+          {
+            "label": "Capture price",
+            "value": "1"
+          },
+          {
+            "label": "Saved",
+            "value": "1"
+          },
+          {
+            "label": "Paired tests",
+            "value": "36"
+          }
+        ]
+      },
+      {
+        "label": "Release without the probe",
+        "substrate": "Use the untouched copies. Let the surrounding circuit run without another trigger. U calls receipts from 65157 its P marks.",
+        "observer": "U · 65180",
+        "clock": "Count U’s own outgoing jobs between P3 and P4, then between each successive pair through P7.",
+        "reading": "Opening 1 alternates. Opening 54 starts in the opposite phase. Each blank stays at three. The payer has the same record through its seventh payment to U within each pair.",
+        "values": [
+          {
+            "label": "Blank",
+            "value": "3333"
+          },
+          {
+            "label": "Opening 1",
+            "value": "4242"
+          },
+          {
+            "label": "Opening 54",
+            "value": "2424"
+          }
+        ]
+      },
+      {
+        "label": "Try the same price again",
+        "substrate": "On openings 54 and 3 the capture also changes the price from two grants to one. In both, Y’s first payment on the probe copy goes to V.",
+        "observer": "U · 65180 and V · 65166",
+        "clock": "Compare the same four intervals on the unprobed releases.",
+        "reading": "Opening 3 stays flat. Even knowing where the first payment goes and what it costs leaves the alternating response undecided.",
+        "values": [
+          {
+            "label": "Recipient",
+            "value": "65166"
+          },
+          {
+            "label": "Price",
+            "value": "1"
+          },
+          {
+            "label": "Opening 54",
+            "value": "2424"
+          },
+          {
+            "label": "Opening 3",
+            "value": "3333"
+          }
+        ]
+      },
+      {
+        "label": "Pay after clearance",
+        "substrate": "Return to the blank on opening 1. Let the release finish. Only then give Y one grant and let payments clear again.",
+        "observer": "Y · 65163",
+        "clock": "Count Y’s outgoing jobs from release and identify the first one missing from the blank.",
+        "reading": "Job 358 goes to G. The late grant recovers that job and the final outgoing sequence. It leaves U’s earlier flat reading in the book.",
+        "values": [
+          {
+            "label": "Blank jobs",
+            "value": "357"
+          },
+          {
+            "label": "First missing",
+            "value": "358"
+          },
+          {
+            "label": "With capture",
+            "value": "362"
+          },
+          {
+            "label": "Late grant",
+            "value": "362"
+          }
+        ]
+      },
+      {
+        "label": "Compare the two phases",
+        "substrate": "Use opening 3 with the capture. Offer X and H one job each at two of X’s receipt counts. Then stop giving instructions.",
+        "observer": "U · 65180",
+        "clock": "Split the jobs at U into two intervals, P6 to P7 and P7 to P8. Each row names the two dates at X.",
+        "reading": "Every pair totals six. The first two pairs repeat a phase. The last two combine opposite phases and H pays again.",
+        "values": [
+          {
+            "label": "X 6, 12",
+            "value": "2 / 4"
+          },
+          {
+            "label": "X 9, 15",
+            "value": "4 / 2"
+          },
+          {
+            "label": "X 6, 15",
+            "value": "3 / 3"
+          },
+          {
+            "label": "X 9, 12",
+            "value": "3 / 3"
+          }
+        ]
+      },
+      {
+        "label": "Check the vacancy and the sphere",
+        "substrate": "Repeat the four pairs without the capture. Then put it back and try a complete Level 5 sphere.",
+        "observer": "U and H",
+        "clock": "Compare how often U splits the jobs equally. Check how often the total is six on the smaller sphere.",
+        "reading": "The vacancy gives four equal splits on the patch. The sphere keeps H’s decision but loses the common total. A classical response to earlier payments can explain the comparison.",
+        "values": [
+          {
+            "label": "Equal, captured",
+            "value": "2"
+          },
+          {
+            "label": "Equal, vacant",
+            "value": "4"
+          },
+          {
+            "label": "Six on sphere",
+            "value": "1"
+          },
+          {
+            "label": "Trials each",
+            "value": "4"
+          }
+        ]
+      }
+    ]
+  }
+]
