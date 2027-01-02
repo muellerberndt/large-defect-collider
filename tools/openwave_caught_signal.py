@@ -13,7 +13,7 @@ from openwave_flight import frame
 from openwave_reflection import reader
 from openwave_six_receipts import payment
 
-REV = "690eef31aa539e3574663a6fd12222daf3f47fcd"
+REV = "7ed13c4cda3ec8dd37193d7608cac885bb358d90"
 SOURCE = f"https://github.com/FloatingPragma/observer-patch-holography/blob/{REV}/model/candidate_laws/level_indexed_repair/{PASSIVE}/CAUGHT_SIGNAL.md"
 OUT = (
     Path(__file__).resolve().parents[1] / "docs/player/data/openwave-caught-signal.json"
@@ -145,6 +145,104 @@ def phase(here, apparatus):
     ]
 
 
+def transfer(here):
+    """Read the opening panel and then remove the six pilot blanks."""
+    data = reader(here / "transfer_price.py")
+    lib, passive = data["C"], data["P"]
+    chart, roles = lib["panel"](202, 0)
+    y = roles[5]
+    assert y == 65163
+    clocks = None
+    counts, words_y, marks = [], [], []
+    raw_panel = passive["load"]()
+    follow = data["second_start"](raw_panel)
+    for row in passive["trials"](raw_panel["202/0/0"]):
+        books = {w: row[w].translate(passive["STRIP"]) for w in roles}
+        pair = lib["clock"](chart, roles, books, 11)
+        if clocks is None:
+            clocks = pair
+        assert pair == clocks
+        code = data["flag"](books[y])
+        jobs = lib["marks"](chart, roles, books, 11)[1][4:10]
+        assert jobs == data["forecast"](code, True)
+        counts.append(jobs)
+        words_y.append(books[y])
+        marks.append(lib["marks"](chart, roles, books, 11)[0][8:20])
+        assert data["detector"](books[roles[0]]) * 3 == marks[-1]
+    assert len(counts) == 96
+    raw = decompress((here / "empty_y.json.gz").read_bytes())
+    assert sha256(raw).hexdigest() == data["DIGEST"]
+    pilots, held, changed = [], {}, []
+    blanks = {}
+    for rev, i, words in json.loads(raw):
+        if rev:
+            continue
+        books = lib["pages"](roles, words)
+        jobs = lib["marks"](chart, roles, books, 11)[1][4:10]
+        assert jobs not in ("242424", "424242")
+        blanks[i] = lib["marks"](chart, roles, books, 11)[0][8:20]
+        if lib["clock"](chart, roles, books, 11) != clocks:
+            changed.append(i)
+        elif i in lib["CASES"]:
+            assert jobs == "333333"
+            pilots.append(i)
+        else:
+            held[i] = jobs
+    misses = {i: w for i, w in held.items() if w != "333333"}
+    assert (len(pilots), len(held), len(changed)) == (6, 23, 67)
+    assert misses == dict.fromkeys((38, 78, 86, 93), "333323")
+    assert words_y[29] == words_y[93] and marks[29] != marks[93]
+    assert follow[202, False, 0, 0] == (2, blanks[2])
+    assert follow[202, False, 0, 1] == (1, marks[2])
+    assert all(blanks[i] == "1010" * 3 for i in (1, 2, 3))
+    switches = sum(
+        blanks[i] == "10" * 6 and marks[i] == "01" * 6 for i in [*pilots, *held]
+    )
+    assert switches == 11
+    return [
+        frame(
+            "Try all 96 openings",
+            "Keep one resident at Y. Read Y’s entries 6, 10 and 16 after release. Write 1 for an issue and 0 for a receipt.",
+            "Y · 65163 and U · 65180",
+            "U counts its jobs in six intervals from P5 through P11. P and S keep the same clock records across all 96 starts.",
+            "Code 101 picks out 42 repeats. Codes 001 and 110 pick out 24 repeats. We chose these questions after seeing the panel. The same price gives 91 flat readings.",
+            ("424242", counts.count("424242")),
+            ("242424", counts.count("242424")),
+            ("333333", counts.count("333333")),
+        ),
+        frame(
+            "Test the withheld vacancies",
+            "Empty Y and repeat the 96 starts. Keep matching P and S records and set aside the six earlier blank tests.",
+            "U · 65180",
+            "Predict three jobs per interval from P5 through P11. Compare the 23 new starts with both clock records intact.",
+            "Openings 38, 78, 86 and 93 lose one job in the fifth interval. None of the 96 vacancies gives three alternating pairs.",
+            ("Clocks differ", len(changed)),
+            ("Pilots", len(pilots)),
+            ("333333", len(held) - len(misses)),
+            ("333323", len(misses)),
+        ),
+        frame(
+            "Listen to both payers",
+            "Compare openings 1, 2 and 3. On each, a separate purchase saves one grant. At U write 1 when C joins a payment from P or S.",
+            "U · 65180",
+            "Start with P5, S5, P6 and S6. Each four-mark block repeats three times. Each blank gives 1010.",
+            f"On {switches} matched pairs, including opening 2, C switches from P to S without changing the job counts. One price can give two different rhythms or no change.",
+            ("Blank", blanks[2][:4]),
+            *((f"Opening {i}", marks[i][:4]) for i in (1, 2, 3)),
+        ),
+        frame(
+            "Can Y tell the difference?",
+            "Compare occupied openings 29 and 93. Y has the same entire record after release in both.",
+            "Y · 65163 and U · 65180",
+            "U reads P5, S5, P6 and S6 again. Each run still gives three jobs per interval.",
+            "U can tell the two patterns apart. On the occupied panel, U’s own entries 2, 7 and 13 classify the later pattern. We found this rule after seeing the data.",
+            ("Entries at Y", len(words_y[29])),
+            ("Opening 29", marks[29][:4]),
+            ("Opening 93", marks[93][:4]),
+        ),
+    ]
+
+
 def export(candidate):
     here = candidate / PASSIVE
     apparatus = cache(reader(here / "caught_signal.py")["apparatus"])
@@ -231,6 +329,7 @@ def export(candidate):
                     ("Late grant", first["total"]),
                 ),
                 *phase(here, apparatus),
+                *transfer(here),
             ],
         )
     ]

@@ -7,7 +7,7 @@
       "OW-03",
       "OW-30"
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/690eef31aa539e3574663a6fd12222daf3f47fcd/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/CAUGHT_SIGNAL.md",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7ed13c4cda3ec8dd37193d7608cac885bb358d90/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/CAUGHT_SIGNAL.md",
     "preparation": "Compare two settled preparations on a bounded Level 202 patch. Test the first payment on copies. Release the same surrounding activity on untouched copies and read U’s own clock.",
     "scope": "A grant measures local work here. The preparations, release and probe are supplied. The price alone leaves the later rhythm open and does not establish a universal rest energy.",
     "paymentsLabel": "Opening 1. G’s third payment reaches Y. On a copy after settlement, one grant lets Y pay G back. The release uses a separate copy.",
@@ -202,6 +202,98 @@
           {
             "label": "Trials each",
             "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Try all 96 openings",
+        "substrate": "Keep one resident at Y. Read Y’s entries 6, 10 and 16 after release. Write 1 for an issue and 0 for a receipt.",
+        "observer": "Y · 65163 and U · 65180",
+        "clock": "U counts its jobs in six intervals from P5 through P11. P and S keep the same clock records across all 96 starts.",
+        "reading": "Code 101 picks out 42 repeats. Codes 001 and 110 pick out 24 repeats. We chose these questions after seeing the panel. The same price gives 91 flat readings.",
+        "values": [
+          {
+            "label": "424242",
+            "value": "2"
+          },
+          {
+            "label": "242424",
+            "value": "3"
+          },
+          {
+            "label": "333333",
+            "value": "91"
+          }
+        ]
+      },
+      {
+        "label": "Test the withheld vacancies",
+        "substrate": "Empty Y and repeat the 96 starts. Keep matching P and S records and set aside the six earlier blank tests.",
+        "observer": "U · 65180",
+        "clock": "Predict three jobs per interval from P5 through P11. Compare the 23 new starts with both clock records intact.",
+        "reading": "Openings 38, 78, 86 and 93 lose one job in the fifth interval. None of the 96 vacancies gives three alternating pairs.",
+        "values": [
+          {
+            "label": "Clocks differ",
+            "value": "67"
+          },
+          {
+            "label": "Pilots",
+            "value": "6"
+          },
+          {
+            "label": "333333",
+            "value": "19"
+          },
+          {
+            "label": "333323",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Listen to both payers",
+        "substrate": "Compare openings 1, 2 and 3. On each, a separate purchase saves one grant. At U write 1 when C joins a payment from P or S.",
+        "observer": "U · 65180",
+        "clock": "Start with P5, S5, P6 and S6. Each four-mark block repeats three times. Each blank gives 1010.",
+        "reading": "On 11 matched pairs, including opening 2, C switches from P to S without changing the job counts. One price can give two different rhythms or no change.",
+        "values": [
+          {
+            "label": "Blank",
+            "value": "1010"
+          },
+          {
+            "label": "Opening 1",
+            "value": "1100"
+          },
+          {
+            "label": "Opening 2",
+            "value": "0101"
+          },
+          {
+            "label": "Opening 3",
+            "value": "1010"
+          }
+        ]
+      },
+      {
+        "label": "Can Y tell the difference?",
+        "substrate": "Compare occupied openings 29 and 93. Y has the same entire record after release in both.",
+        "observer": "Y · 65163 and U · 65180",
+        "clock": "U reads P5, S5, P6 and S6 again. Each run still gives three jobs per interval.",
+        "reading": "U can tell the two patterns apart. On the occupied panel, U’s own entries 2, 7 and 13 classify the later pattern. We found this rule after seeing the data.",
+        "values": [
+          {
+            "label": "Entries at Y",
+            "value": "726"
+          },
+          {
+            "label": "Opening 29",
+            "value": "1010"
+          },
+          {
+            "label": "Opening 93",
+            "value": "0101"
           }
         ]
       }
