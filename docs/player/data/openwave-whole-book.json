@@ -1,0 +1,208 @@
+[
+  {
+    "id": "whole-book",
+    "title": "Can W’s identical books hide four different responses?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/2e6cef6638d2e8cf7561cda5d74d8e7deb58fbc9/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/release/whole/README.md",
+    "preparation": "On the whole Level 0 sphere, opening 5007, give one unit at 25 and let it clear. Do the same at the chosen bidder. Then release 96 units each at workers 0 and 1 together.",
+    "scope": "This exploratory comparison shows what W’s receipt clock and a local grant can reveal. Ordinary classical payments explain the four responses. The test gives no quantum state dimension, physical period or rest energy.",
+    "frames": [
+      {
+        "label": "Match the whole book",
+        "substrate": "Try each of the 38 workers as the second recipient, called the bidder. Let each release run to clearance without further grants.",
+        "observer": "W · worker 35",
+        "clock": "Start counting receipts when workers 0 and 1 get their grants.",
+        "reading": "Twelve bids give W the same complete book as bid 3. The payers alternate. Each pays alone. W’s outgoing payments match too.",
+        "values": [
+          {
+            "label": "Matching bids",
+            "value": "12"
+          },
+          {
+            "label": "Receipts at W",
+            "value": "96"
+          },
+          {
+            "label": "Repeated pair",
+            "value": "28 then 22"
+          },
+          {
+            "label": "Pair repeats",
+            "value": "48"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/2e6cef6638d2e8cf7561cda5d74d8e7deb58fbc9/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/release/whole/acquire.py"
+      },
+      {
+        "label": "Ask two earlier witnesses",
+        "substrate": "Consecutive receipts before the next issue form an intake. Write 1 if a receipt shares its intake with another and 0 if it arrives alone.",
+        "observer": "Workers 12 and 17",
+        "clock": "Read receipt 2 at worker 12 and receipt 8 at worker 17, in that order.",
+        "reading": "Both groups already lie in the history leading to W’s tenth receipt. These are predictions for four of the matching bids. W gets no extra message.",
+        "values": [
+          {
+            "label": "Bid 10",
+            "value": "00"
+          },
+          {
+            "label": "Bid 3",
+            "value": "01"
+          },
+          {
+            "label": "Bid 16",
+            "value": "10"
+          },
+          {
+            "label": "Bid 14",
+            "value": "11"
+          }
+        ]
+      },
+      {
+        "label": "Give W three units",
+        "substrate": "Run fresh copies. Give W three units just after its 30th receipt. Let it run freely again. Compare the first and fifth payers after the grant.",
+        "observer": "W · worker 35",
+        "clock": "Read the payers at receipts 31 and 35, in that order.",
+        "reading": "The identical free books give way to four different pairs. Under ordinary priority, 28 means a lone payment and 22 means a shared intake at these marks.",
+        "values": [
+          {
+            "label": "Bid 10",
+            "value": "28 / 28"
+          },
+          {
+            "label": "Bid 3",
+            "value": "28 / 22"
+          },
+          {
+            "label": "Bid 16",
+            "value": "22 / 28"
+          },
+          {
+            "label": "Bid 14",
+            "value": "22 / 22"
+          }
+        ]
+      },
+      {
+        "label": "Check the two answers",
+        "substrate": "Count whether each marked receipt at W shares an intake. Compare these two answers with the earlier reports from workers 12 and 17.",
+        "observer": "W · worker 35",
+        "clock": "Read the groups containing receipts 31 and 35.",
+        "reading": "All four answers match. A report that always predicts both answers needs at least four possible values. The two witnesses supply exactly four.",
+        "values": [
+          {
+            "label": "Bid 10",
+            "value": "00"
+          },
+          {
+            "label": "Bid 3",
+            "value": "01"
+          },
+          {
+            "label": "Bid 16",
+            "value": "10"
+          },
+          {
+            "label": "Bid 14",
+            "value": "11"
+          }
+        ]
+      },
+      {
+        "label": "Reverse intake priority",
+        "substrate": "Change the order in which workers record payments in each intake. Repeat the three-unit trial.",
+        "observer": "W · worker 35",
+        "clock": "Read all five payers from receipt 31 to receipt 35.",
+        "reading": "The five names now agree across all four bids. The grouping still distinguishes them. On bid 3 receipt 31 arrives alone and receipt 35 shares its intake.",
+        "values": [
+          {
+            "label": "Bid 3 · ordinary",
+            "value": "28 22 22 28 22"
+          },
+          {
+            "label": "Bid 3 · reversed",
+            "value": "28 22 28 22 28"
+          },
+          {
+            "label": "Bid 14 · ordinary",
+            "value": "22 28 28 22 22"
+          },
+          {
+            "label": "Bid 14 · reversed",
+            "value": "28 22 28 22 28"
+          }
+        ]
+      },
+      {
+        "label": "Reduce the grant",
+        "substrate": "Keep the same two witnesses. Give W one or two units instead of three at receipt 30.",
+        "observer": "W · worker 35",
+        "clock": "Read the same groups at receipts 31 and 35.",
+        "reading": "The first answer still follows worker 12. The second is always zero. Bids 3 and 10 now agree, as do 14 and 16.",
+        "values": [
+          {
+            "label": "Bid 10 · 1 unit",
+            "value": "00"
+          },
+          {
+            "label": "Bid 3 · 1 unit",
+            "value": "00"
+          },
+          {
+            "label": "Bid 16 · 1 unit",
+            "value": "10"
+          },
+          {
+            "label": "Bid 14 · 1 unit",
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "label": "Try a different witness",
+        "substrate": "Return to the free runs. At worker 2 the sixth receipt belongs to a group of three on bids 3 and 23. Can this group size predict who joins W at worker 28?",
+        "observer": "Worker 28",
+        "clock": "Find W’s eleventh payment to 28. Read any other payer in the same group.",
+        "reading": "Only bid 23 brings a second payer. The same intake size at worker 2 gives two different outcomes.",
+        "values": [
+          {
+            "label": "Bid 3 · companion",
+            "value": "None"
+          },
+          {
+            "label": "Bid 23 · companion",
+            "value": "15"
+          }
+        ]
+      },
+      {
+        "label": "Move the intervention",
+        "substrate": "Try the grant after W’s receipt 30 or 36. Give workers 0 and 1 either 96 each or 102 each at release. Repeat both priorities on all twelve bids.",
+        "observer": "W and the two witnesses",
+        "clock": "Check the first and fifth receipts after the grant, at 31 and 35 or 37 and 41.",
+        "reading": "Every pair matches its prediction. These trials repeat the same twelve preparations. The comparison uses the completed books.",
+        "values": [
+          {
+            "label": "1 unit",
+            "value": "96 / 96"
+          },
+          {
+            "label": "2 units",
+            "value": "96 / 96"
+          },
+          {
+            "label": "3 units",
+            "value": "96 / 96"
+          },
+          {
+            "label": "Total trials",
+            "value": "288"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/2e6cef6638d2e8cf7561cda5d74d8e7deb58fbc9/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/release/whole/read.py"
+      }
+    ]
+  }
+]
