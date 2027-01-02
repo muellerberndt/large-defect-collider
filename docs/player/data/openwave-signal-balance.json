@@ -262,6 +262,84 @@
           }
         ],
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/580a001a4234db78bccda6c7eaa93442456fb2f8/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/balance/CLOCK.md"
+      },
+      {
+        "label": "Watch the payer",
+        "substrate": "On complete Level 5, move the release to appointment three. Give 2046 one grant. The forecast of a delay at reader 2018’s intake 14 fails on all 128 copies.",
+        "observer": "Primary payer 1973",
+        "clock": "At its own intake 19, 1973 still hears 1974. At intake 21 it hears only 2018 and pays 1978 instead of replying directly.",
+        "reading": "With 15 intakes known at 2018, the new forecast uses this detour. It predicts all three payers together at both of the next two intakes.",
+        "values": [
+          {
+            "label": "Launch settings",
+            "value": "64"
+          },
+          {
+            "label": "Scans per setting",
+            "value": "2"
+          },
+          {
+            "label": "Delay at 14",
+            "value": "0 of 128"
+          },
+          {
+            "label": "Warning at 1973",
+            "value": "Intake 21"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7589ef0e39eeebe7b8b0fb22ef78c2c1b925158e/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/balance/RETURN_PLAN.md"
+      },
+      {
+        "label": "Count gaps or intakes?",
+        "substrate": "Use half the blank left reader’s first gap as q. Assume the same current payer sets give the same calibrated delays. Date the returns without using companion 2041’s arrival.",
+        "observer": "Reader 2018 · intakes 16 and 17",
+        "clock": "Expect the companion at odd multiples of 2q from release. Counting odd intakes instead predicts no companion at intake 16.",
+        "reading": "All three payers arrive together both times on all 128 copies. The elapsed intervals predict both companion payments under this calibration. No particle energy follows.",
+        "values": [
+          {
+            "label": "Intake 16",
+            "value": "34q"
+          },
+          {
+            "label": "Intake 17",
+            "value": "38q"
+          },
+          {
+            "label": "Both triples",
+            "value": "128 of 128"
+          },
+          {
+            "label": "Intake count right at 16",
+            "value": "0 of 128"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/2386703ba7b620bccc73e81306b2f2e2c2d7ca33/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/balance/DETOUR.md"
+      },
+      {
+        "label": "Can two jobs weigh the same signal?",
+        "substrate": "On the original releases, try two different jobs. At each of the first two primary arrivals use fresh copies for the long and short orders.",
+        "observer": "P1 and P2 · grants spent",
+        "clock": "On eight preparations the short job costs 58 grants less. If both bills measure one energy with fixed linear scales and offsets, the difference must hold on every preparation.",
+        "reading": "The blank and double launches both cost 68 on the long job. The short job costs 12 and 8. Counting the first two readers’ companion payments explains the difference.",
+        "values": [
+          {
+            "label": "Short job · predicted",
+            "value": "10"
+          },
+          {
+            "label": "Blank · measured",
+            "value": "12"
+          },
+          {
+            "label": "All double · measured",
+            "value": "8"
+          },
+          {
+            "label": "Failed settings",
+            "value": "40 of 64"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/2386703ba7b620bccc73e81306b2f2e2c2d7ca33/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/balance/ten/README.md"
       }
     ],
     "payments": [

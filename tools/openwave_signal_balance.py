@@ -1,10 +1,12 @@
-"""Replay the four-worker purchases and the six withheld marks on continuing copies."""
+"""Replay the four-worker purchases, six withheld marks and a delayed return."""
 
 import argparse
 from collections import Counter, defaultdict
 from gzip import decompress
 import json
 from pathlib import Path
+import sys
+from unittest.mock import patch
 
 from openwave_flight import frame
 from openwave_next_receipt import PATH as TRANSFER
@@ -13,6 +15,8 @@ from openwave_six_receipts import payment
 
 PLAN_REV = "288f1c2a18b5aac881fd1c26048a841afb63ecda"
 REV = "580a001a4234db78bccda6c7eaa93442456fb2f8"
+RETURN_REV = "7589ef0e39eeebe7b8b0fb22ef78c2c1b925158e"
+THIRD_REV = "2386703ba7b620bccc73e81306b2f2e2c2d7ca33"
 PATH = TRANSFER / "balance"
 ROOT = "https://github.com/FloatingPragma/observer-patch-holography/blob"
 OUT = (
@@ -127,6 +131,9 @@ def export(candidate):
         else:
             held[n, True] += 1
     assert held == {(202, True): 512, (5, True): 384, (5, False): 128}
+    third = candidate / PATH / "third.py"
+    with patch.object(sys, "argv", [str(third)]):
+        reader(third)["main"]()
     frames = [
         frame(
             "Move one payment",
@@ -235,13 +242,53 @@ def export(candidate):
             ("First miss at 12", held[5, False]),
             ("All six correct", held[202, True] + held[5, True]),
         ),
+        frame(
+            "Watch the payer",
+            "On complete Level 5, move the release to appointment three. Give 2046 one grant. The forecast of a delay at reader 2018’s intake 14 fails on all 128 copies.",
+            "Primary payer 1973",
+            "At its own intake 19, 1973 still hears 1974. At intake 21 it hears only 2018 and pays 1978 instead of replying directly.",
+            "With 15 intakes known at 2018, the new forecast uses this detour. It predicts all three payers together at both of the next two intakes.",
+            ("Launch settings", 64),
+            ("Scans per setting", 2),
+            ("Delay at 14", "0 of 128"),
+            ("Warning at 1973", "Intake 21"),
+        ),
+        frame(
+            "Count gaps or intakes?",
+            "Use half the blank left reader’s first gap as q. Assume the same current payer sets give the same calibrated delays. Date the returns without using companion 2041’s arrival.",
+            "Reader 2018 · intakes 16 and 17",
+            "Expect the companion at odd multiples of 2q from release. Counting odd intakes instead predicts no companion at intake 16.",
+            "All three payers arrive together both times on all 128 copies. The elapsed intervals predict both companion payments under this calibration. No particle energy follows.",
+            ("Intake 16", "34q"),
+            ("Intake 17", "38q"),
+            ("Both triples", "128 of 128"),
+            ("Intake count right at 16", "0 of 128"),
+        ),
     ]
     source = f"{ROOT}/{REV}/model/candidate_laws/level_indexed_repair/{PATH}"
     frames[0]["source"] = source.replace(REV, PLAN_REV) + "/PLAN.md"
-    frames[-2]["source"] = source.replace(
-        REV, "250ac49520a95752c48de892d6f68d8fa27a6981"
-    ) + "/LATER_PLAN.md"
-    frames[-1]["source"] = source + "/CLOCK.md"
+    frames[-4]["source"] = (
+        source.replace(REV, "250ac49520a95752c48de892d6f68d8fa27a6981")
+        + "/LATER_PLAN.md"
+    )
+    frames[-3]["source"] = source + "/CLOCK.md"
+    frames[-2]["source"] = source.replace(REV, RETURN_REV) + "/RETURN_PLAN.md"
+    frames[-1]["source"] = source.replace(REV, THIRD_REV) + "/DETOUR.md"
+    reader(candidate / PATH / "ten" / "read.py")["check"]()
+    frames.append(
+        frame(
+            "Can two jobs weigh the same signal?",
+            "On the original releases, try two different jobs. At each of the first two primary arrivals use fresh copies for the long and short orders.",
+            "P1 and P2 · grants spent",
+            "On eight preparations the short job costs 58 grants less. If both bills measure one energy with fixed linear scales and offsets, the difference must hold on every preparation.",
+            "The blank and double launches both cost 68 on the long job. The short job costs 12 and 8. Counting the first two readers’ companion payments explains the difference.",
+            ("Short job · predicted", 10),
+            ("Blank · measured", 12),
+            ("All double · measured", 8),
+            ("Failed settings", "40 of 64"),
+        )
+    )
+    frames[-1]["source"] = source.replace(REV, THIRD_REV) + "/ten/README.md"
     return [
         dict(
             id="signal-balance",
