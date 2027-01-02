@@ -1,0 +1,534 @@
+[
+  {
+    "id": "priced-echo",
+    "title": "Can the order of payers predict a purchase and an echo?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/6e0f974560709695dee055db9eebdb05e50432ec/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/SCAN.md",
+    "preparation": "On the settled Level 0 sphere, a scan gives worker 0 one grant at a time, 162 times. During a separate probe, W must hear 28, pay 22, hear 22 and pay the collector.",
+    "scope": "These forecasts use a calibrated list of preparations. The scan and probe have separate budgets. A bid prices one job in grants. Neither a rest energy nor an elapsed echo time follows from the payment counts.",
+    "paymentsLabel": "After 25, the bid at 32 and the scan, worker 18 starts the probe. The collector is marked 38.",
+    "payments": [
+      {
+        "from": 18,
+        "to": 31,
+        "door": 1,
+        "ordinal": 91,
+        "sendEntry": 542,
+        "sendCredit": 269,
+        "receiveEntry": 410,
+        "receiveCredit": 204
+      },
+      {
+        "from": 31,
+        "to": 18,
+        "door": 2,
+        "ordinal": 69,
+        "sendEntry": 411,
+        "sendCredit": 204,
+        "receiveEntry": 543,
+        "receiveCredit": 270
+      },
+      {
+        "from": 18,
+        "to": 17,
+        "door": 2,
+        "ordinal": 92,
+        "sendEntry": 544,
+        "sendCredit": 270,
+        "receiveEntry": 484,
+        "receiveCredit": 241
+      },
+      {
+        "from": 17,
+        "to": 4,
+        "door": 2,
+        "ordinal": 82,
+        "sendEntry": 485,
+        "sendCredit": 241,
+        "receiveEntry": 496,
+        "receiveCredit": 247
+      },
+      {
+        "from": 4,
+        "to": 17,
+        "door": 1,
+        "ordinal": 84,
+        "sendEntry": 497,
+        "sendCredit": 247,
+        "receiveEntry": 486,
+        "receiveCredit": 242
+      },
+      {
+        "from": 17,
+        "to": 18,
+        "door": 0,
+        "ordinal": 82,
+        "sendEntry": 487,
+        "sendCredit": 242,
+        "receiveEntry": 545,
+        "receiveCredit": 271
+      },
+      {
+        "from": 18,
+        "to": 11,
+        "door": 0,
+        "ordinal": 92,
+        "sendEntry": 546,
+        "sendCredit": 271,
+        "receiveEntry": 720,
+        "receiveCredit": 359
+      },
+      {
+        "from": 11,
+        "to": 18,
+        "door": 1,
+        "ordinal": 121,
+        "sendEntry": 721,
+        "sendCredit": 359,
+        "receiveEntry": 547,
+        "receiveCredit": 272
+      },
+      {
+        "from": 18,
+        "to": 31,
+        "door": 1,
+        "ordinal": 92,
+        "sendEntry": 548,
+        "sendCredit": 272,
+        "receiveEntry": 412,
+        "receiveCredit": 205
+      },
+      {
+        "from": 31,
+        "to": 28,
+        "door": 0,
+        "ordinal": 70,
+        "sendEntry": 413,
+        "sendCredit": 205,
+        "receiveEntry": 392,
+        "receiveCredit": 195
+      },
+      {
+        "from": 28,
+        "to": 15,
+        "door": 0,
+        "ordinal": 66,
+        "sendEntry": 393,
+        "sendCredit": 195,
+        "receiveEntry": 482,
+        "receiveCredit": 240
+      },
+      {
+        "from": 15,
+        "to": 28,
+        "door": 1,
+        "ordinal": 81,
+        "sendEntry": 483,
+        "sendCredit": 240,
+        "receiveEntry": 394,
+        "receiveCredit": 196
+      },
+      {
+        "from": 28,
+        "to": 35,
+        "door": 1,
+        "ordinal": 67,
+        "sendEntry": 395,
+        "sendCredit": 196,
+        "receiveEntry": 268,
+        "receiveCredit": 133
+      },
+      {
+        "from": 35,
+        "to": 22,
+        "door": 0,
+        "ordinal": 46,
+        "sendEntry": 269,
+        "sendCredit": 133,
+        "receiveEntry": 392,
+        "receiveCredit": 195
+      },
+      {
+        "from": 22,
+        "to": 13,
+        "door": 2,
+        "ordinal": 66,
+        "sendEntry": 393,
+        "sendCredit": 195,
+        "receiveEntry": 480,
+        "receiveCredit": 239
+      },
+      {
+        "from": 13,
+        "to": 2,
+        "door": 0,
+        "ordinal": 81,
+        "sendEntry": 481,
+        "sendCredit": 239,
+        "receiveEntry": 494,
+        "receiveCredit": 246
+      },
+      {
+        "from": 2,
+        "to": 13,
+        "door": 1,
+        "ordinal": 83,
+        "sendEntry": 495,
+        "sendCredit": 246,
+        "receiveEntry": 482,
+        "receiveCredit": 240
+      },
+      {
+        "from": 13,
+        "to": 22,
+        "door": 1,
+        "ordinal": 81,
+        "sendEntry": 483,
+        "sendCredit": 240,
+        "receiveEntry": 394,
+        "receiveCredit": 196
+      },
+      {
+        "from": 22,
+        "to": 21,
+        "door": 0,
+        "ordinal": 67,
+        "sendEntry": 395,
+        "sendCredit": 196,
+        "receiveEntry": 412,
+        "receiveCredit": 205
+      },
+      {
+        "from": 21,
+        "to": 6,
+        "door": 0,
+        "ordinal": 70,
+        "sendEntry": 413,
+        "sendCredit": 205,
+        "receiveEntry": 544,
+        "receiveCredit": 271
+      },
+      {
+        "from": 6,
+        "to": 3,
+        "door": 2,
+        "ordinal": 92,
+        "sendEntry": 545,
+        "sendCredit": 271,
+        "receiveEntry": 718,
+        "receiveCredit": 358
+      },
+      {
+        "from": 3,
+        "to": 6,
+        "door": 0,
+        "ordinal": 121,
+        "sendEntry": 719,
+        "sendCredit": 358,
+        "receiveEntry": 546,
+        "receiveCredit": 272
+      },
+      {
+        "from": 6,
+        "to": 9,
+        "door": 0,
+        "ordinal": 92,
+        "sendEntry": 547,
+        "sendCredit": 272,
+        "receiveEntry": 484,
+        "receiveCredit": 241
+      },
+      {
+        "from": 9,
+        "to": 4,
+        "door": 0,
+        "ordinal": 82,
+        "sendEntry": 485,
+        "sendCredit": 241,
+        "receiveEntry": 498,
+        "receiveCredit": 248
+      },
+      {
+        "from": 4,
+        "to": 9,
+        "door": 2,
+        "ordinal": 84,
+        "sendEntry": 499,
+        "sendCredit": 248,
+        "receiveEntry": 486,
+        "receiveCredit": 242
+      },
+      {
+        "from": 9,
+        "to": 24,
+        "door": 1,
+        "ordinal": 82,
+        "sendEntry": 487,
+        "sendCredit": 242,
+        "receiveEntry": 394,
+        "receiveCredit": 196
+      },
+      {
+        "from": 24,
+        "to": 9,
+        "door": 2,
+        "ordinal": 67,
+        "sendEntry": 395,
+        "sendCredit": 196,
+        "receiveEntry": 488,
+        "receiveCredit": 243
+      },
+      {
+        "from": 9,
+        "to": 6,
+        "door": 2,
+        "ordinal": 82,
+        "sendEntry": 489,
+        "sendCredit": 243,
+        "receiveEntry": 548,
+        "receiveCredit": 273
+      },
+      {
+        "from": 6,
+        "to": 21,
+        "door": 1,
+        "ordinal": 92,
+        "sendEntry": 549,
+        "sendCredit": 273,
+        "receiveEntry": 414,
+        "receiveCredit": 206
+      },
+      {
+        "from": 21,
+        "to": 32,
+        "door": 1,
+        "ordinal": 70,
+        "sendEntry": 415,
+        "sendCredit": 206,
+        "receiveEntry": 283,
+        "receiveCredit": 140
+      },
+      {
+        "from": 32,
+        "to": 21,
+        "door": 2,
+        "ordinal": 48,
+        "sendEntry": 284,
+        "sendCredit": 140,
+        "receiveEntry": 416,
+        "receiveCredit": 207
+      },
+      {
+        "from": 21,
+        "to": 22,
+        "door": 2,
+        "ordinal": 70,
+        "sendEntry": 417,
+        "sendCredit": 207,
+        "receiveEntry": 396,
+        "receiveCredit": 197
+      },
+      {
+        "from": 22,
+        "to": 35,
+        "door": 1,
+        "ordinal": 67,
+        "sendEntry": 397,
+        "sendCredit": 197,
+        "receiveEntry": 270,
+        "receiveCredit": 134
+      },
+      {
+        "from": 35,
+        "to": 38,
+        "door": 1,
+        "ordinal": 46,
+        "sendEntry": 271,
+        "sendCredit": 134,
+        "receiveEntry": null,
+        "receiveCredit": null
+      }
+    ],
+    "frames": [
+      {
+        "label": "Match the receipt counts",
+        "substrate": "Fund 25 on two copies. On one copy also bid one grant at 32. It goes straight to collection. Run the identical scan on both copies.",
+        "observer": "Workers 1, 22 and W (35)",
+        "clock": "Each worker counts incoming payments on its own clock.",
+        "reading": "All 38 receipt counts still agree across copies. Worker 1 hears each of its three neighbours 49 times.",
+        "values": [
+          {
+            "label": "1 gains",
+            "value": "147"
+          },
+          {
+            "label": "22 gains",
+            "value": "117"
+          },
+          {
+            "label": "W gains",
+            "value": "78"
+          },
+          {
+            "label": "Matching clocks",
+            "value": "38"
+          }
+        ]
+      },
+      {
+        "label": "Compare the 34th receipt",
+        "substrate": "Count receipts at 1 from the start of the scan. Keep the payer on each receipt. Ignore issues and the boundaries between grants.",
+        "observer": "Worker 1",
+        "clock": "The scan starts at credit 102. The first 33 payers match.",
+        "reading": "At credit 136 the two lists separate. On these two preparations, hearing 2 predicts that W will finish the job.",
+        "values": [
+          {
+            "label": "No bid",
+            "value": "4"
+          },
+          {
+            "label": "Bid at 32",
+            "value": "2"
+          },
+          {
+            "label": "Scan receipt",
+            "value": "34"
+          },
+          {
+            "label": "Local credit",
+            "value": "136"
+          }
+        ]
+      },
+      {
+        "label": "Run the probe",
+        "substrate": "After the scan, release one unit at 18. Both routes reach 32 after 30 payments. Without the bid, 32 pays the collector. With the bid, it pays 21.",
+        "observer": "W · worker 35",
+        "clock": "W hears 28 at credit 133. Only the paid route returns from 22 at credit 134.",
+        "reading": "W pays 22 after the first receipt and the collector after the second. Choose Matched payments to follow the probe after the bid at 32.",
+        "values": [
+          {
+            "label": "No bid · payers",
+            "value": "28"
+          },
+          {
+            "label": "Bid at 32 · payers",
+            "value": "28 then 22"
+          },
+          {
+            "label": "Payments shared",
+            "value": "30"
+          },
+          {
+            "label": "Paid route",
+            "value": "34"
+          }
+        ]
+      },
+      {
+        "label": "Move the bid to 21",
+        "substrate": "One grant at 21 also buys W’s job. Both probes take four payments from 22 back to 22 on the first echo. Compare the next return.",
+        "observer": "Workers 1, 21 and 22",
+        "clock": "At 1, scan receipt 34 comes from 10 or 2. At 22, the second echo spans credits 196 to 197 in both trials.",
+        "reading": "After 22 pays 21, worker 21 sends straight back or detours via 6. Worker 22’s probe entries agree. Its earlier scan entries differ.",
+        "values": [
+          {
+            "label": "Bid at 21 · payer",
+            "value": "10"
+          },
+          {
+            "label": "Bid at 32 · payer",
+            "value": "2"
+          },
+          {
+            "label": "21 · second echo",
+            "value": "2 payments"
+          },
+          {
+            "label": "32 · second echo",
+            "value": "14 payments"
+          }
+        ]
+      },
+      {
+        "label": "Test a longer list",
+        "substrate": "Allow all 43 preparations. After 25, compare one bid at 14 with one at 21. The first 51 scan payers at 1 agree.",
+        "observer": "Worker 1 and W",
+        "clock": "Use scan receipt 52 at 1. At W, check for a return from 22 during the probe.",
+        "reading": "The bid at 14 fails. The bid at 21 succeeds. Across the full list, 52 payers suffice to identify each success.",
+        "values": [
+          {
+            "label": "14 · payer",
+            "value": "2"
+          },
+          {
+            "label": "21 · payer",
+            "value": "4"
+          },
+          {
+            "label": "Preparations",
+            "value": "43"
+          },
+          {
+            "label": "Successful",
+            "value": "4"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/db2ca2f18ff446d4b77fe3eb07e9e315b7eb2154/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/SCAN_PLAN.md"
+      },
+      {
+        "label": "Predict the whole response",
+        "substrate": "After 25, bid at 10 or at 15. Both miss the job. Predict W’s probe entries and the cost of an extra bid that leaves W quiet before the probe.",
+        "observer": "Worker 1 and W",
+        "clock": "The first 108 scan payers agree. The next one separates these two trials.",
+        "reading": "After 10, W hears 28 and one further grant would suffice. After 15, W hears nothing and no bid keeping W quiet can win.",
+        "values": [
+          {
+            "label": "10 · receipt 109",
+            "value": "10"
+          },
+          {
+            "label": "15 · receipt 109",
+            "value": "2"
+          },
+          {
+            "label": "10 · W receipts",
+            "value": "1"
+          },
+          {
+            "label": "15 · W receipts",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Keep just four names",
+        "substrate": "Revisit all 43 preparations. Which earlier grants let W finish with no further bid?",
+        "observer": "Worker 1",
+        "clock": "Read the payers in order at scan receipts 16, 34, 43 and 52.",
+        "reading": "Each list identifies one success. All other lists in this experiment predict a miss. This shorter test comes from reviewing the records afterward.",
+        "values": [
+          {
+            "label": "2 then 34",
+            "value": "2, 10, 10, 10"
+          },
+          {
+            "label": "25 then 21",
+            "value": "10, 10, 10, 4"
+          },
+          {
+            "label": "25 then 22",
+            "value": "2, 10, 10, 4"
+          },
+          {
+            "label": "25 then 32",
+            "value": "10, 2, 2, 2"
+          }
+        ]
+      }
+    ]
+  }
+]

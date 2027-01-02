@@ -21,6 +21,7 @@ const page = ['level-hands.css'];
 export const openwaveCases = [
   {id: 'free-flight', file: 'matter', rows: ['OW-04'], question: 'What does Ada record when one released unit returns to her on a whole sphere?'},
   {id: 'free-persistence', file: 'free-persistence', revision: 'f4ef9ef1a', rows: ['OW-04'], question: 'Can 38 stations predict every step of a free release?'},
+  {id: 'priced-echo', file: 'priced-echo', revision: '6e0f97456 / db2ca2f18', rows: ['OW-02', 'OW-03'], question: 'Can the order of payers predict a purchase and an echo?'},
   {id: 'tracked-return', file: 'flight', rows: ['OW-03', 'OW-04', 'OW-26', 'OW-27', 'OW-30'], question: 'Which payment returns to observer 0 on the bounded Level 202 patch?'},
   {id: 'parked-charge', file: 'matter', revision: '1e1aeb234 / 4ad3c140c', rows: ['OW-01'], question: 'What can returning probes tell a paid junction about its source?'},
   {id: 'rest-energy', file: 'chamber', rows: ['OW-02'], question: 'What mass does the chamber infer from the kicks of a prepared wave?'},
