@@ -14,6 +14,7 @@ from openwave_signal_balance import PATH as BALANCE, ROOT
 from openwave_six_receipts import payment
 
 REV = "cbab517d948c3c1a828b2086e69709d5e1182cdd"
+COMPARE_REV = "d36c8808a4bfda19855ab4931937570717da4bf1"
 LOCAL_REV = "09773d99ed490e2c2303d0fc7454d3ac568674b9"
 PLAN_REV = "5376d4df8db935473e32c3e3204e5ed497c94cd4"
 DIGEST = "f37d6cf6fbd74036181fee5b96de1a822babae8a2129ced55875b543b06be91c"
@@ -159,6 +160,90 @@ def prices(candidate):
             bills[t] = long, sum(bids.count(8) for bids, _ in orders)
     assert bills == dict.fromkeys(EXAMPLES, (67, 8))
     return bills
+
+
+def comparison(candidate, source):
+    """Replay the two local interventions at T from the full signed pages."""
+    folder = candidate / PATH / "comparison"
+    lab = reader(folder / "read.py")
+    lab["check"]()
+    reader(folder / "clear.py")["check"]()
+    reader(folder / "late.py")["check"]()
+    _, _, rings, chart, _ = lab["Q"]["LAB"]["layout"](202)
+    roles = lab["A"]["sites"](rings, chart)
+    t = roles[3]
+    assert t == 65166
+    outcomes = {}
+    pages = {}
+    for name in ("full", "late"):
+        data = json.loads(decompress((folder / (name + ".json.gz")).read_bytes()))
+        for n, s, key, _, cases in data:
+            if s:
+                continue
+            for k, delayed, _, books, shell in cases:
+                page = bytes.fromhex(books[str(t)])
+                bit, end = lab["answer"](chart, roles, k, page)
+                pages[k, delayed, key] = page
+                outcomes[k, delayed, key] = "yes" if bit else "no"
+
+    def pair(k, delayed):
+        return [(key, outcomes[k, delayed, key]) for key in EXAMPLES]
+
+    steps = []
+    for key, text in (("fbf", "matching launches"), ("fbo", "opposite launches")):
+        row = pages[3, 0, key]
+        group = []
+        for op in row[33:39]:
+            name = chart[t][int(op >= 3)][op % 3]
+            group.append(("from " if op >= 3 else "to ") + str(name))
+        steps.append(
+            frame(
+                "Ask T about " + text,
+                "Use the quiet Level 202 sphere. On fresh copies X, B and C each get one credit on their own local records. T receives no extra credit.",
+                "T · 65166 · third appointment",
+                "Count six receipts from 65161 after launch. Did 65163 pay in the same group as the sixth? Close the group on T’s next issue.",
+                "Read entries 34–39 in order. The same six transfers give different answers when their order changes.",
+                ("34–35", " / ".join(group[:2])),
+                ("36–37", " / ".join(group[2:4])),
+                ("38–39", " / ".join(group[4:])),
+                ("T replies", outcomes[3, 0, key]),
+            )
+        )
+    assert (
+        pages[3, 0, "fbf"] == pages[3, 0, "obo"]
+        and pages[3, 0, "fbo"] == pages[3, 0, "obf"]
+    )
+    steps.extend(
+        [
+            frame(
+                "Reverse both launches",
+                "Keep all three payments in place. Repeat with both outer signs reversed.",
+                "T · 65166 · third appointment",
+                "Through all 1,133 entries T can tell whether the launches agree but cannot say which sign either one had. At appointment five an extra distinction appears at entry 736.",
+                "This ambiguity belongs to T’s own signed entries. Two readers comparing notes can learn more.",
+                *pair(3, 0),
+            ),
+            frame(
+                "Move one credit by one intake",
+                "X receives the credit one incoming group later. Everyone still spends the same total.",
+                "T · 65166 · third appointment",
+                "Ask about the sixth receipt again. Each original reader keeps the same signed record through entry 48 between the two settings.",
+                "All four replies now agree. No final count by payer or recipient changed anywhere on the 52-station panel.",
+                *pair(3, 1),
+            ),
+            frame(
+                "When does T lose the comparison?",
+                "Restore the early credit. Repeat at the ninth appointment, with the same four launches.",
+                "T · 65166 · twelfth receipt from 65161",
+                "Through appointment eight T reads the mismatch. From nine through eighteen the same question always gives yes.",
+                "The two original readers can still recover their own signs through appointment thirteen. A paid detector response can fail while its inputs remain readable.",
+                *pair(9, 0),
+            ),
+        ]
+    )
+    for step in steps:
+        step["source"] = source.replace(REV, COMPARE_REV) + "/comparison/README.md"
+    return steps
 
 
 def export(candidate):
@@ -342,6 +427,7 @@ def export(candidate):
     for directory, step in more:
         step["source"] = source.replace(REV, LOCAL_REV) + f"/{directory}/README.md"
         frames.append(step)
+    frames.extend(comparison(candidate, source))
     return [
         dict(
             id="phase-mixer",

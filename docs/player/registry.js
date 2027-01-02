@@ -33,7 +33,7 @@ export const openwaveCases = [
   {id: 'joint-bill', file: 'joint-bill', revision: 'aba6e25a0 / 1e6c107d7', rows: ['OW-03', 'OW-30'], question: 'Can a buyer tell when two launches disagree?'},
   {id: 'next-receipt', file: 'next-receipt', revision: '606427927', rows: ['OW-03', 'OW-30'], question: 'Can one grant move a payment to the earlier intake?'},
   {id: 'signal-balance', file: 'signal-balance', revision: '580a001a4 / 288f1c2a1 / 250ac4952 / 7589ef0e3 / 2386703ba', rows: ['OW-03', 'OW-30'], question: 'Who saves a grant when a payment arrives early?'},
-  {id: 'phase-mixer', file: 'phase-mixer', revision: 'cbab517d9 / 5376d4df8 / c3e0fb8b0 / 09773d99e', rows: ['OW-03', 'OW-30'], question: 'Can D tell whether the two outer launches match?'},
+  {id: 'phase-mixer', file: 'phase-mixer', revision: 'cbab517d9 / 5376d4df8 / c3e0fb8b0 / 09773d99e / d36c8808a', rows: ['OW-03', 'OW-30'], question: 'Can D tell whether the two outer launches match?'},
   {id: 'tracked-return', file: 'flight', rows: ['OW-03', 'OW-04', 'OW-26', 'OW-27', 'OW-30'], question: 'Which payment returns to observer 0 on the bounded Level 202 patch?'},
   {id: 'parked-charge', file: 'matter', revision: '1e1aeb234 / 4ad3c140c', rows: ['OW-01'], question: 'What can returning probes tell a paid junction about its source?'},
   {id: 'rest-energy', file: 'chamber', rows: ['OW-02'], question: 'What mass does the chamber infer from the kicks of a prepared wave?'},

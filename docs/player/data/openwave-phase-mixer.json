@@ -324,6 +324,136 @@
           }
         ],
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/09773d99ed490e2c2303d0fc7454d3ac568674b9/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/balance/mixer/free_wave/README.md"
+      },
+      {
+        "label": "Ask T about matching launches",
+        "substrate": "Use the quiet Level 202 sphere. On fresh copies X, B and C each get one credit on their own local records. T receives no extra credit.",
+        "observer": "T · 65166 · third appointment",
+        "clock": "Count six receipts from 65161 after launch. Did 65163 pay in the same group as the sixth? Close the group on T’s next issue.",
+        "reading": "Read entries 34–39 in order. The same six transfers give different answers when their order changes.",
+        "values": [
+          {
+            "label": "34–35",
+            "value": "from 65163 / to 65165"
+          },
+          {
+            "label": "36–37",
+            "value": "from 65165 / from 65161"
+          },
+          {
+            "label": "38–39",
+            "value": "to 65161 / to 65163"
+          },
+          {
+            "label": "T replies",
+            "value": "no"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d36c8808a4bfda19855ab4931937570717da4bf1/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/balance/mixer/comparison/README.md"
+      },
+      {
+        "label": "Ask T about opposite launches",
+        "substrate": "Use the quiet Level 202 sphere. On fresh copies X, B and C each get one credit on their own local records. T receives no extra credit.",
+        "observer": "T · 65166 · third appointment",
+        "clock": "Count six receipts from 65161 after launch. Did 65163 pay in the same group as the sixth? Close the group on T’s next issue.",
+        "reading": "Read entries 34–39 in order. The same six transfers give different answers when their order changes.",
+        "values": [
+          {
+            "label": "34–35",
+            "value": "from 65165 / from 65163"
+          },
+          {
+            "label": "36–37",
+            "value": "from 65161 / to 65165"
+          },
+          {
+            "label": "38–39",
+            "value": "to 65161 / to 65163"
+          },
+          {
+            "label": "T replies",
+            "value": "yes"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d36c8808a4bfda19855ab4931937570717da4bf1/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/balance/mixer/comparison/README.md"
+      },
+      {
+        "label": "Reverse both launches",
+        "substrate": "Keep all three payments in place. Repeat with both outer signs reversed.",
+        "observer": "T · 65166 · third appointment",
+        "clock": "Through all 1,133 entries T can tell whether the launches agree but cannot say which sign either one had. At appointment five an extra distinction appears at entry 736.",
+        "reading": "This ambiguity belongs to T’s own signed entries. Two readers comparing notes can learn more.",
+        "values": [
+          {
+            "label": "fbf",
+            "value": "no"
+          },
+          {
+            "label": "obo",
+            "value": "no"
+          },
+          {
+            "label": "fbo",
+            "value": "yes"
+          },
+          {
+            "label": "obf",
+            "value": "yes"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d36c8808a4bfda19855ab4931937570717da4bf1/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/balance/mixer/comparison/README.md"
+      },
+      {
+        "label": "Move one credit by one intake",
+        "substrate": "X receives the credit one incoming group later. Everyone still spends the same total.",
+        "observer": "T · 65166 · third appointment",
+        "clock": "Ask about the sixth receipt again. Each original reader keeps the same signed record through entry 48 between the two settings.",
+        "reading": "All four replies now agree. No final count by payer or recipient changed anywhere on the 52-station panel.",
+        "values": [
+          {
+            "label": "fbf",
+            "value": "yes"
+          },
+          {
+            "label": "obo",
+            "value": "yes"
+          },
+          {
+            "label": "fbo",
+            "value": "yes"
+          },
+          {
+            "label": "obf",
+            "value": "yes"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d36c8808a4bfda19855ab4931937570717da4bf1/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/balance/mixer/comparison/README.md"
+      },
+      {
+        "label": "When does T lose the comparison?",
+        "substrate": "Restore the early credit. Repeat at the ninth appointment, with the same four launches.",
+        "observer": "T · 65166 · twelfth receipt from 65161",
+        "clock": "Through appointment eight T reads the mismatch. From nine through eighteen the same question always gives yes.",
+        "reading": "The two original readers can still recover their own signs through appointment thirteen. A paid detector response can fail while its inputs remain readable.",
+        "values": [
+          {
+            "label": "fbf",
+            "value": "yes"
+          },
+          {
+            "label": "obo",
+            "value": "yes"
+          },
+          {
+            "label": "fbo",
+            "value": "yes"
+          },
+          {
+            "label": "obf",
+            "value": "yes"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d36c8808a4bfda19855ab4931937570717da4bf1/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/balance/mixer/comparison/README.md"
       }
     ],
     "payments": [
