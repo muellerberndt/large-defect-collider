@@ -31,6 +31,7 @@ export const openwaveCases = [
   {id: 'two-sides', file: 'two-sides', revision: '7c529aa0f', rows: ['OW-03', 'OW-30'], question: 'Can one payment reveal what neither side can tell?'},
   {id: 'silent-turn', file: 'silent-turn', revision: 'd97d3248f / f062d6c96', rows: ['OW-03', 'OW-30'], question: 'Can C tell two preparations apart after both sides answer alike?'},
   {id: 'joint-bill', file: 'joint-bill', revision: 'aba6e25a0 / 1e6c107d7', rows: ['OW-03', 'OW-30'], question: 'Can a buyer tell when two launches disagree?'},
+  {id: 'next-receipt', file: 'next-receipt', revision: '606427927', rows: ['OW-03', 'OW-30'], question: 'Can one grant move a payment to the earlier intake?'},
   {id: 'tracked-return', file: 'flight', rows: ['OW-03', 'OW-04', 'OW-26', 'OW-27', 'OW-30'], question: 'Which payment returns to observer 0 on the bounded Level 202 patch?'},
   {id: 'parked-charge', file: 'matter', revision: '1e1aeb234 / 4ad3c140c', rows: ['OW-01'], question: 'What can returning probes tell a paid junction about its source?'},
   {id: 'rest-energy', file: 'chamber', rows: ['OW-02'], question: 'What mass does the chamber infer from the kicks of a prepared wave?'},

@@ -1,0 +1,157 @@
+[
+  {
+    "id": "next-receipt",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "title": "Can one grant move a payment to the earlier intake?",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/606427927ae2c52fc0e8dfa234a04cac0cff4020/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/README.md",
+    "preparation": "Stop on a local receipt. Give one supplier one grant, then let ordinary payments resume without further instructions.",
+    "scope": "OW-03 and OW-30 need a way to follow a phase change. This test identifies a controllable payment route. It does not establish a free matter frequency or wave speed.",
+    "frames": [
+      {
+        "label": "Watch two receipts",
+        "substrate": "On the bounded Level 202 patch, use no launch and the first scan. Take three copies after U’s first intake with a payment from P. Buy no jobs.",
+        "observer": "U · 65180",
+        "clock": "U next hears S (65171), then P (65157). Its own payments separate these intakes. When does companion C (65183) also pay?",
+        "reading": "On the untouched copy C misses the first intake and joins the second.",
+        "values": [
+          {
+            "label": "Next intake",
+            "value": "S alone"
+          },
+          {
+            "label": "Following intake",
+            "value": "C and P"
+          },
+          {
+            "label": "C’s receipt at U · entry",
+            "value": "8"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/606427927ae2c52fc0e8dfa234a04cac0cff4020/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/PLAN.md"
+      },
+      {
+        "label": "Give B one grant",
+        "substrate": "Give station B one additional grant and resume ordinary service. B pays 65173 as before. It can now pay C as well.",
+        "observer": "B · 65178 and C · 65183",
+        "clock": "C receives the extra payment and can reach U in its next issues. Open Matched payments to follow both transfers.",
+        "reading": "U now hears C with S. P arrives alone. U records the same numbered payment from C one intake earlier.",
+        "values": [
+          {
+            "label": "B pays C · entry",
+            "value": "5"
+          },
+          {
+            "label": "C receives · entry",
+            "value": "4"
+          },
+          {
+            "label": "C pays U · entry",
+            "value": "8"
+          },
+          {
+            "label": "U receives · entry",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "label": "Move the grant",
+        "substrate": "On the third copy fund 65158 instead. Its second payment reaches 65153, the companion of reader 64128.",
+        "observer": "U · 65180 and reader 64128",
+        "clock": "Compare which intake includes each companion. Each reader hears its companion once across the two marks.",
+        "reading": "Changing the funded station changes which reader gets the earlier payment. Counting both intakes together hides the difference.",
+        "values": [
+          {
+            "label": "Fund B · U",
+            "value": "First"
+          },
+          {
+            "label": "Fund B · 64128",
+            "value": "Second"
+          },
+          {
+            "label": "Fund 65158 · U",
+            "value": "Second"
+          },
+          {
+            "label": "Fund 65158 · 64128",
+            "value": "First"
+          }
+        ]
+      },
+      {
+        "label": "Repeat on both levels",
+        "substrate": "Vary the centre and right launches across 16 settings. Test first and last stops on the bounded patch and whole Level 5 sphere, with both scans.",
+        "observer": "Two readers · 128 stops",
+        "clock": "At each stop compare each funded reader with its untouched copy. Check the other reader on the same trial.",
+        "reading": "All 128 late payments move forward. All 128 early ones stay early. The next intake was forecast. The following one was checked afterwards.",
+        "values": [
+          {
+            "label": "Next · absent to present",
+            "value": "128"
+          },
+          {
+            "label": "Following · present to absent",
+            "value": "128"
+          },
+          {
+            "label": "Other reader unchanged",
+            "value": "256 of 256"
+          },
+          {
+            "label": "Copies",
+            "value": "384"
+          }
+        ]
+      },
+      {
+        "label": "Which route is timed?",
+        "substrate": "Use a different, untouched Level 202 release with only the centre launched in the opposite phase. B already pays C early here.",
+        "observer": "B → C → U · free copy only",
+        "clock": "Let T be the interval between U’s primary marks. Use the blank calibration with a shared date per intake, repeatable handling and flight, and fixed station offsets.",
+        "reading": "The two corrected intake gaps each span a quarter period, including handling. No independent timing check dates the copy with the added grant.",
+        "values": [
+          {
+            "label": "B’s intake",
+            "value": "0"
+          },
+          {
+            "label": "C’s intake",
+            "value": "T/4"
+          },
+          {
+            "label": "U’s intake",
+            "value": "T/2"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/606427927ae2c52fc0e8dfa234a04cac0cff4020/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/dates/README.md"
+      }
+    ],
+    "payments": [
+      {
+        "from": 65178,
+        "to": 65183,
+        "door": 1,
+        "ordinal": 2,
+        "sendEntry": 5,
+        "receiveEntry": 4,
+        "sendCredit": 1,
+        "receiveCredit": 3
+      },
+      {
+        "from": 65183,
+        "to": 65180,
+        "door": 1,
+        "ordinal": 2,
+        "sendEntry": 8,
+        "receiveEntry": 6,
+        "sendCredit": 4,
+        "receiveCredit": 3
+      }
+    ],
+    "paymentsLabel": "No launch, bounded Level 202, first stop. Fund 65178 and follow its payment to 65183 and the reply to 65180."
+  }
+]
