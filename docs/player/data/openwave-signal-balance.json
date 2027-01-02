@@ -1,0 +1,551 @@
+[
+  {
+    "id": "signal-balance",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "title": "Who saves a grant when a payment arrives early?",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/580a001a4234db78bccda6c7eaa93442456fb2f8/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/balance/README.md",
+    "preparation": "Fund neither supplier, either one or both. Compare the same four workers on copies of each release.",
+    "scope": "OW-03 and OW-30 need an independent work measurement for a timed signal. This test prices the source and follows the response. It leaves the energy and frequency of a free excitation open.",
+    "frames": [
+      {
+        "label": "Move one payment",
+        "substrate": "On the bounded Level 202 patch, use no launch and the first scan. At U’s first primary intake, give B (65178) one grant on a copy.",
+        "observer": "Reader U · 65180",
+        "clock": "When does companion C (65183) pay U? Read the next two intakes, separated by U’s own payments.",
+        "reading": "With the grant, C pays at the first intake. U spends that payment back to C before the second intake.",
+        "values": [
+          {
+            "label": "C pays · untouched",
+            "value": "Second"
+          },
+          {
+            "label": "C pays · funded",
+            "value": "First"
+          },
+          {
+            "label": "U pays C between · untouched",
+            "value": "0"
+          },
+          {
+            "label": "U pays C between · funded",
+            "value": "1"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/288f1c2a18b5aac881fd1c26048a841afb63ecda/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/balance/PLAN.md"
+      },
+      {
+        "label": "Look at V",
+        "substrate": "During the same comparison, B makes an extra payment to W (65173). W can now reach V again.",
+        "observer": "Witness V · 65174",
+        "clock": "At V’s second intake, 65171 pays on both copies. Only the funded copy also records W. Open Matched payments to compare both ends.",
+        "reading": "After the two intakes the pair has three payments left to spend either way. The grant changes which worker can spend them.",
+        "values": [
+          {
+            "label": "U · untouched",
+            "value": "2"
+          },
+          {
+            "label": "V · untouched",
+            "value": "1"
+          },
+          {
+            "label": "U · funded",
+            "value": "1"
+          },
+          {
+            "label": "V · funded",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Finish six each",
+        "substrate": "On purchase copies, count every payment made since release. U has made three without funding and four with it. V has made three either way.",
+        "observer": "U and V · new grants needed",
+        "clock": "Ask for the remaining payments. Give one grant only on refusal and retry. Each worker pays each neighbour twice and returns to its starting door.",
+        "reading": "U’s earlier spending counts toward the job. V saves one grant. Neither worker can pay a seventh time.",
+        "values": [
+          {
+            "label": "U · untouched",
+            "value": "1"
+          },
+          {
+            "label": "V · untouched",
+            "value": "2"
+          },
+          {
+            "label": "U · funded",
+            "value": "1"
+          },
+          {
+            "label": "V · funded",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Fund both sources",
+        "substrate": "Include the second reader (64128) and witness (64130) in the same purchase. Their supplier is 65158. Give each selected supplier one grant.",
+        "observer": "Four workers · 24 payments",
+        "clock": "Compare the new grants needed to finish the job. Exclude the initial supplier grants from these bills.",
+        "reading": "Each source saves one grant. The two savings add. Including the initial grants brings every total back to six.",
+        "values": [
+          {
+            "label": "Neither",
+            "value": "6"
+          },
+          {
+            "label": "65178 only",
+            "value": "5"
+          },
+          {
+            "label": "65158 only",
+            "value": "5"
+          },
+          {
+            "label": "Both",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Check every purchase",
+        "substrate": "Repeat across 64 launch settings, both scans and two stops on the bounded Level 202 patch and the complete Level 5 sphere.",
+        "observer": "Two arms · 2,048 purchases",
+        "clock": "Write z = 1 if C paid U at release and g = 1 if the arm’s supplier got a grant. Otherwise use zero. The buyer sees only the replies.",
+        "reading": "V saves one grant even when C was already due early. Every worker finishes with no spending left and refuses the extra request.",
+        "values": [
+          {
+            "label": "New grants · U",
+            "value": "2 − z"
+          },
+          {
+            "label": "New grants · V",
+            "value": "2 − g"
+          },
+          {
+            "label": "Already early · own source only",
+            "value": "512"
+          },
+          {
+            "label": "Moved earlier · own source only",
+            "value": "512"
+          }
+        ]
+      },
+      {
+        "label": "Leave the clock alone",
+        "substrate": "On separate copies skip the purchases. Fund just the reader’s own supplier. Follow ten intakes after release without further grants.",
+        "observer": "Both readers tested separately",
+        "clock": "Write 1 when the companion pays alongside the expected payer and 0 when the payer arrives alone.",
+        "reading": "All ten readings alternate. Applying the untouched clock rule to the new first reading predicts only half the full sequences.",
+        "values": [
+          {
+            "label": "Observed",
+            "value": "1010101010"
+          },
+          {
+            "label": "Matching sequences",
+            "value": "1024"
+          },
+          {
+            "label": "Original forecast right",
+            "value": "512"
+          },
+          {
+            "label": "Original forecast wrong",
+            "value": "512"
+          }
+        ]
+      },
+      {
+        "label": "Fund the other side",
+        "substrate": "Compare each reader with its untouched copy. This time fund only the other reader’s supplier.",
+        "observer": "Two readers · 512 stops each",
+        "clock": "The first two intakes still agree. Does the full sequence of ten companion readings stay the same?",
+        "reading": "The first reader often changes later. The second never does in this comparison. Neither reader’s own witness saves a grant when only the other side is funded.",
+        "values": [
+          {
+            "label": "First · changed",
+            "value": "384"
+          },
+          {
+            "label": "First · unchanged",
+            "value": "128"
+          },
+          {
+            "label": "Second · changed",
+            "value": "0"
+          },
+          {
+            "label": "Second · unchanged",
+            "value": "512"
+          }
+        ]
+      },
+      {
+        "label": "Add the other grant",
+        "substrate": "Now fund both suppliers and compare with funding each alone. Stop the comparison at the first departure from 1010101010.",
+        "observer": "First reader · second reader",
+        "clock": "The first reader departs at intake 4, 6 or 8. The second keeps alternating through all ten. An unexpected payer also counts as a departure.",
+        "reading": "The bills still add when the clock readings change. An observer can measure the work supplied without identifying it with the energy of a wave.",
+        "values": [
+          {
+            "label": "First changes at 4",
+            "value": "64"
+          },
+          {
+            "label": "At 6",
+            "value": "256"
+          },
+          {
+            "label": "At 8",
+            "value": "192"
+          },
+          {
+            "label": "Second unchanged",
+            "value": "512 of 512"
+          }
+        ]
+      },
+      {
+        "label": "Predict six more marks",
+        "substrate": "Return to the copies with just one supplier funded. Read the arm where V saves a grant. The first ten marks were known when the forecast was filed.",
+        "observer": "Marks 11 through 16",
+        "clock": "Assume equally spaced readings, a fixed quantum evolution, a passive question and a fixed conversion from savings to mean energy.",
+        "reading": "At the smallest dimension the first five answers and sharp bills force continued alternation. The clock also needs separate arrivals of the two named payers.",
+        "values": [
+          {
+            "label": "Minimum dimensions",
+            "value": "14"
+          },
+          {
+            "label": "Known marks",
+            "value": "1010101010"
+          },
+          {
+            "label": "Forecast",
+            "value": "101010"
+          },
+          {
+            "label": "Further grants",
+            "value": "0"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/250ac49520a95752c48de892d6f68d8fa27a6981/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/balance/LATER_PLAN.md"
+      },
+      {
+        "label": "When three arrive together",
+        "substrate": "Compare all six marks, including the payer identities. Count each scan. All misses occur at reader 2018 after the fourth starting appointment on Level 5.",
+        "observer": "Reader 2018 · mark 12",
+        "clock": "The next primary payer was due alone. The reader received all three payers together. A single intake cannot count as two dates.",
+        "reading": "Keep all 128 misses. A classical counter also fits the successful sequences. This test still leaves the free particle energy and its motion open.",
+        "values": [
+          {
+            "label": "Bounded 202 · pass",
+            "value": "512 of 512"
+          },
+          {
+            "label": "Complete 5 · pass",
+            "value": "384 of 512"
+          },
+          {
+            "label": "First miss at 12",
+            "value": "128"
+          },
+          {
+            "label": "All six correct",
+            "value": "896"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/580a001a4234db78bccda6c7eaa93442456fb2f8/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/forecast/transfer/balance/CLOCK.md"
+      }
+    ],
+    "payments": [
+      {
+        "from": 65178,
+        "to": 65183,
+        "door": 1,
+        "ordinal": 2,
+        "sendEntry": 5,
+        "receiveEntry": 4,
+        "sendCredit": 1,
+        "receiveCredit": 3
+      },
+      {
+        "from": 65183,
+        "to": 65180,
+        "door": 1,
+        "ordinal": 2,
+        "sendEntry": 8,
+        "receiveEntry": 6,
+        "sendCredit": 4,
+        "receiveCredit": 3
+      },
+      {
+        "from": 65180,
+        "to": 65183,
+        "door": 1,
+        "ordinal": 2,
+        "sendEntry": 9,
+        "receiveEntry": 9,
+        "sendCredit": 4,
+        "receiveCredit": 5
+      },
+      {
+        "from": 65178,
+        "to": 65173,
+        "door": 0,
+        "ordinal": 2,
+        "sendEntry": 9,
+        "receiveEntry": 8,
+        "sendCredit": 3,
+        "receiveCredit": 5
+      },
+      {
+        "from": 65173,
+        "to": 65174,
+        "door": 1,
+        "ordinal": 2,
+        "sendEntry": 12,
+        "receiveEntry": 9,
+        "sendCredit": 6,
+        "receiveCredit": 4
+      },
+      {
+        "from": 65180,
+        "to": 65183,
+        "door": 1,
+        "ordinal": 1,
+        "sendEntry": 4,
+        "receiveEntry": 3,
+        "sendCredit": 2,
+        "receiveCredit": 2
+      },
+      {
+        "from": 65180,
+        "to": 65171,
+        "door": 2,
+        "ordinal": 1,
+        "sendEntry": 5,
+        "receiveEntry": 5,
+        "sendCredit": 2,
+        "receiveCredit": 3
+      },
+      {
+        "from": 65180,
+        "to": 65157,
+        "door": 0,
+        "ordinal": 2,
+        "sendEntry": 8,
+        "receiveEntry": 7,
+        "sendCredit": 4,
+        "receiveCredit": 4
+      },
+      {
+        "from": 65180,
+        "to": 65171,
+        "door": 2,
+        "ordinal": 2,
+        "sendEntry": 11,
+        "receiveEntry": 11,
+        "sendCredit": 5,
+        "receiveCredit": 6
+      },
+      {
+        "from": 65180,
+        "to": 65157,
+        "door": 0,
+        "ordinal": 3,
+        "sendEntry": 12,
+        "receiveEntry": 11,
+        "sendCredit": 5,
+        "receiveCredit": 6
+      },
+      {
+        "from": 65174,
+        "to": 65169,
+        "door": 2,
+        "ordinal": 1,
+        "sendEntry": 4,
+        "receiveEntry": 4,
+        "sendCredit": 1,
+        "receiveCredit": 3
+      },
+      {
+        "from": 65174,
+        "to": 65171,
+        "door": 0,
+        "ordinal": 2,
+        "sendEntry": 7,
+        "receiveEntry": 7,
+        "sendCredit": 3,
+        "receiveCredit": 4
+      },
+      {
+        "from": 65174,
+        "to": 65173,
+        "door": 1,
+        "ordinal": 2,
+        "sendEntry": 8,
+        "receiveEntry": 9,
+        "sendCredit": 3,
+        "receiveCredit": 6
+      },
+      {
+        "from": 65174,
+        "to": 65169,
+        "door": 2,
+        "ordinal": 2,
+        "sendEntry": 11,
+        "receiveEntry": 9,
+        "sendCredit": 5,
+        "receiveCredit": 5
+      },
+      {
+        "from": 65174,
+        "to": 65171,
+        "door": 0,
+        "ordinal": 3,
+        "sendEntry": 12,
+        "receiveEntry": 12,
+        "sendCredit": 5,
+        "receiveCredit": 7
+      },
+      {
+        "from": 65174,
+        "to": 65173,
+        "door": 1,
+        "ordinal": 3,
+        "sendEntry": 13,
+        "receiveEntry": 13,
+        "sendCredit": 5,
+        "receiveCredit": 7
+      },
+      {
+        "from": 64128,
+        "to": 65153,
+        "door": 0,
+        "ordinal": 1,
+        "sendEntry": 4,
+        "receiveEntry": 4,
+        "sendCredit": 2,
+        "receiveCredit": 3
+      },
+      {
+        "from": 64128,
+        "to": 64135,
+        "door": 1,
+        "ordinal": 1,
+        "sendEntry": 5,
+        "receiveEntry": 5,
+        "sendCredit": 2,
+        "receiveCredit": 3
+      },
+      {
+        "from": 64128,
+        "to": 62721,
+        "door": 2,
+        "ordinal": 2,
+        "sendEntry": 7,
+        "receiveEntry": 7,
+        "sendCredit": 3,
+        "receiveCredit": 4
+      },
+      {
+        "from": 64128,
+        "to": 65153,
+        "door": 0,
+        "ordinal": 2,
+        "sendEntry": 10,
+        "receiveEntry": 9,
+        "sendCredit": 5,
+        "receiveCredit": 5
+      },
+      {
+        "from": 64128,
+        "to": 64135,
+        "door": 1,
+        "ordinal": 2,
+        "sendEntry": 11,
+        "receiveEntry": 11,
+        "sendCredit": 5,
+        "receiveCredit": 6
+      },
+      {
+        "from": 64128,
+        "to": 62721,
+        "door": 2,
+        "ordinal": 3,
+        "sendEntry": 12,
+        "receiveEntry": 11,
+        "sendCredit": 5,
+        "receiveCredit": 6
+      },
+      {
+        "from": 64130,
+        "to": 64153,
+        "door": 0,
+        "ordinal": 1,
+        "sendEntry": 4,
+        "receiveEntry": 4,
+        "sendCredit": 1,
+        "receiveCredit": 3
+      },
+      {
+        "from": 64130,
+        "to": 64135,
+        "door": 1,
+        "ordinal": 2,
+        "sendEntry": 7,
+        "receiveEntry": 8,
+        "sendCredit": 3,
+        "receiveCredit": 5
+      },
+      {
+        "from": 64130,
+        "to": 65157,
+        "door": 2,
+        "ordinal": 2,
+        "sendEntry": 8,
+        "receiveEntry": 8,
+        "sendCredit": 3,
+        "receiveCredit": 5
+      },
+      {
+        "from": 64130,
+        "to": 64153,
+        "door": 0,
+        "ordinal": 2,
+        "sendEntry": 10,
+        "receiveEntry": 9,
+        "sendCredit": 4,
+        "receiveCredit": 5
+      },
+      {
+        "from": 64130,
+        "to": 64135,
+        "door": 1,
+        "ordinal": 3,
+        "sendEntry": 11,
+        "receiveEntry": 12,
+        "sendCredit": 4,
+        "receiveCredit": 7
+      },
+      {
+        "from": 64130,
+        "to": 65157,
+        "door": 2,
+        "ordinal": 3,
+        "sendEntry": 12,
+        "receiveEntry": 12,
+        "sendCredit": 4,
+        "receiveCredit": 7
+      }
+    ],
+    "paymentsLabel": "Bounded Level 202, no launch, first stop. Fund 65178. First follow five transfers through U and V, then the remaining jobs grouped by worker. Entry counts begin at the original release."
+  }
+]
