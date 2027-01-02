@@ -44,13 +44,14 @@ The player opens every view at its own address, and the [experiment list](https:
 
 ### OpenWave evidence replays
 
-These replays open at the first recorded comparison. The row tags identify the measurement each replay bears on. The scope below the player names the supplied apparatus and the part of the row that remains open. The whole-sphere flight and observer 0’s bounded-patch return offer **Matched payments**, which follows the sender’s debit and receiver’s credit through each recorded transfer.
+These replays open at the first recorded comparison. The row tags identify the measurement each replay bears on. The scope below the player names the supplied apparatus and the part of the row that remains open. In flight replays, choose **Matched payments** to follow each sender’s debit and receiver’s credit.
 
 | OpenWave rows | Replay | Records |
 |---|---|---|
 | [OW-01] | [Can returning probes identify the source at a paid junction?](https://ldc.floatingpragma.ai/?view=openwave&experiment=parked-charge) | After probing the same release in succession, observers 0 and 1 exchange paid reports and acknowledge donor 28, donor 31 or the blank. Changing a report withholds the acknowledgement |
 | [OW-02] | [Weighing a prepared wave with kicks](https://ldc.floatingpragma.ai/?view=openwave&experiment=rest-energy) | Calibrated impulse, withheld kick and energy-offset control |
 | [OW-04] | [Ada’s returns on a whole Level 0 sphere](https://ldc.floatingpragma.ai/?view=openwave&experiment=free-flight) | Paired cuts on Ada’s clock and all 109 transfers of the first arm |
+| [OW-04] | [Can 38 stations predict every step of a free release?](https://ldc.floatingpragma.ai/?view=openwave&experiment=free-persistence) | The opening books predict all 38 routes. Trace the 42 payments from station 37, then see why the same release ends at the first payment after three earlier grants at station 0. |
 | [OW-03] [OW-04] [OW-26] [OW-27] [OW-30] | [Observer 0’s returning probe](https://ldc.floatingpragma.ai/?view=openwave&experiment=tracked-return) | All 2,026 original-probe transfers on the bounded Level 202 patch, reserve controls and two compatible metric assignments |
 | [OW-08] [OW-09] [OW-18] [OW-24] [OW-25] | [Can a covered outlet hide a third exit?](https://ldc.floatingpragma.ai/?view=openwave&experiment=covered-outlet) | Outlet records, neighbours’ counts and a concealed grant |
 | [OW-20] | [Work at different radii](https://ldc.floatingpragma.ai/?view=openwave&experiment=electric-work) | One calibration interval and two withheld intervals on the mounted chamber |
@@ -429,7 +430,7 @@ These replays open at the first recorded comparison. The row tags identify the m
 | [OW-14] [OW-20] | [Where does the compensating signed reading go?](https://ldc.floatingpragma.ai/?view=openwave&experiment=nested-charge) | A neighbour pays 8, and the core and shell changes cancel. In the matched centre-0 trials, observer 11 distinguishes the two histories by the clock mark on its first fresh receipt. |
 | [OW-12] [OW-14] [OW-20] | [Can two measured source pairs predict a third?](https://ldc.floatingpragma.ai/?view=openwave&experiment=reference-sign) | Receiver 11 counts zero where interference predicts four. On a separate Level 202 preparation, observer 1601 confirms the mounted phase pickup’s below-quarter forecast. Summing single-pulse powers gives the opposite report. |
 
-Each replay links its pinned evidence. To verify all the browser data, use the [candidate checkout containing the follow-ups](https://github.com/FloatingPragma/observer-patch-holography/tree/2867731c04b6eb474309b010d8de6da4a0c203e2/model/candidate_laws/level_indexed_repair). Set `candidate` to the candidate directory and run the following with Python, NumPy and SciPy installed.
+Each replay links its pinned evidence. To verify all the browser data, use the [candidate checkout containing the follow-ups](https://github.com/FloatingPragma/observer-patch-holography/tree/f4ef9ef1ab62459e72512c3aae33247c9ddab0c3/model/candidate_laws/level_indexed_repair). Set `candidate` to the candidate directory and run the following with Python, NumPy and SciPy installed.
 
 ```sh
 for reader in tools/openwave_*.py; do
