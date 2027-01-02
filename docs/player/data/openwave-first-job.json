@@ -1,0 +1,250 @@
+[
+  {
+    "id": "first-job",
+    "title": "Can two paid returns predict a neighbour’s next eight readings?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/55e9224990ab244f09726097dc85631f331ea6fb/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/FIRST_JOB.md",
+    "preparation": "Opening 3 on a bounded Level 202 patch. At its own receipt 9 or 12, 65176 starts a two-payment pulse. Try neither, early, late or both. Use the same four job requests per observer with no extra grants.",
+    "scope": "S’s two returns predict the passive copy and can change the later signal. Splitting the readings between S and U predicts the later signal in the same run. Counting jobs done on request measures gross work.",
+    "paymentsLabel": "With both pulses, U pays S after the fifth and sixth arrivals from P. S returns each payment immediately at its own entries 28 and 34.",
+    "payments": [
+      {
+        "from": 65180,
+        "to": 65171,
+        "door": 2,
+        "ordinal": 5,
+        "sendEntry": 29,
+        "receiveEntry": 27,
+        "sendCredit": 14,
+        "receiveCredit": 14
+      },
+      {
+        "from": 65171,
+        "to": 65180,
+        "door": 0,
+        "ordinal": 5,
+        "sendEntry": 28,
+        "receiveEntry": 30,
+        "sendCredit": 14,
+        "receiveCredit": 15
+      },
+      {
+        "from": 65180,
+        "to": 65171,
+        "door": 2,
+        "ordinal": 6,
+        "sendEntry": 35,
+        "receiveEntry": 33,
+        "sendCredit": 17,
+        "receiveCredit": 17
+      },
+      {
+        "from": 65171,
+        "to": 65180,
+        "door": 0,
+        "ordinal": 6,
+        "sendEntry": 34,
+        "receiveEntry": 36,
+        "sendCredit": 17,
+        "receiveCredit": 18
+      }
+    ],
+    "frames": [
+      {
+        "label": "Ask in a fixed order",
+        "substrate": "U calls its payers 65157 and 65171 P and S. At the fifth and sixth arrivals from each, ask U for one job, then S for one. Continue even after a refusal.",
+        "observer": "U · 65180 and S · 65171",
+        "clock": "With both pulses, inspect the two payments from U to S and the immediate replies.",
+        "reading": "S completes a job after each P arrival. Each payment comes back to U, leaving zero net transfer on the two loops.",
+        "values": [
+          {
+            "label": "U pays S",
+            "value": "2"
+          },
+          {
+            "label": "S pays U",
+            "value": "2"
+          },
+          {
+            "label": "First reply entry",
+            "value": "28"
+          },
+          {
+            "label": "Second reply entry",
+            "value": "34"
+          }
+        ]
+      },
+      {
+        "label": "Read S’s two answers",
+        "substrate": "S checks entries 28 and 34. Write one for an outgoing payment and zero for an arrival.",
+        "observer": "S · 65171",
+        "clock": "Read those entries on each continuing run. Check the bits against actual job receipts at the two P arrivals.",
+        "reading": "The two bits distinguish all four launches. A single total would give the same answer for early and late.",
+        "values": [
+          {
+            "label": "Neither",
+            "value": "00"
+          },
+          {
+            "label": "Early",
+            "value": "10"
+          },
+          {
+            "label": "Late",
+            "value": "01"
+          },
+          {
+            "label": "Both",
+            "value": "11"
+          }
+        ]
+      },
+      {
+        "label": "Predict the passive copy",
+        "substrate": "Keep a separate copy running without the job requests. For each payment from P or S, U records one if 65183 pays in the same uninterrupted group of receipts.",
+        "observer": "U · 65180",
+        "clock": "Read P7, S7 through P10, S10. Compare each eight-bit word with the two earlier answers from S.",
+        "reading": "Each pair of answers identifies a different repeating pattern. This correspondence holds on all 432 Level 202 trials.",
+        "values": [
+          {
+            "label": "00",
+            "value": "10101010"
+          },
+          {
+            "label": "10",
+            "value": "00110011"
+          },
+          {
+            "label": "01",
+            "value": "11001100"
+          },
+          {
+            "label": "11",
+            "value": "01010101"
+          }
+        ]
+      },
+      {
+        "label": "Reverse the requests",
+        "substrate": "Ask S first, then U. Repeat on two Level 202 patches and the complete Level 5 sphere, including other openings and both receiving priorities.",
+        "observer": "S and U on each placement",
+        "clock": "Check each requested job against the tickets. Compare U’s record through its tenth S arrival with the passive copy.",
+        "reading": "S never completes a requested job when asked first. U’s full payment record then matches the passive copy in every trial.",
+        "values": [
+          {
+            "label": "Trials",
+            "value": "648"
+          },
+          {
+            "label": "S successes",
+            "value": "0"
+          },
+          {
+            "label": "Matching U records",
+            "value": "648"
+          }
+        ]
+      },
+      {
+        "label": "Keep the payments",
+        "substrate": "Return to both pulses on the first patch. Leave the observer books running after U pays first and S sends both replies.",
+        "observer": "U · 65180",
+        "clock": "Count actual arrivals from P and S. An extra group from 65183 alone precedes P6. Read P7 through S10 again.",
+        "reading": "Both pulses now give the same pattern as neither. Collecting the returns changed the pattern in 228 of 432 Level 202 trials, exactly those with two successes.",
+        "values": [
+          {
+            "label": "Passive",
+            "value": "01010101"
+          },
+          {
+            "label": "S first",
+            "value": "01010101"
+          },
+          {
+            "label": "U first",
+            "value": "10101010"
+          },
+          {
+            "label": "Neither, passive",
+            "value": "10101010"
+          }
+        ]
+      },
+      {
+        "label": "Is one return enough?",
+        "substrate": "On opening 3, vary each of the four requests independently. Skip it, ask U first or ask S first. Run all 81 schedules for each of 12 pulse plans.",
+        "observer": "S · 65171 and U · 65180",
+        "clock": "For the three plans starting with 01010101 on the passive copy, sort by which returns S paid. Read U again from P7 through S10.",
+        "reading": "Only the 27 runs with both returns switch to 10101010. Neither return alone changes the pattern. The other nine plans keep their patterns in all 729 runs.",
+        "values": [
+          {
+            "label": "Neither",
+            "value": "108"
+          },
+          {
+            "label": "P5 only",
+            "value": "54"
+          },
+          {
+            "label": "P6 only",
+            "value": "54"
+          },
+          {
+            "label": "Both",
+            "value": "27"
+          }
+        ]
+      },
+      {
+        "label": "Count all jobs",
+        "substrate": "Compare S’s entire book on the two copies with both pulses.",
+        "observer": "S · 65171",
+        "clock": "Count every outgoing payment through the stop at U’s tenth S arrival.",
+        "reading": "S did two jobs on request, yet its total issues at this stop fell by one. The requested jobs do not establish extra energy.",
+        "values": [
+          {
+            "label": "Requested jobs done",
+            "value": "2"
+          },
+          {
+            "label": "Passive total",
+            "value": "30"
+          },
+          {
+            "label": "U first total",
+            "value": "29"
+          }
+        ]
+      },
+      {
+        "label": "Split the two readings",
+        "substrate": "Try only P5 and P6. Ask U first each time. For the second job ask S at P5 and U at P6, or swap those roles.",
+        "observer": "S · 65171 and U · 65180",
+        "clock": "Count success at S as one and success at U as zero. Predict P7 through S10 on that same run.",
+        "reading": "Both orders predict all eight bits. Two requests to U at each stop preserve its whole book. Every missed job after P returns after S, for six jobs in all four classes.",
+        "values": [
+          {
+            "label": "S then U",
+            "value": "432"
+          },
+          {
+            "label": "U then S",
+            "value": "432"
+          },
+          {
+            "label": "U both times",
+            "value": "432"
+          },
+          {
+            "label": "Cases per order",
+            "value": "432"
+          }
+        ]
+      }
+    ]
+  }
+]
