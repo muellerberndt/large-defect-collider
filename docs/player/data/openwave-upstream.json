@@ -1,0 +1,363 @@
+[
+  {
+    "id": "upstream",
+    "title": "Which two reports does H subtract?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/00870c51b87e9aafa203f651e908bcb73ca348d4/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/UPSTREAM.md",
+    "preparation": "Follow 65266’s receipt count to H on a bounded Level 202 patch. Keep the middle launch fixed and the right quiet. Try two left launches and a quiet left. Repeat the checks on a second patch and a complete Level 5 sphere.",
+    "scope": "The books establish which counts reached H. With variable local waiting they allow different elapsed times. An independent clock at H could distinguish the two timing fits.",
+    "paymentsLabel": "The second route on table 4 with ordinary priority and two f launches. Five matched payments bring 65266’s count of three to H at receipt seven.",
+    "payments": [
+      {
+        "from": 65266,
+        "to": 65173,
+        "door": 2,
+        "ordinal": 2,
+        "sendEntry": 7,
+        "receiveEntry": 7,
+        "sendCredit": 3,
+        "receiveCredit": 4
+      },
+      {
+        "from": 65173,
+        "to": 65178,
+        "door": 2,
+        "ordinal": 2,
+        "sendEntry": 9,
+        "receiveEntry": 9,
+        "sendCredit": 5,
+        "receiveCredit": 4
+      },
+      {
+        "from": 65178,
+        "to": 65183,
+        "door": 1,
+        "ordinal": 3,
+        "sendEntry": 12,
+        "receiveEntry": 10,
+        "sendCredit": 5,
+        "receiveCredit": 6
+      },
+      {
+        "from": 65183,
+        "to": 65176,
+        "door": 2,
+        "ordinal": 2,
+        "sendEntry": 12,
+        "receiveEntry": 12,
+        "sendCredit": 7,
+        "receiveCredit": 6
+      },
+      {
+        "from": 65176,
+        "to": 65165,
+        "door": 0,
+        "ordinal": 3,
+        "sendEntry": 13,
+        "receiveEntry": 13,
+        "sendCredit": 6,
+        "receiveCredit": 7
+      }
+    ],
+    "frames": [
+      {
+        "label": "Find the first mark",
+        "substrate": "Launch f at both left and middle. Match each payment to its receipt by the two neighbours and its number on that link.",
+        "observer": "H · 65165",
+        "clock": "At H’s sixth receipt, trace the latest delivered count back to the left reader, 65266.",
+        "reading": "The shortest route carrying a positive count ends through 65166. The left reader had received one payment before sending.",
+        "values": [
+          {
+            "label": "Count at H6",
+            "value": "1"
+          },
+          {
+            "label": "Last payer",
+            "value": "65166"
+          },
+          {
+            "label": "Payments",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "label": "Follow a different route",
+        "substrate": "Trace the highest left count known at H’s eighth receipt. The last payer on the winning route is now 65176.",
+        "observer": "H · 65165",
+        "clock": "Check the seventh receipt too. H keeps the highest count already delivered.",
+        "reading": "The later count arrived one receipt earlier. H’s subtraction compares reports that came by different routes.",
+        "values": [
+          {
+            "label": "H7",
+            "value": "3"
+          },
+          {
+            "label": "H8",
+            "value": "3"
+          },
+          {
+            "label": "Advance",
+            "value": "2"
+          },
+          {
+            "label": "Last payer",
+            "value": "65176"
+          }
+        ]
+      },
+      {
+        "label": "Vary the left launch",
+        "substrate": "Compare the same two readings with the left quiet and with the other left launch o.",
+        "observer": "H · 65165",
+        "clock": "Read the left count at H6 and H8. Zero means no positive count has arrived.",
+        "reading": "The advance changes from two to three to four. The route calculation reproduces every delivered count across the full test.",
+        "values": [
+          {
+            "label": "Left f",
+            "value": "1 → 3"
+          },
+          {
+            "label": "Left quiet",
+            "value": "0 → 3"
+          },
+          {
+            "label": "Left o",
+            "value": "0 → 4"
+          },
+          {
+            "label": "Counts checked",
+            "value": "576"
+          }
+        ]
+      },
+      {
+        "label": "Check arrival order",
+        "substrate": "Compare all preparations and receiving priorities on the three placements. Each run retains 166 local records.",
+        "observer": "65165 and its Level 5 counterpart 1995",
+        "clock": "Locate the receipt that first brought the count retained at receipt eight.",
+        "reading": "Half the runs need the eighth receipt. The others already have the answer at seven.",
+        "values": [
+          {
+            "label": "At seven",
+            "value": "36"
+          },
+          {
+            "label": "At eight",
+            "value": "36"
+          },
+          {
+            "label": "Runs",
+            "value": "72"
+          }
+        ]
+      },
+      {
+        "label": "Change the flight times",
+        "substrate": "Fit a unit flight on every link. In a second fit double the flight in both directions on the two H links other than the one used at H6.",
+        "observer": "65165 and 1995",
+        "clock": "Hold issue dates fixed. Allow local waiting to vary. Check all orders and all matched payments again.",
+        "reading": "Both fits retain the same records. H6 stays fixed and H8 moves one trial unit later. The count alone leaves the duration open.",
+        "values": [
+          {
+            "label": "Matched payments",
+            "value": "73,080"
+          },
+          {
+            "label": "Changed intervals",
+            "value": "72"
+          },
+          {
+            "label": "H6 shift",
+            "value": "0"
+          },
+          {
+            "label": "H8 shift",
+            "value": "+1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "command-transfer",
+    "title": "Does a sign decay at the same rate as its square?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/00870c51b87e9aafa203f651e908bcb73ca348d4/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/COMMAND_TRANSFER.md",
+    "preparation": "Use four openings and two laboratory instructions J and G. Weight the openings equally and choose each command independently with equal weight. These are separate trials from the passive releases.",
+    "scope": "The laboratory supplies the permissions and weights. The first comparison used archived paths retrospectively. The four-command test used new records on one patch. A reversible random walk fits both readings. This decay gives no rest energy.",
+    "paymentsLabel": "Opening 3 with J twice. Follow B’s second payment to C, the reply, B’s third payment and C’s payment to U in the fourth primary intake.",
+    "payments": [
+      {
+        "from": 65176,
+        "to": 65183,
+        "door": 1,
+        "ordinal": 2,
+        "sendEntry": 9,
+        "receiveEntry": 10,
+        "sendCredit": 5,
+        "receiveCredit": 6
+      },
+      {
+        "from": 65183,
+        "to": 65176,
+        "door": 2,
+        "ordinal": 2,
+        "sendEntry": 11,
+        "receiveEntry": 11,
+        "sendCredit": 6,
+        "receiveCredit": 6
+      },
+      {
+        "from": 65176,
+        "to": 65183,
+        "door": 1,
+        "ordinal": 3,
+        "sendEntry": 16,
+        "receiveEntry": 17,
+        "sendCredit": 9,
+        "receiveCredit": 9
+      },
+      {
+        "from": 65183,
+        "to": 65180,
+        "door": 1,
+        "ordinal": 4,
+        "sendEntry": 20,
+        "receiveEntry": 20,
+        "sendCredit": 10,
+        "receiveCredit": 10
+      }
+    ],
+    "frames": [
+      {
+        "label": "Check one return",
+        "substrate": "C reads a pair of bits from its payments with 65176 and the count delivered from 65166. Run J twice on opening 3.",
+        "observer": "C · 65183 and U · 65180",
+        "clock": "Read C at receipts 2, 3 and 4 from 65176. U independently checks whether C paid in its fourth primary and secondary intakes.",
+        "reading": "C returns to its initial pair. U’s two answers complement C’s final bits, as predicted.",
+        "values": [
+          {
+            "label": "C at 2",
+            "value": "01"
+          },
+          {
+            "label": "C at 3",
+            "value": "10"
+          },
+          {
+            "label": "C at 4",
+            "value": "01"
+          },
+          {
+            "label": "U",
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "label": "Read two signals",
+        "substrate": "Call the bits x and y. Set the sign to zero when y is zero. Otherwise take +1 for x zero and −1 for x one.",
+        "observer": "C · 65183",
+        "clock": "Read the sign and its square on the same receipts. Squaring keeps only y.",
+        "reading": "Multiply each reading by its starting value. Average those products over the four openings and both one-command choices. Both signals give the same averages.",
+        "values": [
+          {
+            "label": "One-command paths",
+            "value": "8"
+          },
+          {
+            "label": "At start",
+            "value": "1/2"
+          },
+          {
+            "label": "After one",
+            "value": "1/4"
+          }
+        ]
+      },
+      {
+        "label": "Forecast a second step",
+        "substrate": "A single decay rate would halve both averages again. Check the separate JJ, JG, GJ and GG records.",
+        "observer": "C · 65183",
+        "clock": "Compare the product of the initial and final signs with the product of their squares.",
+        "reading": "The sign follows the forecast. Its square rises. The two readings distinguish the models on exactly the same records.",
+        "values": [
+          {
+            "label": "Paths",
+            "value": "16"
+          },
+          {
+            "label": "Forecast",
+            "value": "1/8"
+          },
+          {
+            "label": "Sign",
+            "value": "1/8"
+          },
+          {
+            "label": "Square",
+            "value": "3/8"
+          }
+        ]
+      },
+      {
+        "label": "Keep the middle reading",
+        "substrate": "J swaps 01 and 10. G swaps 10 and 11. Each leaves the other two pairs unchanged.",
+        "observer": "65183 and its Level 5 counterpart 2039",
+        "clock": "Compose the measured one-command moves. Check the entire three-point record for each pair of instructions.",
+        "reading": "This reversible walk fits all six panels. A diffusion fitted only at even steps would miss the intermediate reading of the square.",
+        "values": [
+          {
+            "label": "Panels",
+            "value": "6"
+          },
+          {
+            "label": "After one, diffusion",
+            "value": "5/12"
+          },
+          {
+            "label": "After one, measured",
+            "value": "1/4"
+          },
+          {
+            "label": "After two, both",
+            "value": "3/8"
+          }
+        ]
+      },
+      {
+        "label": "Test four commands",
+        "substrate": "Repeating the two-command walk predicts 11/32 for the square. Run all 16 sequences of four J or G commands on each opening on one Level 202 patch.",
+        "observer": "C · 65183 and U · 65180",
+        "clock": "Count paths where C’s second bit is one at both receipts 2 and 6. Check U’s sixth primary intake and extend a passive copy through its sixth secondary intake.",
+        "reading": "The square matches the forecast. U confirms both final bits by reading their complements on every path.",
+        "values": [
+          {
+            "label": "Forecast",
+            "value": "11/32"
+          },
+          {
+            "label": "Both ends one",
+            "value": "22/64"
+          },
+          {
+            "label": "Square",
+            "value": "11/32"
+          },
+          {
+            "label": "Sign",
+            "value": "1/32"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/00870c51b87e9aafa203f651e908bcb73ca348d4/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/COMMAND_FOUR.md"
+      }
+    ]
+  }
+]
