@@ -284,6 +284,7 @@ export const openwaveCases = [
   {id: 'joint-current', file: 'joint-current', revision: '4acebdf40', rows: ['OW-03', 'OW-30'], question: 'Do two loop currents turn together?'},
   {id: 'capture', file: 'capture', revision: 'e7e72e3fb', rows: ['OW-03', 'OW-30'], question: 'Can three buyers finish the same payment with fewer grants?'},
   {id: 'blind-jobs', file: 'blind-jobs', revision: 'e69967b7e', rows: ['OW-03', 'OW-30'], question: 'Can one detector predict both rhythms?'},
+  {id: 'relative-sign', file: 'relative-sign', revision: '94dca8b5f / d9cdde3fe', rows: ['OW-03', 'OW-30'], question: 'Can U turn a change in agreement into a clear yes or no?'},
   {id: 'caught-signal', file: 'caught-signal', revision: '7ed13c4cd', rows: ['OW-02', 'OW-03', 'OW-30'], question: 'Can observers weigh a captured payment at rest?'},
   {id: 'upstream', file: 'upstream', revision: '00870c51b', rows: ['OW-03', 'OW-27'], question: 'Which two reports does H subtract?'},
   {id: 'command-transfer', file: 'upstream', revision: '00870c51b', rows: ['OW-03', 'OW-30'], question: 'Does a sign decay at the same rate as its square?'},

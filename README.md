@@ -91,6 +91,7 @@ These replays open at the first recorded comparison. The row tags identify the m
 | [OW-03] [OW-30] | [Do two loop currents turn together?](https://ldc.floatingpragma.ai/?view=openwave&experiment=joint-current) | Follow two currents and test a diffusion model on the same records. |
 | [OW-03] [OW-30] | [Can three buyers finish the same payment with fewer grants?](https://ldc.floatingpragma.ai/?view=openwave&experiment=capture) | Compare the local price with the complete bill and test the later launches. |
 | [OW-03] [OW-30] | [Can one detector predict both rhythms?](https://ldc.floatingpragma.ai/?view=openwave&experiment=blind-jobs) | Try paying again between receipts, then separate five preparations with the same rhythm using the recipient’s book. |
+| [OW-03] [OW-30] | [Can U turn a change in agreement into a clear yes or no?](https://ldc.floatingpragma.ai/?view=openwave&experiment=relative-sign) | U sees one yes in two at each mark, but the answers switch from agreeing to disagreeing. The same probe turns two misses into two hits. Reversing the commands removes both hits. |
 | [OW-02] [OW-03] [OW-30] | [Can observers weigh a captured payment at rest?](https://ldc.floatingpragma.ai/?view=openwave&experiment=caught-signal) | Weigh a resting capture and compare two launch phases with the same total work. |
 | [OW-03] [OW-27] | [Which two reports does H subtract?](https://ldc.floatingpragma.ai/?view=openwave&experiment=upstream) | Trace both clock readings back to their issuers and vary the flight durations. |
 | [OW-03] [OW-30] | [Does a sign decay at the same rate as its square?](https://ldc.floatingpragma.ai/?view=openwave&experiment=command-transfer) | Test a fourth correlation predicted by the first two commands. |
@@ -430,7 +431,7 @@ These replays open at the first recorded comparison. The row tags identify the m
 | [OW-14] [OW-20] | [Where does the compensating signed reading go?](https://ldc.floatingpragma.ai/?view=openwave&experiment=nested-charge) | A neighbour pays 8, and the core and shell changes cancel. In the matched centre-0 trials, observer 11 distinguishes the two histories by the clock mark on its first fresh receipt. |
 | [OW-12] [OW-14] [OW-20] | [Can two measured source pairs predict a third?](https://ldc.floatingpragma.ai/?view=openwave&experiment=reference-sign) | Receiver 11 counts zero where interference predicts four. On a separate Level 202 preparation, observer 1601 confirms the mounted phase pickup’s below-quarter forecast. Summing single-pulse powers gives the opposite report. |
 
-Each replay links its pinned evidence. To verify all the browser data, use the [candidate checkout containing the follow-ups](https://github.com/FloatingPragma/observer-patch-holography/tree/f4ef9ef1ab62459e72512c3aae33247c9ddab0c3/model/candidate_laws/level_indexed_repair). Set `candidate` to the candidate directory and run the following with Python, NumPy and SciPy installed.
+Each replay links its pinned evidence. To verify all the browser data, use the [candidate checkout containing the follow-ups](https://github.com/FloatingPragma/observer-patch-holography/tree/94dca8b5fdfc689566071e698d01eb017fc431b3/model/candidate_laws/level_indexed_repair). Set `candidate` to the candidate directory and run the following with Python, NumPy and SciPy installed.
 
 ```sh
 for reader in tools/openwave_*.py; do

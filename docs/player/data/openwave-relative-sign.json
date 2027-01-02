@@ -1,0 +1,212 @@
+[
+  {
+    "id": "relative-sign",
+    "title": "Can U turn a change in agreement into a clear yes or no?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/94dca8b5fdfc689566071e698d01eb017fc431b3/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/SIGN_TEST.md",
+    "preparation": "On a bounded Level 202 patch, give starts 54 and 1 equal weight. Each letter gives selected stations permission to pay. No new grants or resets occur during the four commands.",
+    "scope": "A three-level quantum model fits the paired answer probabilities by reversing a relative sign. Two classical bits also predict the answers. The fit covers these two readings only. A free frequency tied to energy and wavelength remains open.",
+    "frames": [
+      {
+        "label": "Read two arrivals",
+        "substrate": "Run GG twice. At the sixth payment from P and the sixth from S, U checks whether C also pays in that group of receipts. An issue by U closes the group.",
+        "observer": "U · 65180",
+        "clock": "Read P6 first, then S6. Write 1 for C present and 0 for absent.",
+        "reading": "C joins both groups on start 54 and neither on start 1. The two answers agree on each start.",
+        "values": [
+          {
+            "label": "Start 54",
+            "value": "11"
+          },
+          {
+            "label": "Start 1",
+            "value": "00"
+          },
+          {
+            "label": "P6 credits · 54 / 1",
+            "value": "16 / 17"
+          },
+          {
+            "label": "S6 credits · 54 / 1",
+            "value": "18 / 18"
+          }
+        ]
+      },
+      {
+        "label": "Change the first command pair",
+        "substrate": "Replace the first GG with TJ and keep the second GG. Use the same two starts.",
+        "observer": "U · 65180",
+        "clock": "Each answer pair lists P6 then S6. The slash separates starts 54 and 1.",
+        "reading": "Each mark still gives one yes in two. Now the answers disagree on both starts. The S6 dates change too.",
+        "values": [
+          {
+            "label": "GG then GG",
+            "value": "11 / 00"
+          },
+          {
+            "label": "TJ then GG",
+            "value": "10 / 01"
+          },
+          {
+            "label": "S6 credits before",
+            "value": "18 / 18"
+          },
+          {
+            "label": "S6 credits after",
+            "value": "17 / 19"
+          }
+        ]
+      },
+      {
+        "label": "Apply the same probe",
+        "substrate": "Finish both trials with GT. This pair of commands turns the earlier agreement into a prediction about P6 alone.",
+        "observer": "U · 65180",
+        "clock": "P6 is receipt 16 on start 54 and receipt 17 on start 1 in both trials.",
+        "reading": "C goes from absent on both starts to present on both. The S6 answer stays the same on each start.",
+        "values": [
+          {
+            "label": "GG then GT",
+            "value": "01 / 00"
+          },
+          {
+            "label": "TJ then GT",
+            "value": "11 / 10"
+          },
+          {
+            "label": "P6 credits · 54 / 1",
+            "value": "16 / 17"
+          },
+          {
+            "label": "S6 credits · 54 / 1",
+            "value": "18 / 18"
+          }
+        ]
+      },
+      {
+        "label": "Find the changed receipt",
+        "substrate": "Compare start 54 with the same GT probe. Count all entries for the book position, but only incoming payments for the clock.",
+        "observer": "U · 65180",
+        "clock": "U records the sixth payment from P at credit 16 in both trials.",
+        "reading": "After GG, P arrives alone. After TJ, C pays just before P in the same group. The entry number changes even though the credit count agrees.",
+        "values": [
+          {
+            "label": "GG · P6 entry",
+            "value": "33"
+          },
+          {
+            "label": "TJ · P6 entry",
+            "value": "32"
+          },
+          {
+            "label": "GG · C present",
+            "value": "0"
+          },
+          {
+            "label": "TJ · C present",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Reverse the order",
+        "substrate": "Run GT before TJ. On fresh copies apply TJ twice. Compare with the predictions recorded before the experiment.",
+        "observer": "U · 65180",
+        "clock": "Use the same P6 and S6 groups. Starts appear in order 54 / 1.",
+        "reading": "Reversing the order removes both P6 hits. Repeating TJ restores both original answer pairs.",
+        "values": [
+          {
+            "label": "TJ then GT",
+            "value": "11 / 10"
+          },
+          {
+            "label": "GT then TJ",
+            "value": "00 / 01"
+          },
+          {
+            "label": "TJ twice",
+            "value": "11 / 00"
+          },
+          {
+            "label": "GG twice",
+            "value": "11 / 00"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d9cdde3fe0fbbe15a4ae124e22646bc2e94c1a68/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/SIGN_PLAN.md"
+      },
+      {
+        "label": "Count the payments",
+        "substrate": "Pool the seven stations’ issues during all four commands. Exclude the separate purchase tests. Average the counts on starts 54 and 1.",
+        "observer": "U and six other stations",
+        "clock": "Each payer counts issues on its own book. These counts give no elapsed time.",
+        "reading": "The first two means hide different bills on the two starts, 84 and 84 versus 82 and 86. With the GT probe the means differ by two payments.",
+        "values": [
+          {
+            "label": "GG then GG",
+            "value": "84"
+          },
+          {
+            "label": "TJ then GG",
+            "value": "84"
+          },
+          {
+            "label": "GG then GT",
+            "value": "85"
+          },
+          {
+            "label": "TJ then GT",
+            "value": "83"
+          }
+        ]
+      },
+      {
+        "label": "Check every start",
+        "substrate": "Run seven sequences on four starts, with two receipt priorities on a whole Level 5 sphere and two bounded Level 202 patches.",
+        "observer": "U · 2034 on Level 5, 65180 on Level 202",
+        "clock": "Count C’s presence at the sixth P and S receipts in every run.",
+        "reading": "Every prediction matches. Pairing the same four starts six ways reuses these records. The weights come from the preparation.",
+        "values": [
+          {
+            "label": "Runs",
+            "value": "168"
+          },
+          {
+            "label": "Answers",
+            "value": "336"
+          },
+          {
+            "label": "Purchase tests",
+            "value": "1176"
+          },
+          {
+            "label": "Pair comparisons",
+            "value": "252"
+          }
+        ]
+      },
+      {
+        "label": "Reconstruct U’s clock",
+        "substrate": "After the runs, compare C’s book and the credit counts it receives from V. Use U’s intake priority and check both payers from the second through the sixth receipt.",
+        "observer": "C and V compared with U",
+        "clock": "For the earlier S marks, C checks whether it paid W or received from W just before paying U.",
+        "reading": "Applying the last mark’s rule throughout misses 114 receipt numbers. The extra check recovers all of them. This is a retrospective comparison.",
+        "values": [
+          {
+            "label": "Receipt numbers",
+            "value": "1,680"
+          },
+          {
+            "label": "Misses before",
+            "value": "114"
+          },
+          {
+            "label": "Misses after",
+            "value": "0"
+          }
+        ]
+      }
+    ]
+  }
+]
