@@ -1,0 +1,510 @@
+[
+  {
+    "id": "later-marks",
+    "title": "Can 19 recover a rhythm that has already changed?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d4bdb2f6a389a687fd4ed148391bbcf7e000736f/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/LATER_MARKS.md",
+    "preparation": "Bounded Level 202, seed 1486. Pay 10 directly. Share six units equally or switch the split. Give 8 one more at receipt 115. Observer 19 monitors 40.",
+    "scope": "These are driven rhythms. A turn counts three issues. The wait bound assumes equal turn durations locally and the same ordering of route flight times on both copies.",
+    "frames": [
+      {
+        "label": "Check the old and new gaps",
+        "substrate": "At 10 count receipts between paying 23 and paying 3.",
+        "observer": "10",
+        "clock": "Compare the last four gaps at receipts 54 and 78.",
+        "reading": "Both rhythms now show the same gap. Can a distant observer still tell them apart?",
+        "values": [
+          {
+            "label": "Hold at 54",
+            "value": "1"
+          },
+          {
+            "label": "Switch at 54",
+            "value": "3"
+          },
+          {
+            "label": "Hold at 78",
+            "value": "2"
+          },
+          {
+            "label": "Switch at 78",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Read the three reports",
+        "substrate": "Keep the extra purchase. Start 33 receipts after the first one-turn return gap.",
+        "observer": "19",
+        "clock": "Read 40’s reported count on three consecutive returns.",
+        "reading": "Two rises of one identify the earlier gap of one. A rise of two followed by zero identifies three.",
+        "values": [
+          {
+            "label": "Returns",
+            "value": "54, 55, 56"
+          },
+          {
+            "label": "Hold",
+            "value": "53, 54, 55"
+          },
+          {
+            "label": "Switch",
+            "value": "52, 54, 54"
+          },
+          {
+            "label": "Paid tests",
+            "value": "496"
+          }
+        ]
+      },
+      {
+        "label": "Omit the extra unit",
+        "substrate": "Repeat the first preparation without the payment at 8.",
+        "observer": "19 and 10",
+        "clock": "Read the same three reports and compare with 10’s first gap.",
+        "reading": "Two then zero now occurs even for gap one. The observers need to know which test ran.",
+        "values": [
+          {
+            "label": "Reports",
+            "value": "52, 54, 54"
+          },
+          {
+            "label": "Earlier gap",
+            "value": "1"
+          },
+          {
+            "label": "Omissions",
+            "value": "40"
+          }
+        ]
+      },
+      {
+        "label": "Compare the two paths",
+        "substrate": "Restore the payment. Compare direct hold with a switch via 3. Route A passes 38 and 21. Route B passes 10 and 3.",
+        "observer": "40 and 19",
+        "clock": "Measure the first interval as a fraction of the full span at each end of the matched chains.",
+        "reading": "Under the timing assumptions, one outer chain needs at least a quarter of 19’s span in extra waiting. Counting receipts at 40 removes this bound.",
+        "values": [
+          {
+            "label": "Direct",
+            "value": "BAB"
+          },
+          {
+            "label": "Via 3",
+            "value": "ABA"
+          },
+          {
+            "label": "40’s fraction",
+            "value": "3/4"
+          },
+          {
+            "label": "19’s fraction",
+            "value": "1/2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "two-currents",
+    "title": "Can four early changes predict two later currents?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d4bdb2f6a389a687fd4ed148391bbcf7e000736f/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/CONTINUING.md",
+    "preparation": "Bounded Level 202, seed 1486. Use direct hold and pool all eight books. Each relay counts sponsor receipts. Count signed payments around the ring in each receipt’s past.",
+    "scope": "The clocks count payments. The repeated correlations fail a necessary test for extracting an energy spectrum from a positive transfer at this spacing.",
+    "frames": [
+      {
+        "label": "Take four differences",
+        "substrate": "Count forward issues around the ring as positive and backward issues as negative. Count each only once.",
+        "observer": "8 and 23",
+        "clock": "Compare successive totals from sponsor receipts 49 through 53. Average the squared changes separately.",
+        "reading": "The pair selects a prediction for the later mean product if 8 buys one more unit.",
+        "values": [
+          {
+            "label": "Square at 8",
+            "value": "2"
+          },
+          {
+            "label": "Square at 23",
+            "value": "1/2"
+          },
+          {
+            "label": "Forecast",
+            "value": "-1"
+          }
+        ]
+      },
+      {
+        "label": "Test twenty later changes",
+        "substrate": "Give 8 the unit at local receipt 115. Then compare a matched copy with no extra purchase.",
+        "observer": "8 and 23",
+        "clock": "Pair changes by sponsor count, from 85 through 104.",
+        "reading": "The mean product changes sign. The two individual mean squares stay fixed on this preparation.",
+        "values": [
+          {
+            "label": "Square at 8",
+            "value": "2"
+          },
+          {
+            "label": "Square at 23",
+            "value": "1/2"
+          },
+          {
+            "label": "Paid product",
+            "value": "-1"
+          },
+          {
+            "label": "Omitted",
+            "value": "1/2"
+          }
+        ]
+      },
+      {
+        "label": "Check the return after four",
+        "substrate": "Compare each varying current with itself one to four readings later.",
+        "observer": "8 and 23",
+        "clock": "Use sixteen starting positions in each twenty-entry window.",
+        "reading": "The covariance dips then recovers. Even the best positive self-adjoint contraction misses a lag by at least three quarters of the variance in every varying window tested.",
+        "values": [
+          {
+            "label": "Varying windows",
+            "value": "1588"
+          },
+          {
+            "label": "Smallest error",
+            "value": "3/4"
+          },
+          {
+            "label": "Largest error",
+            "value": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "paired-probe",
+    "title": "Can one report change while both sponsors keep the same dates?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d4bdb2f6a389a687fd4ed148391bbcf7e000736f/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/PAIRED_PROBE.md",
+    "preparation": "Bounded Level 202, seed 1486. Send a unit to 10 directly or via 3. Give each worker one unit, then give 8 another at receipt 114. Choose when 23 buys its extra unit.",
+    "scope": "Dates here count the two sponsors’ own issues. A timing bit suffices for these readings. The driven test establishes no independent quantum phase.",
+    "frames": [
+      {
+        "label": "Keep the probe quiet",
+        "substrate": "Give 23 the extra unit at receipt 117. Register 19 with 40.",
+        "observer": "19 and 40",
+        "clock": "Compare both complete journals across the two routes.",
+        "reading": "The original gap at 10 differs. Neither sponsor sees a difference.",
+        "values": [
+          {
+            "label": "Routes",
+            "value": "2"
+          },
+          {
+            "label": "Journal pairs",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Move the purchase by one",
+        "substrate": "Let 23 wait for receipt 118. Compare the report from 40 on each return to 19.",
+        "observer": "19",
+        "clock": "Count the returns on which the two routes give different reports.",
+        "reading": "Exactly one report tells the routes apart. Every signed payment at both sponsors stays fixed.",
+        "values": [
+          {
+            "label": "Changed reports",
+            "value": "1"
+          },
+          {
+            "label": "Receipt",
+            "value": "42"
+          },
+          {
+            "label": "Direct",
+            "value": "41"
+          },
+          {
+            "label": "Via 3",
+            "value": "40"
+          }
+        ]
+      },
+      {
+        "label": "Delay the purchase again",
+        "substrate": "Raise the threshold to 120 and check 40’s own payments.",
+        "observer": "40",
+        "clock": "Read the turn of receipt 41. A turn is three issues.",
+        "reading": "On the route via 3 this return now arrives a turn later. The unchanged dates depended on the probe setting.",
+        "values": [
+          {
+            "label": "Via 3 at 118",
+            "value": "78"
+          },
+          {
+            "label": "Via 3 at 120",
+            "value": "79"
+          },
+          {
+            "label": "Direct at 120",
+            "value": "78"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "three-probes",
+    "title": "Can 19 read the first and third reports while skipping the second?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d4bdb2f6a389a687fd4ed148391bbcf7e000736f/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/THREE_PROBES.md",
+    "preparation": "Bounded Level 202, seed 1486. Buy three pairs of pulses at 8 and 23. Use the later threshold at 23 for the first and last pair only.",
+    "scope": "The repeat rate is supplied by the purchases. One extra receipt accounts for the saving. These limits measure spending capacity and give no independent rest energy.",
+    "frames": [
+      {
+        "label": "Read, skip, read",
+        "substrate": "Compare a direct grant to 10 and one via 3. Give all six workers equal shares.",
+        "observer": "19",
+        "clock": "At each selected return subtract the receipt number minus two from 40’s report.",
+        "reading": "A one marks an extra count. The middle probe hides the answer without erasing the third.",
+        "values": [
+          {
+            "label": "Returns",
+            "value": "42, 46, 50"
+          },
+          {
+            "label": "Direct",
+            "value": "101"
+          },
+          {
+            "label": "Via 3",
+            "value": "000"
+          }
+        ]
+      },
+      {
+        "label": "Match the source and relay",
+        "substrate": "Trace the latest issue from 40 in each return’s past through 23.",
+        "observer": "40, 23 and 19",
+        "clock": "Compare 40’s issue turns, the receipt numbers at 23 and the arrival turns at 19.",
+        "reading": "The same translation also predicts the matches on two further schedules.",
+        "values": [
+          {
+            "label": "40’s turns",
+            "value": "79, 85, 93"
+          },
+          {
+            "label": "23’s receipts",
+            "value": "121, 131, 143"
+          },
+          {
+            "label": "19’s turns",
+            "value": "82, 89, 96"
+          },
+          {
+            "label": "Further tests",
+            "value": "64"
+          }
+        ]
+      },
+      {
+        "label": "Test the purchase limit",
+        "substrate": "Stop separate copies on the three returns. Only 19 may keep paying.",
+        "observer": "19",
+        "clock": "Count successful issues before the first refusal.",
+        "reading": "The same amount is spent between each pair of stops, including the skipped reading.",
+        "values": [
+          {
+            "label": "First",
+            "value": "396"
+          },
+          {
+            "label": "Second",
+            "value": "379"
+          },
+          {
+            "label": "Third",
+            "value": "362"
+          }
+        ]
+      },
+      {
+        "label": "Omit all three pairs",
+        "substrate": "Compare no pulses, three blank probes and three active probes.",
+        "observer": "19",
+        "clock": "Measure the drop in affordable issues between turns 83 and 97, just after sending.",
+        "reading": "Even the blank probes save one unit over the quiet copy. Revealing the gap adds no further saving.",
+        "values": [
+          {
+            "label": "No pulses",
+            "value": "35"
+          },
+          {
+            "label": "Blank",
+            "value": "34"
+          },
+          {
+            "label": "Active",
+            "value": "34"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "one-chart",
+    "title": "Can one chart predict eight observers’ records?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d4bdb2f6a389a687fd4ed148391bbcf7e000736f/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/FIT.md",
+    "preparation": "Bounded Level 202, seed 1486. Place six laboratories on a regular hexagon, 19 above 8 and 40 below 23. Each link takes one flight unit. Give each receiver one unit to respond.",
+    "scope": "A conditional fit on one opening. The stationary chart, relative starts and timing rule are supplied. This tests the shared signal calibration. Curvature and an undriven frequency remain open.",
+    "frames": [
+      {
+        "label": "Fix the timing before the test",
+        "substrate": "Set the minimum separation of a sender’s batches to four units. Start 40 two units after 19.",
+        "observer": "19 and 40",
+        "clock": "Use the forecast published before the uneven pulses. Each sponsor counts three issues per turn.",
+        "reading": "Keep one conversion for every path. Change when each relay buys its three extra units.",
+        "values": [
+          {
+            "label": "Observers",
+            "value": "8"
+          },
+          {
+            "label": "Turns each",
+            "value": "200"
+          },
+          {
+            "label": "Forecasts",
+            "value": "256"
+          }
+        ]
+      },
+      {
+        "label": "Predict the staggered trial",
+        "substrate": "Send the opening unit directly to 10. Give the six workers equal shares. Stagger the extra purchases at 8 and 23.",
+        "observer": "8, 23 and 19",
+        "clock": "Each relay buys on its own receipt count. Predict the reports at 19 and the issues it can still afford.",
+        "reading": "The chart supplies both forecasts from the opening and instructions alone.",
+        "values": [
+          {
+            "label": "8 buys at",
+            "value": "132, 163, 183"
+          },
+          {
+            "label": "23 buys at",
+            "value": "136, 168, 184"
+          },
+          {
+            "label": "Reports",
+            "value": "47, 58, 64"
+          },
+          {
+            "label": "Can afford",
+            "value": "366, 309, 282"
+          }
+        ]
+      },
+      {
+        "label": "Check the three returns",
+        "substrate": "Stop a separate copy at each return to 19. Let only 19 keep paying.",
+        "observer": "19",
+        "clock": "Read 40’s latest reported count. Count further issues until the first refusal.",
+        "reading": "The three reports and all three spending limits match. No timing or price is adjusted between returns.",
+        "values": [
+          {
+            "label": "Returns",
+            "value": "48, 60, 66"
+          },
+          {
+            "label": "Reports",
+            "value": "47, 58, 64"
+          },
+          {
+            "label": "Can afford",
+            "value": "366, 309, 282"
+          }
+        ]
+      },
+      {
+        "label": "Read the same pulse three ways",
+        "substrate": "At 10 measure the offset between two trains. At 23 look for a payment to 40 followed by three arrivals.",
+        "observer": "10, 23 and 19",
+        "clock": "At 19 subtract the usual count from the first report. Compare with the earlier readings.",
+        "reading": "A three-mode quantum description and the signal paths give the same answer. A tidal effect would require a separate measurement.",
+        "values": [
+          {
+            "label": "Offset at 10",
+            "value": "1"
+          },
+          {
+            "label": "Mode prediction",
+            "value": "1"
+          },
+          {
+            "label": "Signal at 23",
+            "value": "1"
+          },
+          {
+            "label": "Excess at 19",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Compare every entry",
+        "substrate": "Pool the signed books and both sponsor report streams. Keep the same rule across all settings.",
+        "observer": "Eight observers",
+        "clock": "Match each issue and receipt in local order. On separate copies count issues to refusal.",
+        "reading": "All entries, reports, purchases and stopped payments agree with the frozen forecast.",
+        "values": [
+          {
+            "label": "Entries",
+            "value": "985,728"
+          },
+          {
+            "label": "Reports",
+            "value": "52,224"
+          },
+          {
+            "label": "Stops",
+            "value": "768"
+          }
+        ]
+      },
+      {
+        "label": "Triple the flight time",
+        "substrate": "Leave all other timings fixed. Run the altered forecast on the same preparations.",
+        "observer": "Eight observers",
+        "clock": "Check for any discrepancy in the signed books or either report stream.",
+        "reading": "The slower prediction misses at least one reading on every setting.",
+        "values": [
+          {
+            "label": "Original misses",
+            "value": "0"
+          },
+          {
+            "label": "Altered misses",
+            "value": "256"
+          }
+        ]
+      }
+    ]
+  }
+]
