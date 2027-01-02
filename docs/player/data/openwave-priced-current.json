@@ -1,0 +1,252 @@
+[
+  {
+    "id": "priced-current",
+    "title": "Can one bill predict U’s next thirteen readings?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f61b06afcbe3098e8b0893f71c5e7f510cd3005f/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/price_current/paired_time/README.md",
+    "preparation": "On a bounded Level 202 patch, start with opening 3. Let X and H try to pay at X’s ninth receipt, its twelfth, both or neither. Use separate copies for the purchases.",
+    "scope": "This retrospective test links a local work saving to a finite rhythm. Counts include repeated preparations. A classical cycle fits too. The bill gives no independent rest energy or frequency in seconds.",
+    "frames": [
+      {
+        "label": "Price the same job",
+        "substrate": "On a copy, X, C and D finish the same set of payments. A buyer gets a grant only after a refusal. X needs none.",
+        "observer": "Buyers C and D",
+        "clock": "Stop after the group containing U’s fifth receipt from P. Call this mark P5.",
+        "reading": "Each single launch saves one grant. Which buyer still needs a grant distinguishes the two launches. Read C first, then D.",
+        "values": [
+          {
+            "label": "No launch · C / D",
+            "value": "1 / 1"
+          },
+          {
+            "label": "Early · C / D",
+            "value": "0 / 1"
+          },
+          {
+            "label": "Late · C / D",
+            "value": "1 / 0"
+          },
+          {
+            "label": "Both · C / D",
+            "value": "0 / 0"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f61b06afcbe3098e8b0893f71c5e7f510cd3005f/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/CAPTURE.md"
+      },
+      {
+        "label": "Make the forecast",
+        "substrate": "Start an arrow pointing right if C needs a grant at P5, left otherwise. At each new mark turn it anticlockwise by one quarter per grant saved.",
+        "observer": "U · 65180",
+        "clock": "Alternate between the payments from P and S. Read S5, P6, S6, P7 in order.",
+        "reading": "Right or down predicts +1. Left or up predicts −1. With no saving predict zero. These are the first four forecasts.",
+        "values": [
+          {
+            "label": "No launch",
+            "value": "0 0 0 0"
+          },
+          {
+            "label": "Early",
+            "value": "+ + − −"
+          },
+          {
+            "label": "Late",
+            "value": "− − + +"
+          },
+          {
+            "label": "Both",
+            "value": "+ − + −"
+          }
+        ]
+      },
+      {
+        "label": "Read the two loops",
+        "substrate": "Leave the original release alone. At each mark compare 24 books. Count new payments around each loop in one direction minus those in reverse.",
+        "observer": "U and the loop observers",
+        "clock": "S5 closes the first group after P5. Each pair gives loop A then loop B.",
+        "reading": "Subtract B from A. The early launch gives +1 and the late launch gives −1. Both launches together give +1.",
+        "values": [
+          {
+            "label": "None · A, B",
+            "value": "−1, −1"
+          },
+          {
+            "label": "Early · A, B",
+            "value": "0, −1"
+          },
+          {
+            "label": "Late · A, B",
+            "value": "0, 1"
+          },
+          {
+            "label": "Both · A, B",
+            "value": "1, 0"
+          }
+        ]
+      },
+      {
+        "label": "Check the four signs",
+        "substrate": "Keep counting the difference A minus B on the untouched release. The two singles give opposite readings at all four marks.",
+        "observer": "U and the loop observers",
+        "clock": "Read S5, P6, S6, P7 again. Each sign has magnitude one.",
+        "reading": "All four sequences match the forecast. Launching twice changes the rate. The sign now flips at every mark.",
+        "values": [
+          {
+            "label": "No launch",
+            "value": "0 0 0 0"
+          },
+          {
+            "label": "Early",
+            "value": "+ + − −"
+          },
+          {
+            "label": "Late",
+            "value": "− − + +"
+          },
+          {
+            "label": "Both",
+            "value": "+ − + −"
+          }
+        ]
+      },
+      {
+        "label": "Count the turns",
+        "substrate": "Use the four axis directions of the measured pair as arrow positions. Assign both diagonal pairs (1, 1) and (−1, −1) to the right.",
+        "observer": "U and the loop observers",
+        "clock": "Compare each neighbouring pair of marks from P5 through S10.",
+        "reading": "All eleven turns per run match. The supplied arrow rule comes from a reference and one single launch. The totals include those examples.",
+        "values": [
+          {
+            "label": "No turn",
+            "value": "132"
+          },
+          {
+            "label": "Quarter turn",
+            "value": "264"
+          },
+          {
+            "label": "Half turn",
+            "value": "132"
+          },
+          {
+            "label": "Matching turns",
+            "value": "528"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f61b06afcbe3098e8b0893f71c5e7f510cd3005f/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/price_current/README.md"
+      },
+      {
+        "label": "Test U’s receipt clock",
+        "substrate": "U counts all incoming payments. Compare the dates of four successive group endings on the two single launches.",
+        "observer": "U · 65180",
+        "clock": "Read P5, S5, P6, S6. The dates count receipts from release.",
+        "reading": "One quarter turn takes one credit in some gaps and two in others. No constant rate per credit can give the same quarter turn over both gaps.",
+        "values": [
+          {
+            "label": "Early · credits",
+            "value": "14 15 17 19"
+          },
+          {
+            "label": "Late · credits",
+            "value": "14 16 17 18"
+          }
+        ]
+      },
+      {
+        "label": "Locate the halfway mark",
+        "substrate": "Seven observers follow matched payments through P22. Assume arrivals that reverse order together are tied and each directed passage takes a fixed time within a run.",
+        "observer": "U, P, S and four neighbours",
+        "clock": "Compare a return through S with the next return through P.",
+        "reading": "With a saving, S falls halfway between P marks. With no saving, gaps of 3 and 5 fit as well as 4 and 4 in example units. Later records enter this check.",
+        "values": [
+          {
+            "label": "Equal halves forced",
+            "value": "36"
+          },
+          {
+            "label": "Unequal halves fit",
+            "value": "12"
+          }
+        ]
+      },
+      {
+        "label": "Find the first failure",
+        "substrate": "Try all twelve launch instructions on two patches with two intake priorities. Keep the bill and detector fixed.",
+        "observer": "U and the loop observers",
+        "clock": "Compare A minus B at all thirteen marks from S5 through S11. Then extend the test at both ends.",
+        "reading": "All thirteen forecasts hold in every run. Starting one mark earlier gives four misses. At P12 half the raw forecasts fail, while twelve arrow forecasts fail.",
+        "values": [
+          {
+            "label": "Runs",
+            "value": "48"
+          },
+          {
+            "label": "Raw matches",
+            "value": "624 / 624"
+          },
+          {
+            "label": "P5 misses",
+            "value": "4"
+          },
+          {
+            "label": "P12 · raw / arrow",
+            "value": "24 / 12"
+          }
+        ]
+      },
+      {
+        "label": "Change the starting payments",
+        "substrate": "Use 96 starts without pulses. The original job now predicts only 18 turn rates. On fresh copies at P5 and P6 ask X, C, D and V for three payments each.",
+        "observer": "Four buyers compared with U",
+        "clock": "Subtract both bills from 12. Each unit left over predicts a quarter turn per mark.",
+        "reading": "The new purchase predicts all 96 rates. The counts repeat on both patches at both priorities. Each purchase uses a separate copy.",
+        "values": [
+          {
+            "label": "Old job · matches",
+            "value": "18 / 96"
+          },
+          {
+            "label": "No turn",
+            "value": "37"
+          },
+          {
+            "label": "Quarter turn",
+            "value": "5"
+          },
+          {
+            "label": "Half turn",
+            "value": "54"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f61b06afcbe3098e8b0893f71c5e7f510cd3005f/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/price_current/portable/README.md"
+      },
+      {
+        "label": "Leave out buyer V",
+        "substrate": "On starts 63 and 94, X, C and D need 1, 2 and 0 grants at both stops. Compare V’s bills to tell the starts apart.",
+        "observer": "V · 65166",
+        "clock": "Each pair gives V’s bill at P5 then P6.",
+        "reading": "The four buyers spend twelve grants across the copies on start 63 and ten on start 94. The first arrow stays fixed. The second reverses at every mark.",
+        "values": [
+          {
+            "label": "V on 63",
+            "value": "3 / 3"
+          },
+          {
+            "label": "V on 94",
+            "value": "2 / 2"
+          },
+          {
+            "label": "Turn on 63",
+            "value": "None"
+          },
+          {
+            "label": "Turn on 94",
+            "value": "Half"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f61b06afcbe3098e8b0893f71c5e7f510cd3005f/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/price_current/portable/README.md"
+      }
+    ]
+  }
+]
