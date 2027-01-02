@@ -1,0 +1,189 @@
+[
+  {
+    "id": "joint-current",
+    "title": "Do two loop currents turn together?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/4acebdf40a046a60a10a96039f53155c8b26f533/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/JOINT_CURRENT.md",
+    "preparation": "Opening 54 on a bounded Level 202 patch. Let the payments run freely. U counts arrivals from P and S separately. Compare 24 books after the run.",
+    "scope": "The order of two currents tests a diffusion model at matched receipt counts. A directed classical cycle also fits. The test supplies no duration in seconds, energy or wavelength.",
+    "paymentsLabel": "The first issue contributes −1 to loop B at S5. The last contributes +1 to A at P6. These linked entries show causal order. They need not carry the same unit.",
+    "payments": [
+      {
+        "from": 65173,
+        "to": 65266,
+        "door": 0,
+        "ordinal": 4,
+        "sendEntry": 22,
+        "receiveEntry": 21,
+        "sendCredit": 11,
+        "receiveCredit": 11
+      },
+      {
+        "from": 65266,
+        "to": 65173,
+        "door": 2,
+        "ordinal": 5,
+        "sendEntry": 25,
+        "receiveEntry": 25,
+        "sendCredit": 12,
+        "receiveCredit": 13
+      },
+      {
+        "from": 65173,
+        "to": 65178,
+        "door": 2,
+        "ordinal": 5,
+        "sendEntry": 27,
+        "receiveEntry": 26,
+        "sendCredit": 14,
+        "receiveCredit": 13
+      },
+      {
+        "from": 65178,
+        "to": 65183,
+        "door": 1,
+        "ordinal": 5,
+        "sendEntry": 30,
+        "receiveEntry": 29,
+        "sendCredit": 15,
+        "receiveCredit": 15
+      },
+      {
+        "from": 65183,
+        "to": 65180,
+        "door": 1,
+        "ordinal": 5,
+        "sendEntry": 30,
+        "receiveEntry": 31,
+        "sendCredit": 15,
+        "receiveCredit": 15
+      }
+    ],
+    "frames": [
+      {
+        "label": "Read the currents",
+        "substrate": "U receives payments from P (65157) and S (65171). For each intake, trace new issues in its past through matched receipts.",
+        "observer": "U · 65180 and 23 other observers",
+        "clock": "P5 is U’s fifth receipt from P. Start the count at the preceding S intake. For loops A and B, subtract reverse issues from forward issues.",
+        "reading": "The two numbers turn by a quarter cycle per mark. These four pairs repeat three times.",
+        "values": [
+          {
+            "label": "P5",
+            "value": "(-1, 0)"
+          },
+          {
+            "label": "S5",
+            "value": "(0, -1)"
+          },
+          {
+            "label": "P6",
+            "value": "(1, 0)"
+          },
+          {
+            "label": "S6",
+            "value": "(0, 1)"
+          }
+        ]
+      },
+      {
+        "label": "Reverse the order",
+        "substrate": "Count four starting positions equally on this one release. The signed words of each loop alone have the same counts in reverse.",
+        "observer": "U and the loop observers",
+        "clock": "Multiply A by the next B and average. Exchange the two loops and repeat.",
+        "reading": "The two averages have opposite signs. Their difference measures the direction of the turn.",
+        "values": [
+          {
+            "label": "A then B",
+            "value": "1/2"
+          },
+          {
+            "label": "B then A",
+            "value": "-1/2"
+          },
+          {
+            "label": "Difference",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Compare a different opening",
+        "substrate": "Keep the same two loops and receipt rule. Open case 3 without a launch.",
+        "observer": "U · 65180",
+        "clock": "Read the first two pairs again. In this control each pair simply changes sign.",
+        "reading": "Both openings give repeating readings. The control has no turn.",
+        "values": [
+          {
+            "label": "Case 3 · P5",
+            "value": "(1, 1)"
+          },
+          {
+            "label": "Case 3 · S5",
+            "value": "(-1, -1)"
+          },
+          {
+            "label": "Turns each time",
+            "value": "5"
+          },
+          {
+            "label": "Alternates only",
+            "value": "91"
+          }
+        ]
+      },
+      {
+        "label": "Predict later marks",
+        "substrate": "U writes one when 65183 also pays in the intake. On opening 54 the first turn predicts a change between P9 and P10.",
+        "observer": "U · 65180",
+        "clock": "Read P9, S9, P10, S10. Test the turn forecast separately on twelve pulse plans with nine extra books each.",
+        "reading": "All eleven turns match the pulse forecast on both patches and both receiving priorities. One plan starts off the circle. On the small sphere the forecast soon fails.",
+        "values": [
+          {
+            "label": "U · opening 54",
+            "value": "0011"
+          },
+          {
+            "label": "Patch runs matching",
+            "value": "48"
+          },
+          {
+            "label": "Level 5 matching",
+            "value": "0"
+          },
+          {
+            "label": "Level 5 runs",
+            "value": "24"
+          }
+        ]
+      },
+      {
+        "label": "Check diffusion",
+        "substrate": "Use loop A on opening 54. Allow different positive self-adjoint diffusion steps between P and S and between S and P, with a common inner product.",
+        "observer": "U and the loop observers",
+        "clock": "Average A times itself two marks later over the four starts. The model requires at least −1/8 of the zero-lag value.",
+        "reading": "The measured correlation lies below the bound. A classical cycle still fits the order.",
+        "values": [
+          {
+            "label": "Zero lag",
+            "value": "1/2"
+          },
+          {
+            "label": "Two marks",
+            "value": "-1/2"
+          },
+          {
+            "label": "Lower bound",
+            "value": "-1/16"
+          },
+          {
+            "label": "Shortfall",
+            "value": "7/16"
+          }
+        ]
+      }
+    ]
+  }
+]

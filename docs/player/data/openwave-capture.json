@@ -1,0 +1,209 @@
+[
+  {
+    "id": "capture",
+    "title": "Can three buyers finish the same payment with fewer grants?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/4acebdf40a046a60a10a96039f53155c8b26f533/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/CAPTURE.md",
+    "preparation": "Opening 3 on a bounded Level 202 patch. At 65176’s receipt 9 or 12, launch a two-payment pulse. Try neither, early, late and both. Use a fresh copy at each mark on U’s book.",
+    "scope": "These prices measure the grants needed for a particular purchase. The three buyers finish with matching doors and one resident each. Their savings depend on which jobs are included. No universal rest energy follows.",
+    "paymentsLabel": "At the fifth mark with both pulses, D pays C and C later pays U. Both payments belong to the same purchase. Neither needs a grant.",
+    "payments": [
+      {
+        "from": 65178,
+        "to": 65183,
+        "door": 1,
+        "ordinal": 6,
+        "sendEntry": 30,
+        "receiveEntry": 30,
+        "sendCredit": 14,
+        "receiveCredit": 16
+      },
+      {
+        "from": 65183,
+        "to": 65180,
+        "door": 1,
+        "ordinal": 6,
+        "sendEntry": 32,
+        "receiveEntry": 29,
+        "sendCredit": 16,
+        "receiveCredit": 15
+      }
+    ],
+    "frames": [
+      {
+        "label": "Set one finish line",
+        "substrate": "U stops at its fifth receipt from 65157. X, D and C are buyers 65176, 65178 and 65183. Ask X for one job, D for two, then C until it pays U at the agreed count. Finish with two jobs at X and one at D.",
+        "observer": "C · 65183 and U · 65180",
+        "clock": "Match the payment at both ends. Count issues at C and receipts at U.",
+        "reading": "In all four settings C’s sixteenth issue is U’s fifteenth receipt. Each buyer finishes with one resident and its own door in the same position across settings.",
+        "values": [
+          {
+            "label": "C issue",
+            "value": "16"
+          },
+          {
+            "label": "U receipt",
+            "value": "15"
+          },
+          {
+            "label": "Buyers",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "label": "Count grants",
+        "substrate": "Run all three buyers on one copy. After a refusal add one grant at that buyer and retry the job.",
+        "observer": "65176, 65178 and 65183",
+        "clock": "Keep the fifth mark fixed and count grants across the three buyers.",
+        "reading": "Either single pulse replaces one grant. With both pulses, the buyers complete the purchase without a grant.",
+        "values": [
+          {
+            "label": "Neither",
+            "value": "2"
+          },
+          {
+            "label": "Early",
+            "value": "1"
+          },
+          {
+            "label": "Late",
+            "value": "1"
+          },
+          {
+            "label": "Both",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Which buyer needs help?",
+        "substrate": "Keep the two single launches separate. Use fresh copies at U’s fifth and sixth receipts from 65157.",
+        "observer": "C · 65183 and D · 65178",
+        "clock": "Read C’s price first and D’s second. X needs no grants.",
+        "reading": "The bill stays at one. The buyer needing the grant switches at the next mark and depends on the launch.",
+        "values": [
+          {
+            "label": "Early P5",
+            "value": "0 / 1"
+          },
+          {
+            "label": "Early P6",
+            "value": "1 / 0"
+          },
+          {
+            "label": "Late P5",
+            "value": "1 / 0"
+          },
+          {
+            "label": "Late P6",
+            "value": "0 / 1"
+          }
+        ]
+      },
+      {
+        "label": "Change the order of arrivals",
+        "substrate": "Check twelve launch plans at three receiving priorities. In the third, X and D each read their outside payer last.",
+        "observer": "U · 65180 and its Level 5 counterpart 2034",
+        "clock": "Read P5 through P9 on two Level 202 patches, and P5 and P6 on a complete Level 5 sphere.",
+        "reading": "The same payment test works throughout. Each mark prices a separate purchase, so the savings cannot simply be added across marks.",
+        "values": [
+          {
+            "label": "Level 202",
+            "value": "360"
+          },
+          {
+            "label": "Level 5",
+            "value": "72"
+          },
+          {
+            "label": "Outside payer last",
+            "value": "144"
+          },
+          {
+            "label": "Tests",
+            "value": "432"
+          }
+        ]
+      },
+      {
+        "label": "Add two more buyers",
+        "substrate": "After the same purchase, ask U and V for three jobs each. Keep the same grant rule.",
+        "observer": "U · 65180 and V · 65166",
+        "clock": "Count all five buyers’ grants. Compare the additional bill at P5 with each original price.",
+        "reading": "The total is four in every test. U and V finish at different doors across the settings, so the extended purchases have different final conditions.",
+        "values": [
+          {
+            "label": "Extra, neither",
+            "value": "2"
+          },
+          {
+            "label": "Extra, early",
+            "value": "3"
+          },
+          {
+            "label": "Extra, late",
+            "value": "3"
+          },
+          {
+            "label": "Extra, both",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Restore all seven buyers",
+        "substrate": "Continue the three-buyer purchase. Finish a fixed outgoing count at each of the seven buyers. All end at one resident with the same doors across the launches.",
+        "observer": "The seven buyers",
+        "clock": "Record the extra grants needed after the first purchase. Add that amount to the original bill.",
+        "reading": "Every complete bill is 29. The saving at the first three buyers is exactly offset in the rest of the purchase.",
+        "values": [
+          {
+            "label": "Extra, neither",
+            "value": "27"
+          },
+          {
+            "label": "Extra, early",
+            "value": "28"
+          },
+          {
+            "label": "Extra, late",
+            "value": "28"
+          },
+          {
+            "label": "Extra, both",
+            "value": "29"
+          }
+        ]
+      },
+      {
+        "label": "Try a later launch",
+        "substrate": "Move the last launch to X’s receipt 15 or 18. Test the three-buyer bill after eight free readings. Keep the same rule and change how far the initial preparation extends.",
+        "observer": "U and the three buyers",
+        "clock": "At P11 or P12 expect one grant saved for one launch, two for the double. Count matches in 16 tests at each radius.",
+        "reading": "The larger preparation recovers four missed prices. Bringing the edge inward fails to move the first error earlier.",
+        "values": [
+          {
+            "label": "Radius 23",
+            "value": "12"
+          },
+          {
+            "label": "Radius 25",
+            "value": "12"
+          },
+          {
+            "label": "Radius 26",
+            "value": "16"
+          },
+          {
+            "label": "Tests each",
+            "value": "16"
+          }
+        ]
+      }
+    ]
+  }
+]
