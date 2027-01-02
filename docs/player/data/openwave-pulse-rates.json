@@ -1,0 +1,337 @@
+[
+  {
+    "id": "pulse-rates",
+    "title": "Does a later pulse end on the same clock mark?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/55d57c82969fb75f9fb1a81c76e432e046450a25/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/PULSE_RATES.md",
+    "preparation": "Opening 3 on a bounded Level 202 patch. At receipt 3 or 9, 65176 pays 65165, who pays 65166. Release without further commands. Compare the two recorded histories.",
+    "scope": "The cycle counts use local order alone. The timing fit assumes simultaneous arrivals within an intake, waits set by the payers and fixed travel times per direction. Comparing rates across launches also requires those delays to carry over.",
+    "paymentsLabel": "Early pulse. After the alternating count ends, follow the two returns from P12 to P13 through 65171 and 65157.",
+    "payments": [
+      {
+        "from": 65180,
+        "to": 65171,
+        "door": 2,
+        "ordinal": 12,
+        "sendEntry": 71,
+        "receiveEntry": 69,
+        "sendCredit": 35,
+        "receiveCredit": 35
+      },
+      {
+        "from": 65171,
+        "to": 65180,
+        "door": 0,
+        "ordinal": 12,
+        "sendEntry": 71,
+        "receiveEntry": 72,
+        "sendCredit": 36,
+        "receiveCredit": 36
+      },
+      {
+        "from": 65180,
+        "to": 65157,
+        "door": 0,
+        "ordinal": 13,
+        "sendEntry": 73,
+        "receiveEntry": 73,
+        "sendCredit": 36,
+        "receiveCredit": 37
+      },
+      {
+        "from": 65157,
+        "to": 65180,
+        "door": 2,
+        "ordinal": 13,
+        "sendEntry": 76,
+        "receiveEntry": 75,
+        "sendCredit": 38,
+        "receiveCredit": 38
+      }
+    ],
+    "frames": [
+      {
+        "label": "Launch on receipt 3",
+        "substrate": "At 65180 label each payment from 65157 by its number, starting at P1.",
+        "observer": "65180",
+        "clock": "Count outgoing payments between consecutive P marks. A cycle consists of four jobs followed by two.",
+        "reading": "The count alternates for five cycles. At P12 the next interval has three jobs again.",
+        "values": [
+          {
+            "label": "Start",
+            "value": "P2"
+          },
+          {
+            "label": "Cycles",
+            "value": "5"
+          },
+          {
+            "label": "Stop",
+            "value": "P12"
+          },
+          {
+            "label": "Jobs after stop",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "label": "Launch on receipt 9",
+        "substrate": "Keep the same two launch payments. Change when the first sender acts.",
+        "observer": "65180",
+        "clock": "After the alternation starts, find the first interval with three jobs.",
+        "reading": "This run starts two intervals later but ends at the same mark. The observed lifetime drops by one cycle.",
+        "values": [
+          {
+            "label": "Start",
+            "value": "P4"
+          },
+          {
+            "label": "Cycles",
+            "value": "4"
+          },
+          {
+            "label": "Stop",
+            "value": "P12"
+          },
+          {
+            "label": "Jobs after stop",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "label": "Check the clock beyond P12",
+        "substrate": "Match each payment in fifteen books. Follow the return through 65171 and then the return through 65157.",
+        "observer": "65180 and fourteen neighbours",
+        "clock": "Compare each gap to the gap two places later. Allow different waits for different sets of payers.",
+        "reading": "With these timing assumptions the two gaps keep repeating. The full P interval stays regular after the signal ends.",
+        "values": [
+          {
+            "label": "Gaps checked",
+            "value": "58"
+          },
+          {
+            "label": "P intervals",
+            "value": "29"
+          },
+          {
+            "label": "Books",
+            "value": "15"
+          }
+        ]
+      },
+      {
+        "label": "Keep unequal gaps",
+        "substrate": "On the second patch share the wait and flight durations across four single launches. Use arbitrary time units.",
+        "observer": "65180",
+        "clock": "Compare the two parts of each interval under one allowed timing assignment.",
+        "reading": "The two parts can differ. The oscillation takes two full P intervals in this fit.",
+        "values": [
+          {
+            "label": "First gap",
+            "value": "4095"
+          },
+          {
+            "label": "Second gap",
+            "value": "4097"
+          },
+          {
+            "label": "One cycle",
+            "value": "16384"
+          }
+        ]
+      },
+      {
+        "label": "Remove three books",
+        "substrate": "On the second patch use the launch at 9. Omit 64130, 65158 and 64140 from the comparison.",
+        "observer": "65180 and eleven neighbours",
+        "clock": "Leave their payments visible. Compare spans from P1 to P3, P2 to P4 and P3 to P5.",
+        "reading": "The shorter record admits this unequal timing near launch. Equal spans still fit too.",
+        "values": [
+          {
+            "label": "P1 to P3",
+            "value": "16384"
+          },
+          {
+            "label": "P2 to P4",
+            "value": "16384"
+          },
+          {
+            "label": "P3 to P5",
+            "value": "16385"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "passive-current",
+    "title": "Can two delivered bits predict seven loop currents?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/55d57c82969fb75f9fb1a81c76e432e046450a25/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/PASSIVE_CURRENT.md",
+    "preparation": "Compare 96 passive openings on each bounded Level 202 patch. Read the marks carried by ordinary payments. Pool 24 local books to check the seven signed currents.",
+    "scope": "A retrospective comparison on each receiver’s own history. Equal weights on two starting positions are supplied. A phase swap also fits the alternating sign. The data give no propagation speed or particle energy.",
+    "paymentsLabel": "Opening 1. Follow the third payment from 65180 to 65157 and the third from 65157 to 65180. The first completes the sign reading at 65157.",
+    "payments": [
+      {
+        "from": 65180,
+        "to": 65157,
+        "door": 0,
+        "ordinal": 3,
+        "sendEntry": 13,
+        "receiveEntry": 13,
+        "sendCredit": 6,
+        "receiveCredit": 7
+      },
+      {
+        "from": 65157,
+        "to": 65180,
+        "door": 2,
+        "ordinal": 3,
+        "sendEntry": 16,
+        "receiveEntry": 15,
+        "sendCredit": 8,
+        "receiveCredit": 8
+      }
+    ],
+    "frames": [
+      {
+        "label": "Keep the delivered bits",
+        "substrate": "Use opening 1. On payments two and three from 65161, look for marks 64772 and 64768 respectively.",
+        "observer": "65248",
+        "clock": "Subtract the second payment’s bit from the third payment’s bit.",
+        "reading": "A separate pair of bits at 65157 gives the same sign. Without marks, 65248 sees the same payments through the eleventh arrival from 65161 on every opening.",
+        "values": [
+          {
+            "label": "Second",
+            "value": "0"
+          },
+          {
+            "label": "Third",
+            "value": "1"
+          },
+          {
+            "label": "Sign",
+            "value": "1"
+          },
+          {
+            "label": "Bare records",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Check all openings",
+        "substrate": "At 65157 look for marks 65266 and 65268 on payments two and three from 65180.",
+        "observer": "65157 and 65248",
+        "clock": "At 65157 subtract the third bit from the second. Compare signs across the two books.",
+        "reading": "The readers agree every time. Five openings give a nonzero sign.",
+        "values": [
+          {
+            "label": "Positive",
+            "value": "2"
+          },
+          {
+            "label": "Zero",
+            "value": "91"
+          },
+          {
+            "label": "Negative",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "label": "Predict the central current",
+        "substrate": "On opening 1 pool the books. Close each interval at the end of an intake from 65161. On the central loop subtract new backward payments from forward payments.",
+        "observer": "65248",
+        "clock": "For intervals four through seven use the delivered sign on even intervals and its negative on odd intervals.",
+        "reading": "All four predictions agree. The same rule with the opposite sign applies to the three negative openings.",
+        "values": [
+          {
+            "label": "Forecast",
+            "value": "1, -1, 1, -1"
+          },
+          {
+            "label": "Measured",
+            "value": "1, -1, 1, -1"
+          }
+        ]
+      },
+      {
+        "label": "Compare the seven loops",
+        "substrate": "Return to opening 1. Count new forward issues minus reverse issues on each loop between the fourth and fifth local marks.",
+        "observer": "65180, 65248 and 65157",
+        "clock": "Use payments from 65157, 65161 and 65180 respectively. Sum the seven squared currents in each reader’s recorded past.",
+        "reading": "The sums differ because each clock collects a different history. The central loop alone is quiet for 65180 and active for 65248.",
+        "values": [
+          {
+            "label": "65180",
+            "value": "3"
+          },
+          {
+            "label": "65248",
+            "value": "4"
+          },
+          {
+            "label": "65157",
+            "value": "7"
+          }
+        ]
+      },
+      {
+        "label": "Check a later correlation",
+        "substrate": "Use the first neighbouring loop at 65180. Start at mark four or five with equal weight on each opening.",
+        "observer": "65180",
+        "clock": "Average products at successive lags. Fit the ratio on lags zero and one and predict lag four.",
+        "reading": "The negative first lag rules out a positive transfer for the signed reading. Squaring leaves only the opening class.",
+        "values": [
+          {
+            "label": "Lag one",
+            "value": "-5/96"
+          },
+          {
+            "label": "Lag four forecast",
+            "value": "5/96"
+          },
+          {
+            "label": "Lag four",
+            "value": "5/96"
+          },
+          {
+            "label": "Squared lag one",
+            "value": "5/96"
+          }
+        ]
+      },
+      {
+        "label": "Try one more interval",
+        "substrate": "For each clock predict the seven currents by reversing their signs at every successive step.",
+        "observer": "Three readers",
+        "clock": "Compare the predictions from the eleventh mark to the twelfth. Count misses across openings.",
+        "reading": "Through interval ten the rule works for all three. One interval later two readers see departures.",
+        "values": [
+          {
+            "label": "65180 misses",
+            "value": "28"
+          },
+          {
+            "label": "65248 misses",
+            "value": "73"
+          },
+          {
+            "label": "65157 misses",
+            "value": "0"
+          }
+        ]
+      }
+    ]
+  }
+]
