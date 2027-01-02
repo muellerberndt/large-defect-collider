@@ -1,0 +1,308 @@
+[
+  {
+    "id": "silent-turn",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "title": "Can C tell two preparations apart after both sides answer alike?",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d97d3248ff8f584557d4f4289ebcde84d5846b03/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/price_current/resting_pair/rim/probe/crossing/README.md",
+    "preparation": "On a bounded Level 202 patch, compare fresh replies at the same stop on U’s clock. Connect the two groups, then swap two requests.",
+    "scope": "OW-03 and OW-30 need a way to read phase. A remembered door explains these replies. The test establishes no quantum measurement, free matter clock or frequency–wavelength relation.",
+    "frames": [
+      {
+        "label": "Fix the same stop",
+        "substrate": "Use both captures on opening 54. Give six extra units to 62094 on one copy and to 65244 on another. Let each run freely.",
+        "observer": "U · 65180",
+        "clock": "Count nine payments from P (65157). Stop after U’s next payment to S (65171) and the receipts from that service.",
+        "reading": "U has identical records at both stops. Each test starts on a fresh copy here.",
+        "values": [
+          {
+            "label": "Extra units",
+            "value": "6"
+          },
+          {
+            "label": "P receipts",
+            "value": "9"
+          },
+          {
+            "label": "U’s entry",
+            "value": "52"
+          },
+          {
+            "label": "U’s credit",
+            "value": "25"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f062d6c966e1eebc3d9ac796fb8c7cf36943b80c/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/price_current/resting_pair/rim/probe/crossing/PLAN.md"
+      },
+      {
+        "label": "Ask each side alone",
+        "substrate": "Offer one job per letter. Keep new payments and refusals. Ask U, X, C and H on one copy or V, Y and D on another. The other side can receive but cannot answer.",
+        "observer": "C · 65183 and D · 65178",
+        "clock": "Compare only new replies, without old entries or ticket numbers. Ask X X C on the left. Ask D D on the right.",
+        "reading": "C pays U and D refuses twice in either preparation. Even comparing both new books gives the same answers.",
+        "values": [
+          {
+            "label": "62094 · C",
+            "value": "Pays U"
+          },
+          {
+            "label": "65244 · C",
+            "value": "Pays U"
+          },
+          {
+            "label": "62094 · D",
+            "value": "Refuses twice"
+          },
+          {
+            "label": "65244 · D",
+            "value": "Refuses twice"
+          }
+        ]
+      },
+      {
+        "label": "Can more offers help?",
+        "substrate": "Try Y D V D Y on the right. Y can pay once, to 65252 outside the group. V and D have nothing to spend.",
+        "observer": "Y · 65163 and D · 65178",
+        "clock": "After Y pays, no one on this side can pay again. On the left all four stations start with matching funds and next doors.",
+        "reading": "Every isolated sequence therefore agrees, even if each answer chooses the next request. D’s earlier book can already distinguish the two preparations.",
+        "values": [
+          {
+            "label": "Y’s first payment",
+            "value": "65252"
+          },
+          {
+            "label": "V’s payments",
+            "value": "0"
+          },
+          {
+            "label": "D’s payments",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Let H reach V",
+        "substrate": "Now connect the groups. Offer C H H V Y Y D C without adding funds. C first pays U. H’s second payment reaches V.",
+        "observer": "D · 65178 and C · 65183",
+        "clock": "V pays Y. Y’s second payment reaches D. Compare where D pays on request seven and whether C can now pay on request eight.",
+        "reading": "Only a payment from D to C lets C pay X. C’s last answer distinguishes the two preparations.",
+        "values": [
+          {
+            "label": "62094 · D pays",
+            "value": "65173"
+          },
+          {
+            "label": "65244 · D pays",
+            "value": "C"
+          },
+          {
+            "label": "62094 · C’s reply",
+            "value": "Refusal"
+          },
+          {
+            "label": "65244 · C’s reply",
+            "value": "X"
+          }
+        ]
+      },
+      {
+        "label": "Follow the receipts",
+        "substrate": "Choose 65244 on opening 54. Open Matched payments to follow H → V → Y → D → C → X. Y’s first payment goes elsewhere.",
+        "observer": "C · 65183 and X · 65176",
+        "clock": "C records the receipt from D and then its payment to X. X confirms that payment in its own book.",
+        "reading": "The entry numbers belong to separate books. Each station counts only its own receipts as credits.",
+        "values": [
+          {
+            "label": "C receives · entry",
+            "value": "55"
+          },
+          {
+            "label": "C pays · entry",
+            "value": "56"
+          },
+          {
+            "label": "X receives · entry",
+            "value": "55"
+          },
+          {
+            "label": "X’s credit",
+            "value": "28"
+          }
+        ]
+      },
+      {
+        "label": "Ask V one offer earlier",
+        "substrate": "Swap requests three and four. Use C H V H Y Y D C. Continue after every refusal.",
+        "observer": "V · 65166 and C · 65183",
+        "clock": "V refuses before H pays it. The first eight requests give V no further chance to pay Y.",
+        "reading": "Y cannot reach D. Both D and C refuse their final offers on both copies.",
+        "values": [
+          {
+            "label": "62094 · D’s reply",
+            "value": "Refusal"
+          },
+          {
+            "label": "65244 · D’s reply",
+            "value": "Refusal"
+          },
+          {
+            "label": "62094 · C’s reply",
+            "value": "Refusal"
+          },
+          {
+            "label": "65244 · C’s reply",
+            "value": "Refusal"
+          }
+        ]
+      },
+      {
+        "label": "Continue after the swap",
+        "substrate": "Keep the same copy after request eight. Add no funds. Ask V Y D in that order.",
+        "observer": "V · 65166 and D · 65178",
+        "clock": "Calculate the next three replies from the stopped books. V still has H’s payment. V pays Y, then Y pays D.",
+        "reading": "The swap postpones the difference. On request eleven D again pays different recipients. Only one payment reaches C.",
+        "values": [
+          {
+            "label": "62094 · D pays",
+            "value": "65173"
+          },
+          {
+            "label": "65244 · D pays",
+            "value": "C"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d97d3248ff8f584557d4f4289ebcde84d5846b03/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/price_current/resting_pair/rim/probe/crossing/CONTROL.md"
+      },
+      {
+        "label": "How short can the test be?",
+        "substrate": "Start again at the same stop. Drop C’s two offers and try H H V Y Y D. No extra grants.",
+        "observer": "D · 65178",
+        "clock": "D now pays on request six in both preparations. Only the recipient changes.",
+        "reading": "Checking all reachable replies on these seven stations gives two minimum lengths. The first difference in recipient needs six requests. The first difference between payment and refusal needs eight.",
+        "values": [
+          {
+            "label": "62094 · D pays",
+            "value": "65173"
+          },
+          {
+            "label": "65244 · D pays",
+            "value": "C"
+          },
+          {
+            "label": "Recipient",
+            "value": "6 offers"
+          },
+          {
+            "label": "Success",
+            "value": "8 offers"
+          }
+        ]
+      },
+      {
+        "label": "Give D one unit",
+        "substrate": "Return to the original stop. On a separate copy grant D one unit and ask D alone to pay once.",
+        "observer": "D · 65178",
+        "clock": "Compare D’s recipient with request seven in the connected test. Check D’s earlier payment count in the old book on opening 54.",
+        "reading": "One earlier payment advances D’s next door. Ordinary local memory explains the difference. The new grant makes it readable without a relay.",
+        "values": [
+          {
+            "label": "62094 · earlier",
+            "value": "28"
+          },
+          {
+            "label": "65244 · earlier",
+            "value": "29"
+          },
+          {
+            "label": "62094 · D pays",
+            "value": "65173"
+          },
+          {
+            "label": "65244 · D pays",
+            "value": "C"
+          }
+        ]
+      },
+      {
+        "label": "Let U listen instead",
+        "substrate": "Leave the free copies untouched. Repeat the comparison on openings 71 and 84 with the same stop and requests.",
+        "observer": "U · 65180",
+        "clock": "After paying S, U first hears C and S together. Who arrives with P at its tenth payment to U?",
+        "reading": "All three openings agree. They repeat the same seven local payment conditions. The comparison was chosen on 54 and applies to this pair of preparations.",
+        "values": [
+          {
+            "label": "62094 · P10",
+            "value": "P alone"
+          },
+          {
+            "label": "65244 · P10",
+            "value": "P and S"
+          },
+          {
+            "label": "Opening 71",
+            "value": "2 of 2"
+          },
+          {
+            "label": "Opening 84",
+            "value": "2 of 2"
+          }
+        ]
+      }
+    ],
+    "payments": [
+      {
+        "from": 65165,
+        "to": 65166,
+        "door": 1,
+        "ordinal": 9,
+        "sendEntry": 55,
+        "receiveEntry": 58,
+        "sendCredit": 28,
+        "receiveCredit": 28
+      },
+      {
+        "from": 65166,
+        "to": 65163,
+        "door": 0,
+        "ordinal": 11,
+        "sendEntry": 59,
+        "receiveEntry": 58,
+        "sendCredit": 28,
+        "receiveCredit": 30
+      },
+      {
+        "from": 65163,
+        "to": 65178,
+        "door": 0,
+        "ordinal": 10,
+        "sendEntry": 60,
+        "receiveEntry": 58,
+        "sendCredit": 30,
+        "receiveCredit": 29
+      },
+      {
+        "from": 65178,
+        "to": 65183,
+        "door": 1,
+        "ordinal": 10,
+        "sendEntry": 59,
+        "receiveEntry": 55,
+        "sendCredit": 29,
+        "receiveCredit": 28
+      },
+      {
+        "from": 65183,
+        "to": 65176,
+        "door": 2,
+        "ordinal": 10,
+        "sendEntry": 56,
+        "receiveEntry": 55,
+        "sendCredit": 28,
+        "receiveCredit": 28
+      }
+    ],
+    "paymentsLabel": "Opening 54 with six extra units at 65244. Follow requests 3, 4, 6, 7 and 8. Request 5 pays 65252 off this route."
+  }
+]
