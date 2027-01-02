@@ -1,0 +1,329 @@
+[
+  {
+    "id": "remote-work",
+    "rows": [
+      "OW-02",
+      "OW-04"
+    ],
+    "title": "Can two settled changes buy one job at a remote receiver?",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/abc641e47cc54e81ec07697d25191a61485fd027/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/README.md",
+    "preparation": "Use ordinary settlement with every working station occupied. Earlier payments change the next doors at two separated sites. Worker 16 counts the arrivals of a later free flight.",
+    "scope": "OW-02 tests anchored work. OW-04 supplies the freely travelling response until collection. The site selection, collector and job are part of the apparatus.",
+    "frames": [
+      {
+        "label": "Choose the job first",
+        "substrate": "On a settled Level 0 sphere, worker 16 asks for three receipts during a single free flight. Each bid must clear before the test pulse.",
+        "observer": "16 · count new receipts",
+        "clock": "Open the test window after bidding. Only incoming payments during the probe count. The flight ends at collection.",
+        "reading": "The earlier changes are at two other workers. The receiver sees neither of their doors.",
+        "values": [
+          {
+            "label": "Openings tested",
+            "value": "256"
+          },
+          {
+            "label": "Eligible openings",
+            "value": "12"
+          },
+          {
+            "label": "Eligible pairs",
+            "value": "19"
+          }
+        ]
+      },
+      {
+        "label": "Try the cheaper route",
+        "substrate": "On the pilot opening 4 give one unit to 34 and one to 36. After settlement release a single pulse from 0.",
+        "observer": "16 · pilot",
+        "clock": "The pair gives three receipts. Either single gives at most one. Try paying elsewhere.",
+        "reading": "A single bid at either 16 or 24 already buys the job. The pilot fails the price test.",
+        "values": [
+          {
+            "label": "Blank",
+            "value": "0"
+          },
+          {
+            "label": "34 only",
+            "value": "1"
+          },
+          {
+            "label": "36 only",
+            "value": "0"
+          },
+          {
+            "label": "Both",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "label": "Keep the original launcher",
+        "substrate": "On opening 355 fund 32, 35, both or neither. Each extra unit leaves immediately. Launch from 0.",
+        "observer": "16 · credits 92–95 on the pair",
+        "clock": "With both earlier payments the receiver hears from 5, 27, 19 and 5. No one-unit bid cleared in advance can buy the third receipt from the blank.",
+        "reading": "One of the 19 pairs passes this test. With simultaneous bidding, 13 cheaper offers work here.",
+        "values": [
+          {
+            "label": "Blank",
+            "value": "2"
+          },
+          {
+            "label": "32 only",
+            "value": "2"
+          },
+          {
+            "label": "35 only",
+            "value": "2"
+          },
+          {
+            "label": "Both",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Follow one flight",
+        "substrate": "In the wider survey take opening 374. Give one unit each at 32 and 37. After both have cleared launch at 1. Watch the closing stretch in Payments.",
+        "observer": "16 · start at credit 93",
+        "clock": "No receipts on the blank or either single. Two units at the same site also give none. With one at each, the flight continues through both sites.",
+        "reading": "Even counting every receipt from a competing one-unit bid and the probe together, the most worker 16 could get was two.",
+        "values": [
+          {
+            "label": "Credit 94",
+            "value": "from 27"
+          },
+          {
+            "label": "Credit 95",
+            "value": "from 5"
+          },
+          {
+            "label": "Credit 96",
+            "value": "from 19"
+          },
+          {
+            "label": "Total payments",
+            "value": "110"
+          }
+        ]
+      },
+      {
+        "label": "Measure what the pair saves",
+        "substrate": "On each copy buy the same three receipts. A missing grant can be supplied at its original site. Try all 38 one-grant alternatives too.",
+        "observer": "16 · minimum additional grants",
+        "clock": "Each single saves one grant. Use that as the 511 keV anchor. The pair saves two, equivalent to 1,022 keV for this job.",
+        "reading": "Of 665 tests, 33 give these prices and 13 survive the extra timing check. The energy scale is supplied. Inertia and identification as an electron remain open.",
+        "values": [
+          {
+            "label": "Neither",
+            "value": "2"
+          },
+          {
+            "label": "32 only",
+            "value": "1"
+          },
+          {
+            "label": "37 only",
+            "value": "1"
+          },
+          {
+            "label": "Both",
+            "value": "0"
+          }
+        ]
+      }
+    ],
+    "payments": [
+      {
+        "from": 37,
+        "to": 26,
+        "door": 2,
+        "ordinal": 20,
+        "sendEntry": 114,
+        "receiveEntry": 162,
+        "sendCredit": 55,
+        "receiveCredit": 80
+      },
+      {
+        "from": 26,
+        "to": 25,
+        "door": 2,
+        "ordinal": 28,
+        "sendEntry": 163,
+        "receiveEntry": 160,
+        "sendCredit": 80,
+        "receiveCredit": 79
+      },
+      {
+        "from": 25,
+        "to": 32,
+        "door": 1,
+        "ordinal": 28,
+        "sendEntry": 161,
+        "receiveEntry": 113,
+        "sendCredit": 79,
+        "receiveCredit": 55
+      },
+      {
+        "from": 32,
+        "to": 21,
+        "door": 2,
+        "ordinal": 20,
+        "sendEntry": 114,
+        "receiveEntry": 160,
+        "sendCredit": 55,
+        "receiveCredit": 79
+      },
+      {
+        "from": 21,
+        "to": 6,
+        "door": 0,
+        "ordinal": 28,
+        "sendEntry": 161,
+        "receiveEntry": 190,
+        "sendCredit": 79,
+        "receiveCredit": 94
+      },
+      {
+        "from": 6,
+        "to": 9,
+        "door": 0,
+        "ordinal": 33,
+        "sendEntry": 191,
+        "receiveEntry": 190,
+        "sendCredit": 94,
+        "receiveCredit": 94
+      },
+      {
+        "from": 9,
+        "to": 24,
+        "door": 1,
+        "ordinal": 33,
+        "sendEntry": 191,
+        "receiveEntry": 160,
+        "sendCredit": 94,
+        "receiveCredit": 79
+      },
+      {
+        "from": 24,
+        "to": 27,
+        "door": 0,
+        "ordinal": 28,
+        "sendEntry": 161,
+        "receiveEntry": 160,
+        "sendCredit": 79,
+        "receiveCredit": 79
+      },
+      {
+        "from": 27,
+        "to": 16,
+        "door": 0,
+        "ordinal": 28,
+        "sendEntry": 161,
+        "receiveEntry": 190,
+        "sendCredit": 79,
+        "receiveCredit": 94
+      },
+      {
+        "from": 16,
+        "to": 5,
+        "door": 2,
+        "ordinal": 33,
+        "sendEntry": 191,
+        "receiveEntry": 204,
+        "sendCredit": 94,
+        "receiveCredit": 101
+      },
+      {
+        "from": 5,
+        "to": 16,
+        "door": 1,
+        "ordinal": 35,
+        "sendEntry": 205,
+        "receiveEntry": 192,
+        "sendCredit": 101,
+        "receiveCredit": 95
+      },
+      {
+        "from": 16,
+        "to": 19,
+        "door": 0,
+        "ordinal": 33,
+        "sendEntry": 193,
+        "receiveEntry": 192,
+        "sendCredit": 95,
+        "receiveCredit": 95
+      },
+      {
+        "from": 19,
+        "to": 30,
+        "door": 1,
+        "ordinal": 33,
+        "sendEntry": 193,
+        "receiveEntry": 160,
+        "sendCredit": 95,
+        "receiveCredit": 79
+      },
+      {
+        "from": 30,
+        "to": 37,
+        "door": 1,
+        "ordinal": 28,
+        "sendEntry": 161,
+        "receiveEntry": 115,
+        "sendCredit": 79,
+        "receiveCredit": 56
+      },
+      {
+        "from": 37,
+        "to": 30,
+        "door": 0,
+        "ordinal": 20,
+        "sendEntry": 116,
+        "receiveEntry": 162,
+        "sendCredit": 56,
+        "receiveCredit": 80
+      },
+      {
+        "from": 30,
+        "to": 19,
+        "door": 2,
+        "ordinal": 28,
+        "sendEntry": 163,
+        "receiveEntry": 194,
+        "sendCredit": 80,
+        "receiveCredit": 96
+      },
+      {
+        "from": 19,
+        "to": 16,
+        "door": 2,
+        "ordinal": 33,
+        "sendEntry": 195,
+        "receiveEntry": 194,
+        "sendCredit": 96,
+        "receiveCredit": 96
+      },
+      {
+        "from": 16,
+        "to": 27,
+        "door": 1,
+        "ordinal": 33,
+        "sendEntry": 195,
+        "receiveEntry": 162,
+        "sendCredit": 96,
+        "receiveCredit": 80
+      },
+      {
+        "from": 27,
+        "to": 36,
+        "door": 1,
+        "ordinal": 28,
+        "sendEntry": 163,
+        "receiveEntry": 114,
+        "sendCredit": 80,
+        "receiveCredit": 56
+      }
+    ],
+    "paymentsLabel": "Opening 374, probe from 1 after 32 and 37. From 37’s first working payment to the last working receipt before collection. Counts include earlier settlement."
+  }
+]
