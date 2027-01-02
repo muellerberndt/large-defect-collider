@@ -1,0 +1,248 @@
+[
+  {
+    "id": "two-rates",
+    "rows": [
+      "OW-02",
+      "OW-03",
+      "OW-30"
+    ],
+    "title": "Do two observers hear the frequency double?",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3c95763c681958392c71d3f18e73848d82200de5/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/rhythm/frequency/README.md",
+    "preparation": "Measure the grants a preparation saves on a later job. Compare the pulses at 11 and 18 on the very same payments.",
+    "scope": "Opening 1744. The two observers use different local counts. The detector calibration was chosen on earlier trials.",
+    "frames": [
+      {
+        "label": "Price the later job",
+        "substrate": "Settle opening 1744 on Level 0. Clear one grant at 34 for A, one at 37 for B, both or neither.",
+        "observer": "13 and 16 · receipts from the final probe",
+        "clock": "Measure the fewest extra grants needed before a single release at 26 gives both listeners at least three receipts each. Use fresh copies for bids.",
+        "reading": "The pair saves two grants. Paying the same worker twice saves only one.",
+        "values": [
+          {
+            "label": "Blank",
+            "value": "Spend 2"
+          },
+          {
+            "label": "A or B",
+            "value": "Spend 1"
+          },
+          {
+            "label": "A and B",
+            "value": "Spend 0"
+          }
+        ]
+      },
+      {
+        "label": "Stop funding and listen",
+        "substrate": "Load 240 grants at 1. When 0 receives its second payment, give it 240 too. Count from the first load. Let the payments run.",
+        "observer": "11 · local postings",
+        "clock": "Use + for a receipt and 0, 1 or 2 for the outgoing door. Mark the end of ++12+++ or +20+++1. Both patterns were chosen on earlier records.",
+        "reading": "In the repeating stretch A and B each give one pulse per 30 postings. They arrive half a period apart. The blank stays quiet here.",
+        "values": [
+          {
+            "label": "A",
+            "value": "23 of 30"
+          },
+          {
+            "label": "B",
+            "value": "8 of 30"
+          },
+          {
+            "label": "A and B",
+            "value": "8 and 23"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3c95763c681958392c71d3f18e73848d82200de5/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/rhythm/frequency/PLAN.md"
+      },
+      {
+        "label": "Read five payments at 18",
+        "substrate": "Every direct payment from 11 carries 11’s latest receipt count. The pulse decision itself stays at 11.",
+        "observer": "18 · credit reports from 11",
+        "clock": "Compare payments 51–55. On the blank they carry 154, 156, 160, 162 and 165 above launch. With A the fourth rises by one. With B the first rises by one.",
+        "reading": "The pair carries both changes. Open the payment ledger to see these five reports and the next five.",
+        "values": [
+          {
+            "label": "51 · B arrives",
+            "value": "155"
+          },
+          {
+            "label": "52 and 53",
+            "value": "156 and 160"
+          },
+          {
+            "label": "54 · A arrives",
+            "value": "163"
+          },
+          {
+            "label": "55",
+            "value": "165"
+          }
+        ]
+      },
+      {
+        "label": "Count on a second clock",
+        "substrate": "At 18 mark a jump of five in the reports from 11, or a jump of four followed by three. Count only 18’s own outgoing payments to date the marks.",
+        "observer": "18 · issues since launch",
+        "clock": "Source postings 308 and 323 correspond to direct payments 51 and 54. Observer 18 detects them after 121 and 127 issues.",
+        "reading": "Both observers identify the same payments. From one saving to two the frequency doubles on both local clocks.",
+        "values": [
+          {
+            "label": "A or B",
+            "value": "Every 12 issues"
+          },
+          {
+            "label": "A and B",
+            "value": "Every 6 issues"
+          },
+          {
+            "label": "Matched runs",
+            "value": "42 of 42"
+          }
+        ]
+      },
+      {
+        "label": "Try the wrong preparation",
+        "substrate": "Replace 34 with 20. Keep 37. The later probe still needs no extra bids. Even the eight marked payments at 11 stay the same.",
+        "observer": "18 · intervals between signals",
+        "clock": "The second signal now reaches 18 after 128 issues. The next arrives at 133. Equal work can come with unequal gaps.",
+        "reading": "Only 52 of 140 comparable controls pass both rates and identify the same payments. Two interleaved pulse trains can mimic a doubled frequency.",
+        "values": [
+          {
+            "label": "34 and 37",
+            "value": "6 then 6"
+          },
+          {
+            "label": "20 and 37",
+            "value": "7 then 5"
+          }
+        ]
+      },
+      {
+        "label": "Hide the steady interval",
+        "substrate": "Try all 38 one-grant starts and all ordered two-grant starts at this budget. Watch 18 from launch to clearance.",
+        "observer": "18 · four successive pulses",
+        "clock": "Look for four consecutive pulses six issues apart. Three can mislead. After 25 then 16, pulses at 24, 30 and 36 are followed by 48.",
+        "reading": "Only the original pair in either order passes. Another 66 starts also save two grants. An independent rest frequency is still open.",
+        "values": [
+          {
+            "label": "Starts checked",
+            "value": "1,482"
+          },
+          {
+            "label": "Four-pulse matches",
+            "value": "2"
+          },
+          {
+            "label": "False positives",
+            "value": "0"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3c95763c681958392c71d3f18e73848d82200de5/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/rhythm/frequency/domain/README.md"
+      }
+    ],
+    "payments": [
+      {
+        "from": 11,
+        "to": 18,
+        "door": 1,
+        "ordinal": 51,
+        "sendEntry": 308,
+        "receiveEntry": 243,
+        "sendCredit": 155,
+        "receiveCredit": 122
+      },
+      {
+        "from": 11,
+        "to": 18,
+        "door": 1,
+        "ordinal": 52,
+        "sendEntry": 312,
+        "receiveEntry": 245,
+        "sendCredit": 156,
+        "receiveCredit": 123
+      },
+      {
+        "from": 11,
+        "to": 18,
+        "door": 1,
+        "ordinal": 53,
+        "sendEntry": 319,
+        "receiveEntry": 251,
+        "sendCredit": 160,
+        "receiveCredit": 126
+      },
+      {
+        "from": 11,
+        "to": 18,
+        "door": 1,
+        "ordinal": 54,
+        "sendEntry": 325,
+        "receiveEntry": 255,
+        "sendCredit": 163,
+        "receiveCredit": 128
+      },
+      {
+        "from": 11,
+        "to": 18,
+        "door": 1,
+        "ordinal": 55,
+        "sendEntry": 330,
+        "receiveEntry": 261,
+        "sendCredit": 165,
+        "receiveCredit": 131
+      },
+      {
+        "from": 11,
+        "to": 18,
+        "door": 1,
+        "ordinal": 56,
+        "sendEntry": 338,
+        "receiveEntry": 267,
+        "sendCredit": 170,
+        "receiveCredit": 134
+      },
+      {
+        "from": 11,
+        "to": 18,
+        "door": 1,
+        "ordinal": 57,
+        "sendEntry": 342,
+        "receiveEntry": 269,
+        "sendCredit": 171,
+        "receiveCredit": 135
+      },
+      {
+        "from": 11,
+        "to": 18,
+        "door": 1,
+        "ordinal": 58,
+        "sendEntry": 349,
+        "receiveEntry": 275,
+        "sendCredit": 175,
+        "receiveCredit": 138
+      },
+      {
+        "from": 11,
+        "to": 18,
+        "door": 1,
+        "ordinal": 59,
+        "sendEntry": 355,
+        "receiveEntry": 279,
+        "sendCredit": 178,
+        "receiveCredit": 140
+      },
+      {
+        "from": 11,
+        "to": 18,
+        "door": 1,
+        "ordinal": 60,
+        "sendEntry": 360,
+        "receiveEntry": 285,
+        "sendCredit": 180,
+        "receiveCredit": 143
+      }
+    ],
+    "paymentsLayout": "ledger",
+    "paymentsLabel": "Direct payments 51–60 from 11 to 18 after preparing 34 then 37. All entries, credits and payment numbers count from launch. Subtract the receiving credit from its entry to find 18’s issue count."
+  }
+]
