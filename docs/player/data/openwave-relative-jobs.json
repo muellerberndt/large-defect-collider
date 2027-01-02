@@ -1,0 +1,214 @@
+[
+  {
+    "id": "relative-jobs",
+    "title": "Why can D pay after either launch but refuse after both?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/5bc4c15e48554c910b2221b3e2ad09742f541a14/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/price_current/relative/README.md",
+    "preparation": "On a bounded Level 202 patch, use opening 3. Let X and H try to pay at X’s ninth receipt, its twelfth, both or neither. Keep the launch choices separate.",
+    "scope": "The seven requests measure a relative sign on these preparations. Ordinary payment order reproduces the answers. The comparison establishes neither quantum interference nor a free particle clock.",
+    "frames": [
+      {
+        "label": "Read two tests separately",
+        "substrate": "Stop a fresh copy after the group containing U’s fifth receipt from P. Each letter asks one worker to pay once. Try DCDXDCD on one copy and DD on another.",
+        "observer": "D · worker 65178",
+        "clock": "At this stop, called P5, record 1 if D pays on the last request and 0 otherwise. Read the longer test first.",
+        "reading": "The first answer tracks the early launch. The second tracks the late one. No new grants enter either test.",
+        "values": [
+          {
+            "label": "Neither",
+            "value": "00"
+          },
+          {
+            "label": "Both",
+            "value": "11"
+          },
+          {
+            "label": "Early",
+            "value": "10"
+          },
+          {
+            "label": "Late",
+            "value": "01"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/5bc4c15e48554c910b2221b3e2ad09742f541a14/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/price_current/relative/PLAN.md"
+      },
+      {
+        "label": "Compare two pairs",
+        "substrate": "Pair neither with both. Pair early with late. Count payments for each test separately, giving each member one trial.",
+        "observer": "D · worker 65178",
+        "clock": "Use the final request in each test at P5.",
+        "reading": "Both tests give one payment in two on either pair. The answers agree on the first pair and disagree on the second.",
+        "values": [
+          {
+            "label": "First pair · DCDXDCD",
+            "value": "1 / 2"
+          },
+          {
+            "label": "Singles · DCDXDCD",
+            "value": "1 / 2"
+          },
+          {
+            "label": "First pair · DD",
+            "value": "1 / 2"
+          },
+          {
+            "label": "Singles · DD",
+            "value": "1 / 2"
+          }
+        ]
+      },
+      {
+        "label": "Ask seven fixed requests",
+        "substrate": "On fresh copies at P5 offer D D C X D C D in that order. Keep going after any refusal. The last request alone tests whether the two earlier answers differ.",
+        "observer": "D · worker 65178",
+        "clock": "Read the recipient of D’s last payment, or record a refusal.",
+        "reading": "Either launch alone lets D pay. Both together leave D unable to pay. Choosing between the two single responses in any proportions would always produce a payment.",
+        "values": [
+          {
+            "label": "Neither",
+            "value": "Refusal"
+          },
+          {
+            "label": "Both",
+            "value": "Refusal"
+          },
+          {
+            "label": "Early",
+            "value": "C"
+          },
+          {
+            "label": "Late",
+            "value": "Y"
+          }
+        ]
+      },
+      {
+        "label": "Trace the previous payment",
+        "substrate": "Look back one request. Only with both launches can D pay Y on request five. On request six C pays through its next door.",
+        "observer": "C · worker 65183",
+        "clock": "Read the recipient of C’s payment just before D’s final request.",
+        "reading": "C sends the unit to D only on the two single launches. The available balance and rotating payment order explain the result with classical records.",
+        "values": [
+          {
+            "label": "Neither",
+            "value": "X"
+          },
+          {
+            "label": "Both",
+            "value": "U"
+          },
+          {
+            "label": "Early",
+            "value": "D"
+          },
+          {
+            "label": "Late",
+            "value": "D"
+          }
+        ]
+      },
+      {
+        "label": "Move to the next receipt",
+        "substrate": "Stop a fresh copy after the group containing U’s sixth receipt from P. Repeat the seven requests. Compare these answers with P5.",
+        "observer": "D · worker 65178",
+        "clock": "Read the final recipient at P5 and P6 for the two single launches.",
+        "reading": "The recipients exchange places. D still pays only on the two single launches.",
+        "values": [
+          {
+            "label": "Early · P5",
+            "value": "C"
+          },
+          {
+            "label": "Early · P6",
+            "value": "Y"
+          },
+          {
+            "label": "Late · P5",
+            "value": "Y"
+          },
+          {
+            "label": "Late · P6",
+            "value": "C"
+          }
+        ]
+      },
+      {
+        "label": "Measure the signs",
+        "substrate": "Try 96 starts without launches. On separate copies at P5 and P6 ask X, C, D and V for three payments each. Count one grant per refusal and retry.",
+        "observer": "Four buyers compared with D",
+        "clock": "A six-grant bill gives + and five gives −. Compare the two prices afterwards.",
+        "reading": "The seven requests end in payment on all five starts with opposite signs and on no others. D pays C at the five-grant stop and Y at the six-grant stop.",
+        "values": [
+          {
+            "label": "+ + · starts",
+            "value": "37"
+          },
+          {
+            "label": "− − · starts",
+            "value": "54"
+          },
+          {
+            "label": "− + · starts",
+            "value": "3"
+          },
+          {
+            "label": "+ − · starts",
+            "value": "2"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/5bc4c15e48554c910b2221b3e2ad09742f541a14/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/price_current/portable/README.md"
+      },
+      {
+        "label": "Test the limit",
+        "substrate": "Try using the two separate tests DCDXDCD and DD to read both bill signs at each stop, assigning a last payment to the five-grant bill.",
+        "observer": "D and the four buyers",
+        "clock": "Compare the current bill first and the other bill second. Count one miss when either answer fails.",
+        "reading": "At least one answer misses on 63 starts out of 96. The seven-request comparison still reads whether the signs differ at every stop.",
+        "values": [
+          {
+            "label": "Starts per panel",
+            "value": "96"
+          },
+          {
+            "label": "Pair misses per stop",
+            "value": "63"
+          },
+          {
+            "label": "Seven-request misses",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Swap two opportunities",
+        "substrate": "Exchange requests five and six. Try D D C X C D D instead. Use the twelve launch instructions and the 96 passive starts on both patches with both priorities.",
+        "observer": "D · worker 65178",
+        "clock": "Count final payments across both P5 and P6. Each order gets its own copy.",
+        "reading": "The swapped order always ends in refusal. The original order lets D pay 88 times. The totals include repeated preparations.",
+        "values": [
+          {
+            "label": "Launch trials · paid",
+            "value": "48 / 96"
+          },
+          {
+            "label": "Passive trials · paid",
+            "value": "40 / 768"
+          },
+          {
+            "label": "DDCXDCD · paid",
+            "value": "88"
+          },
+          {
+            "label": "DDCXCDD · paid",
+            "value": "0 / 864"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/5bc4c15e48554c910b2221b3e2ad09742f541a14/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/price_current/relative/check.py"
+      }
+    ]
+  }
+]
