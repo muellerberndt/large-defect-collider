@@ -298,6 +298,7 @@ def export(candidate):
             preparation="Fund neither supplier, either one or both. Compare the same four workers on copies of each release.",
             scope="OW-03 and OW-30 need an independent work measurement for a timed signal. This test prices the source and follows the response. It leaves the energy and frequency of a free excitation open.",
             frames=frames,
+            paymentsLayout="ledger",
             payments=tickets(lab),
             paymentsLabel="Bounded Level 202, no launch, first stop. Fund 65178. First follow five transfers through U and V, then the remaining jobs grouped by worker. Entry counts begin at the original release.",
         )

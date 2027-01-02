@@ -332,6 +332,7 @@
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aba6e25a04461cff21cc60e981d13c4f6368a532/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/reference/README.md"
       }
     ],
+    "paymentsLayout": "ledger",
     "payments": [
       {
         "from": 65266,

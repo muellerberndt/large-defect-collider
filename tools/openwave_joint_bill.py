@@ -414,6 +414,7 @@ def export(candidate):
             preparation="Two suppliers and one buyer compare phase choices through payments at two stops on a local clock.",
             scope="OW-03 and OW-30 need an independent comparison of phase and energy. These scheduled jobs measure funding for particular tasks. They establish no wave energy, rest frequency or matter dispersion.",
             frames=frames,
+            paymentsLayout="ledger",
             payments=payments,
             paymentsLabel="Level 202, off, first stop at 65180. The second W job succeeds after a grant. Payments 7 and 8 show W paying B and B paying W back.",
         )
