@@ -1,0 +1,124 @@
+[
+  {
+    "id": "which-neighbour",
+    "title": "Which neighbour lets 38 predict the next report?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0b312aca8e0d2d10b47e9c6c98daeca968ce2833/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/NEIGHBOUR.md",
+    "preparation": "Bounded Level 202, seed 1486. Fund 10 directly, hold, use ordinary priority and let 8 wait 68 receipts. Compare worker shifts zero and four.",
+    "scope": "Each registration is tested on a copy. The counts are observed. The interval ratios assume equal turns at 40 and constant delivery on both links.",
+    "frames": [
+      {
+        "label": "Read the same payments",
+        "substrate": "Compare both schedules. In each, register 38 with 21 on a copy.",
+        "observer": "38",
+        "clock": "Keep every signed entry and every report.",
+        "reading": "Even the complete journal with 21 agrees. The funding shift is invisible here.",
+        "values": [
+          {
+            "label": "Entries",
+            "value": "242"
+          },
+          {
+            "label": "Receipts",
+            "value": "121"
+          },
+          {
+            "label": "Matching books",
+            "value": "yes"
+          }
+        ]
+      },
+      {
+        "label": "Switch to neighbour 23",
+        "substrate": "On copies, register 38 with 23. Keep the payment words unchanged.",
+        "observer": "38",
+        "clock": "Every third receipt, compare the report with twice the receipt number.",
+        "reading": "The earlier schedule gives the first excess of one. Predict the next excess 36 receipts later.",
+        "values": [
+          {
+            "label": "Receipt",
+            "value": "30"
+          },
+          {
+            "label": "Earlier",
+            "value": "61"
+          },
+          {
+            "label": "Later",
+            "value": "60"
+          },
+          {
+            "label": "Next test",
+            "value": "66"
+          }
+        ]
+      },
+      {
+        "label": "Check the next report",
+        "substrate": "Keep the same registrations. Advance to receipt 66.",
+        "observer": "38",
+        "clock": "Count the intervening receipts and check the predicted report.",
+        "reading": "The excess of one returns on the earlier schedule. Use the first excess to predict five counts in a different book.",
+        "values": [
+          {
+            "label": "Predicted",
+            "value": "133"
+          },
+          {
+            "label": "Observed",
+            "value": "133"
+          },
+          {
+            "label": "Later",
+            "value": "132"
+          }
+        ]
+      },
+      {
+        "label": "Ask 23 to check",
+        "substrate": "Match payments by direction and ordinal.",
+        "observer": "23",
+        "clock": "Before each payment to 38, count the working payments already received from 40.",
+        "reading": "All five forecasts agree. No common clock origin enters the test.",
+        "values": [
+          {
+            "label": "38 · entries",
+            "value": "117 129 137 141 149"
+          },
+          {
+            "label": "Forecast",
+            "value": "78 86 90 92 98"
+          },
+          {
+            "label": "23 · count",
+            "value": "78 86 90 92 98"
+          }
+        ]
+      },
+      {
+        "label": "Compare three arrivals",
+        "substrate": "Use the same three entries of 38 on both copies.",
+        "observer": "38 and 23",
+        "clock": "Divide the first elapsed interval by the second under the stated timing assumptions.",
+        "reading": "The ratio must be below 6/13 on the earlier copy and above it on the later copy. Even a small variation in the turns can remove this separation.",
+        "values": [
+          {
+            "label": "38 · entries",
+            "value": "131 141 161"
+          },
+          {
+            "label": "Earlier",
+            "value": "87 92 106"
+          },
+          {
+            "label": "Later",
+            "value": "87 94 106"
+          }
+        ]
+      }
+    ]
+  }
+]
