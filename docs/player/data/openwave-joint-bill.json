@@ -1,0 +1,429 @@
+[
+  {
+    "id": "joint-bill",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "title": "Can a buyer tell when two launches disagree?",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aba6e25a04461cff21cc60e981d13c4f6368a532/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/README.md",
+    "preparation": "Two suppliers and one buyer compare phase choices through payments at two stops on a local clock.",
+    "scope": "OW-03 and OW-30 need an independent comparison of phase and energy. These scheduled jobs measure funding for particular tasks. They establish no wave energy, rest frequency or matter dispersion.",
+    "frames": [
+      {
+        "label": "Two neighbours supply one buyer",
+        "substrate": "On a bounded Level 202 patch, launch three circuits. Write f for the first phase and o for the opposite phase. Start with off, so only the left launch differs.",
+        "observer": "Centre · 65180",
+        "clock": "Stop a copy just after the first intake with a receipt from 65157. Use separate copies for every buyer, appointment and funding choice.",
+        "reading": "The first buyer W sits between suppliers A on the left and B in the middle. Count grants W needs to finish two payments.",
+        "values": [
+          {
+            "label": "Supplier A",
+            "value": "65266"
+          },
+          {
+            "label": "Buyer W",
+            "value": "65173"
+          },
+          {
+            "label": "Supplier B",
+            "value": "65178"
+          },
+          {
+            "label": "Launch",
+            "value": "off"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1e6c107d75563062619bf4dd07a6f49d53225a6b/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/PLAN.md"
+      },
+      {
+        "label": "A payment falls short",
+        "substrate": "Give A one grant and B two. Ask A to pay twice, then B four times. Leave B’s fourth job pending if it refuses.",
+        "observer": "W · 65173",
+        "clock": "B pays W once. W’s first payment goes to 65174. W now has a job to pay B.",
+        "reading": "B refused its fourth job. W also refuses its second. One additional grant to W lets it pay B.",
+        "values": [
+          {
+            "label": "A pays",
+            "value": "2 of 2"
+          },
+          {
+            "label": "B pays",
+            "value": "3 of 4"
+          },
+          {
+            "label": "W’s first job",
+            "value": "Pays 65174"
+          },
+          {
+            "label": "W’s second job",
+            "value": "Refuses"
+          }
+        ]
+      },
+      {
+        "label": "Follow the grant back",
+        "substrate": "Give W the one grant, retry its second job and return to B’s pending request. Open Matched payments for all nine successful transfers.",
+        "observer": "W · 65173 and B · 65178",
+        "clock": "B receives W’s payment and can finish the fourth job. It pays W back. Ask W for one more payment.",
+        "reading": "W pays A on the third job without another grant. The books show a shortfall that a return payment can clear.",
+        "values": [
+          {
+            "label": "W pays B · entry",
+            "value": "7"
+          },
+          {
+            "label": "B receives · entry",
+            "value": "6"
+          },
+          {
+            "label": "W hears B · entry",
+            "value": "8"
+          },
+          {
+            "label": "W’s third job",
+            "value": "Pays 65266"
+          }
+        ]
+      },
+      {
+        "label": "Prepay the supplier",
+        "substrate": "Repeat off on a fresh copy at the same stop. Give B three grants in place of two. Count the extra grant even when W pays unaided.",
+        "observer": "W · 65173",
+        "clock": "B can finish all four jobs before W starts. W pays twice without help. Its third request now fails until another grant arrives.",
+        "reading": "Moving one grant to B prevents the refusal at job two. Across both levels none of the 320 prepaid copies needs an extra grant at W for the first two jobs.",
+        "values": [
+          {
+            "label": "B’s initial grants",
+            "value": "3"
+          },
+          {
+            "label": "W · first two jobs",
+            "value": "0"
+          },
+          {
+            "label": "W · all three jobs",
+            "value": "1"
+          },
+          {
+            "label": "Extra at B",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Compare two appointments",
+        "substrate": "Return to the original funding. Repeat on a separate copy stopped at the centre’s second receipt from 65157.",
+        "observer": "W · 65173",
+        "clock": "Add W’s grants for the first two jobs at these two stops. Only “of” needs help at the first stop. Only “fo” needs it at the second.",
+        "reading": "One grant across the two stops tells W the neighbouring launches differ. A single refusal also reveals their order.",
+        "values": [
+          {
+            "label": "ff",
+            "value": "0"
+          },
+          {
+            "label": "oo",
+            "value": "0"
+          },
+          {
+            "label": "of",
+            "value": "1"
+          },
+          {
+            "label": "fo",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Count both differences",
+        "substrate": "Test the middle and right circuits on fresh copies with suppliers 65180 and 65158. Buyer 65157 follows the same instructions as W.",
+        "observer": "Buyers · 65173 and 65157",
+        "clock": "Add both buyers’ grants for two jobs over the paired appointments. Each change of phase between neighbours costs one.",
+        "reading": "The combined bill counts zero, one or two differences. Changing every launch to its opposite preserves that count.",
+        "values": [
+          {
+            "label": "fff",
+            "value": "0"
+          },
+          {
+            "label": "off",
+            "value": "1"
+          },
+          {
+            "label": "fof",
+            "value": "2"
+          },
+          {
+            "label": "ofo",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Buy a third job",
+        "substrate": "After finishing B’s fourth job on the ordinary copies, include W’s third payment. Repeat for the other buyer.",
+        "observer": "Buyers · 65173 and 65157",
+        "clock": "Count all grants at the buyers across both appointments. Each buyer now needs one, whatever the neighbouring launches.",
+        "reading": "The combined price no longer separates these patterns. Who needs money first depends on the launches. The longer bill loses that difference.",
+        "values": [
+          {
+            "label": "fff",
+            "value": "2"
+          },
+          {
+            "label": "off",
+            "value": "2"
+          },
+          {
+            "label": "fof",
+            "value": "2"
+          },
+          {
+            "label": "ofo",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Repeat on a whole sphere",
+        "substrate": "The bounded patch informed the design. Repeat the fixed test on the complete Level 5 sphere. Use all eight launch patterns and both service scans.",
+        "observer": "Level 5 · buyers 1937 and 2045",
+        "clock": "The centre counts four primary receipts on Level 5 and six on Level 202. Pair consecutive stops without overlap. Each buyer gets a separate bill.",
+        "reading": "For both levels every ordinary paired bill measures a difference at two jobs and totals one grant at three. The two scans repeat the test.",
+        "values": [
+          {
+            "label": "Level 5 · paired bills",
+            "value": "64 of 64"
+          },
+          {
+            "label": "Level 202 · paired bills",
+            "value": "96 of 96"
+          },
+          {
+            "label": "Level 5 · job 2 refusals",
+            "value": "32 of 128"
+          },
+          {
+            "label": "Level 202 · job 2 refusals",
+            "value": "48 of 192"
+          }
+        ]
+      },
+      {
+        "label": "Start without extra grants",
+        "substrate": "On 320 fresh copies, give no grant in advance. Give one grant on refusal and retry, except for B’s fourth job. Let that payment wait until after W’s second.",
+        "observer": "A, B and W · first buyer on Level 202",
+        "clock": "Return to off. Count grants for both suppliers as well as the buyer. At the first stop B needs two and W one. At the second A and B each need one.",
+        "reading": "The three workers need five grants across the two stops. W can make a third payment at both stops without any further help.",
+        "values": [
+          {
+            "label": "First · A, B, W",
+            "value": "0, 2, 1"
+          },
+          {
+            "label": "Second · A, B, W",
+            "value": "1, 1, 0"
+          },
+          {
+            "label": "Total · two W jobs",
+            "value": "5"
+          },
+          {
+            "label": "Total · three W jobs",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "label": "Could another order cost less?",
+        "substrate": "Try every order of the same successful payments. Keep each worker’s recipient order. Outside recipients cannot pay back during the test.",
+        "observer": "Both levels · one buyer and its two suppliers",
+        "clock": "For each possible next payer, add a grant only when needed. Waiting until then preserves its next recipient. Keep the cheapest way to finish.",
+        "reading": "Five is the minimum for every pair of stops on this short task. The original buyer’s shortfall reveals relative phase even though the least total funding stays constant.",
+        "values": [
+          {
+            "label": "Pairs checked",
+            "value": "160"
+          },
+          {
+            "label": "Matching phases",
+            "value": "5"
+          },
+          {
+            "label": "Opposite phases",
+            "value": "5"
+          },
+          {
+            "label": "With W’s third job",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "label": "A longer purchase",
+        "substrate": "Use the same stops. Now require 20 payments from A, four from B and eight from W. Count every extra grant across all three workers.",
+        "observer": "W and B · last two payments",
+        "clock": "If W refuses its eighth job, let B pay first. On off at stop one, B needs one grant. Its last payment lets W finish.",
+        "reading": "Across two stops, opposite launches need one more grant than equal launches. No order of these 32 payments per stop can lower either total.",
+        "values": [
+          {
+            "label": "Equal · 17 + 16",
+            "value": "33"
+          },
+          {
+            "label": "Opposite · 17 + 17",
+            "value": "34"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aba6e25a04461cff21cc60e981d13c4f6368a532/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/README.md"
+      },
+      {
+        "label": "Change A’s quota by one",
+        "substrate": "Keep B at four payments and W at eight. Try 19 and 21 payments at A. Compare the two-stop minima for equal and opposite launches.",
+        "observer": "All three workers · both levels",
+        "clock": "All 960 purchases reach the predicted minima. The work counts were selected by calculation before running these purchases.",
+        "reading": "Of the 7,140 quotas through 33 payments, only 20, 4, 8 keeps this difference. The extra grant depends on the task.",
+        "values": [
+          {
+            "label": "A pays 19 · equal",
+            "value": "32"
+          },
+          {
+            "label": "A pays 19 · opposite",
+            "value": "32"
+          },
+          {
+            "label": "A pays 21 · equal",
+            "value": "35"
+          },
+          {
+            "label": "A pays 21 · opposite",
+            "value": "35"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aba6e25a04461cff21cc60e981d13c4f6368a532/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/README.md"
+      },
+      {
+        "label": "Compare two reference bills",
+        "substrate": "Use the 20, 4, 8 job again. Add the bills from both neighbouring pairs over two stops. Try no launch, then both launches at every reader.",
+        "observer": "Both levels · 80 reference purchases",
+        "clock": "Each reference costs 17 per pair at each stop. The forecast from the primary marks alone missed all 40 purchases without a launch.",
+        "reading": "The alternating pattern costs zero extra grants against either reference. This comparison cannot set a physical energy zero.",
+        "values": [
+          {
+            "label": "No launch",
+            "value": "68"
+          },
+          {
+            "label": "Both launches",
+            "value": "68"
+          },
+          {
+            "label": "Uniform · fff",
+            "value": "66"
+          },
+          {
+            "label": "Alternating · fof",
+            "value": "68"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aba6e25a04461cff21cc60e981d13c4f6368a532/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/alias/capital/extended/reference/README.md"
+      }
+    ],
+    "payments": [
+      {
+        "from": 65266,
+        "to": 65277,
+        "door": 0,
+        "ordinal": 1,
+        "sendEntry": 4,
+        "receiveEntry": 3,
+        "sendCredit": 2,
+        "receiveCredit": 2
+      },
+      {
+        "from": 65266,
+        "to": 65271,
+        "door": 1,
+        "ordinal": 1,
+        "sendEntry": 5,
+        "receiveEntry": 5,
+        "sendCredit": 2,
+        "receiveCredit": 3
+      },
+      {
+        "from": 65178,
+        "to": 65173,
+        "door": 0,
+        "ordinal": 1,
+        "sendEntry": 3,
+        "receiveEntry": 5,
+        "sendCredit": 1,
+        "receiveCredit": 3
+      },
+      {
+        "from": 65178,
+        "to": 65183,
+        "door": 1,
+        "ordinal": 1,
+        "sendEntry": 4,
+        "receiveEntry": 3,
+        "sendCredit": 1,
+        "receiveCredit": 2
+      },
+      {
+        "from": 65178,
+        "to": 65163,
+        "door": 2,
+        "ordinal": 2,
+        "sendEntry": 5,
+        "receiveEntry": 3,
+        "sendCredit": 1,
+        "receiveCredit": 2
+      },
+      {
+        "from": 65173,
+        "to": 65174,
+        "door": 1,
+        "ordinal": 1,
+        "sendEntry": 6,
+        "receiveEntry": 4,
+        "sendCredit": 3,
+        "receiveCredit": 2
+      },
+      {
+        "from": 65173,
+        "to": 65178,
+        "door": 2,
+        "ordinal": 2,
+        "sendEntry": 7,
+        "receiveEntry": 6,
+        "sendCredit": 3,
+        "receiveCredit": 2
+      },
+      {
+        "from": 65178,
+        "to": 65173,
+        "door": 0,
+        "ordinal": 2,
+        "sendEntry": 7,
+        "receiveEntry": 8,
+        "sendCredit": 2,
+        "receiveCredit": 4
+      },
+      {
+        "from": 65173,
+        "to": 65266,
+        "door": 0,
+        "ordinal": 2,
+        "sendEntry": 9,
+        "receiveEntry": 6,
+        "sendCredit": 4,
+        "receiveCredit": 3
+      }
+    ],
+    "paymentsLabel": "Level 202, off, first stop at 65180. The second W job succeeds after a grant. Payments 7 and 8 show W paying B and B paying W back."
+  }
+]
