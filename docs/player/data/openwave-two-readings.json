@@ -1,0 +1,328 @@
+[
+  {
+    "id": "two-readings",
+    "title": "Can 19 read a sign change while 40’s odds stay fixed?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/2d5411bd4ee44ff5a605b0745fad24da015f8750/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/TWO_READINGS.md",
+    "preparation": "Bounded Level 202, seed 1486. Give 10 the direct grant. At 8 use receipt 113 or 114 equally often. At 23 use receipt 118. Compare equal worker shares with a transfer of 10’s share to 3.",
+    "scope": "The lab supplies the balanced settings. The odds count recorded outcomes without a Born sampler. Both reports exist on the same run. Matching the two probabilities establishes no isolated qubit.",
+    "frames": [
+      {
+        "label": "Read both sponsors",
+        "substrate": "First keep equal shares. Change only the purchase threshold at 8.",
+        "observer": "40 and 19",
+        "clock": "P is one if 40 sees count 38 on receipt 41. Z is one if 19 sees count 41 on receipt 42.",
+        "reading": "Moving the purchase changes P. Both trials give Z equal to one.",
+        "values": [
+          {
+            "label": "P at 113",
+            "value": "0"
+          },
+          {
+            "label": "P at 114",
+            "value": "1"
+          },
+          {
+            "label": "Z at 113",
+            "value": "1"
+          },
+          {
+            "label": "Z at 114",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Change one sign",
+        "substrate": "The upper path passes 38. The lower uses the other ring links. Moving 10’s share to 3 changes their net counts from +1 and −1 to +1 and +1.",
+        "observer": "40 and 19",
+        "clock": "Give the two thresholds equal weight for each preparation. Compare the fractions of ones.",
+        "reading": "At each threshold 40 keeps the same entire journal across the change. The extra count disappears at 19.",
+        "values": [
+          {
+            "label": "P opposite",
+            "value": "1/2"
+          },
+          {
+            "label": "P alike",
+            "value": "1/2"
+          },
+          {
+            "label": "Z opposite",
+            "value": "1"
+          },
+          {
+            "label": "Z alike",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Test one input at a time",
+        "substrate": "Use thresholds 115 and 118 for the upper current alone, then 117 and 117 for the lower alone.",
+        "observer": "40 and 19",
+        "clock": "Give each worker split equal weight. Read P and Z on the same two receipts.",
+        "reading": "P identifies which net current is nonzero. Z is one on half the trials for either input.",
+        "values": [
+          {
+            "label": "P upper",
+            "value": "1"
+          },
+          {
+            "label": "P lower",
+            "value": "0"
+          },
+          {
+            "label": "Z upper",
+            "value": "1/2"
+          },
+          {
+            "label": "Z lower",
+            "value": "1/2"
+          }
+        ]
+      },
+      {
+        "label": "Blank the detector",
+        "substrate": "Use 114 at 8 and 117 at 23. The same upper current remains.",
+        "observer": "40 and 19",
+        "clock": "Compare the two worker splits once more.",
+        "reading": "The extra count now vanishes on both trials. The current alone cannot specify the measurement.",
+        "values": [
+          {
+            "label": "Upper",
+            "value": "1"
+          },
+          {
+            "label": "Lower",
+            "value": "0"
+          },
+          {
+            "label": "P blank",
+            "value": "1"
+          },
+          {
+            "label": "Z blank",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Pool both answers",
+        "substrate": "Return to the four active preparations. Keep the two settings for each equally weighted.",
+        "observer": "40 and 19",
+        "clock": "Read each pair as P followed by Z. Compare the joint results on the very same trials.",
+        "reading": "The separate odds fit two quantum bases. One fixed joint measurement with no other input needs at least three dimensions. Three suffice here.",
+        "values": [
+          {
+            "label": "Upper",
+            "value": "11, 10"
+          },
+          {
+            "label": "Lower",
+            "value": "01, 00"
+          },
+          {
+            "label": "Alike",
+            "value": "00, 10"
+          },
+          {
+            "label": "Opposite",
+            "value": "01, 11"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "current-gate",
+    "title": "Can two path currents predict a third reading?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/2d5411bd4ee44ff5a605b0745fad24da015f8750/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/CURRENT_GATE.md",
+    "preparation": "Bounded Level 202, seed 1486. Use direct hold and three probes spaced seven sponsor turns apart. Give all eight sequences of blank and active choices equal weight.",
+    "scope": "These comparisons reuse recorded trials. The fluctuating part comes from supplied choices. A positive transfer fits these samples without determining an excitation energy.",
+    "frames": [
+      {
+        "label": "Predict the extra count",
+        "substrate": "Pool the eight books. Count signed payments on the path through 38 and on the rest of the ring. Square the sum.",
+        "observer": "8, 23 and 19",
+        "clock": "Compare changes between successive sponsor receipts, starting at 72 at 8 and 77 at 23.",
+        "reading": "An active probe makes the two squares sum to four. A zero square at 23 predicts an extra count at 19.",
+        "values": [
+          {
+            "label": "Early square",
+            "value": "4"
+          },
+          {
+            "label": "Active at 23",
+            "value": "0"
+          },
+          {
+            "label": "Blank at 23",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Keep the third reading hidden",
+        "substrate": "Select a blank followed by an active reading. The first two positions have zero covariance.",
+        "observer": "23",
+        "clock": "Read the square again seven sponsor receipts later.",
+        "reading": "A stationary positive transfer predicts equal chances for the two answers after any pair. The third square is zero half the time after this pair.",
+        "values": [
+          {
+            "label": "Sequences",
+            "value": "8"
+          },
+          {
+            "label": "Forecast",
+            "value": "1/2"
+          },
+          {
+            "label": "Observed",
+            "value": "1/2"
+          }
+        ]
+      },
+      {
+        "label": "Keep only even numbers of reads",
+        "substrate": "Select four sequences. Every pair of readings keeps its original distribution.",
+        "observer": "23",
+        "clock": "Check the third result. To test reflection, score a blank middle as zero. Otherwise score matching outer readings +1 and differing readings −1.",
+        "reading": "The third answer becomes certain. The negative average violates the nonnegative bound for a reversible Markov process.",
+        "values": [
+          {
+            "label": "Sequences",
+            "value": "4"
+          },
+          {
+            "label": "Third zero",
+            "value": "1"
+          },
+          {
+            "label": "Full average",
+            "value": "0"
+          },
+          {
+            "label": "Even only",
+            "value": "-1/2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "five-ties",
+    "title": "What do five coincident arrivals tell the clocks?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/2d5411bd4ee44ff5a605b0745fad24da015f8750/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/TIES.md",
+    "preparation": "Bounded Level 202, seed 1486. Start with the direct grant. Reverse the receiving priority on matched copies. Assume only simultaneous arrivals can change order.",
+    "scope": "Assume regular sponsor turns, equal flights, a common handling time and the earliest allowed response. The chart fixes timing ratios. Separating handling from flight needs another reading.",
+    "frames": [
+      {
+        "label": "Reverse the priority",
+        "substrate": "Keep the payers, grants and timing fixed. Read the first four reversals before any later grants.",
+        "observer": "23, 10 and 8",
+        "clock": "At 23 compare payers on receipts 2 and 3. Repeat at 10 on receipts 1 and 2.",
+        "reading": "Both pairs exchange order. Two further pairs at 23 and 8 do the same.",
+        "values": [
+          {
+            "label": "23 first",
+            "value": "38, 40"
+          },
+          {
+            "label": "23 reversed",
+            "value": "40, 38"
+          },
+          {
+            "label": "10 first",
+            "value": "3, 23"
+          },
+          {
+            "label": "10 reversed",
+            "value": "23, 3"
+          }
+        ]
+      },
+      {
+        "label": "Compare sponsor periods",
+        "substrate": "Set flight plus handling to two units. Require the four pairs to arrive together.",
+        "observer": "19 and 40",
+        "clock": "Count three issues as a sponsor turn. Compare the fitted periods and the offset of the first turns.",
+        "reading": "The four ties give equal periods without assuming them equal. Workers can still recover in four units or less.",
+        "values": [
+          {
+            "label": "Period at 19",
+            "value": "4"
+          },
+          {
+            "label": "Period at 40",
+            "value": "4"
+          },
+          {
+            "label": "Start offset",
+            "value": "2"
+          },
+          {
+            "label": "Early ties",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Use a fifth reversal",
+        "substrate": "Use equal shares and three active probes. A burst at 23 leaves a fourth unit to send after recovery.",
+        "observer": "3",
+        "clock": "Compare the payers on receipts 61 and 62.",
+        "reading": "The reversal puts the two emissions together at date 318 in this chart. Recovery takes a full sponsor turn.",
+        "values": [
+          {
+            "label": "First order",
+            "value": "8, 10"
+          },
+          {
+            "label": "Reversed",
+            "value": "10, 8"
+          },
+          {
+            "label": "Recovery",
+            "value": "4"
+          },
+          {
+            "label": "Sponsor turn",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Shorten the recovery",
+        "substrate": "Keep flight and handling at one unit each. Try recovery in three and a half units.",
+        "observer": "3",
+        "clock": "Compare the emission dates required for a reversal with equal flights.",
+        "reading": "The shorter recovery preserves all four early ties but puts 10 half a unit before 8. It misses the fifth.",
+        "values": [
+          {
+            "label": "Early ties",
+            "value": "4"
+          },
+          {
+            "label": "10 sends",
+            "value": "317.5"
+          },
+          {
+            "label": "8 sends",
+            "value": "318"
+          }
+        ]
+      }
+    ]
+  }
+]
