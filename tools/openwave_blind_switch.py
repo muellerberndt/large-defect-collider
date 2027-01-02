@@ -8,7 +8,7 @@ from openwave_flight import frame
 from openwave_reflection import reader
 from openwave_six_receipts import payment
 
-REV = "3b11f682785a62f608a43c0d828d128c2a4caffa"
+REV = "2eb4a4d4bc64cb509a3c4b31164dede41a2661d6"
 PATH = "openwave/anchor_test/full_opening/exits/switch"
 SOURCE = f"https://github.com/FloatingPragma/observer-patch-holography/blob/{REV}/model/candidate_laws/level_indexed_repair/{PATH}"
 OUT = (
@@ -67,6 +67,73 @@ def evidence(lab):
                 bytes([253, 249]),
             )
     return tickets
+
+
+def rhythm(candidate):
+    path = (candidate / PATH).parent / "rhythm"
+    source = SOURCE.rsplit("/", 1)[0] + "/rhythm/"
+    panel = reader(path / "read.py")["check"]()
+    assert len(panel) == 198
+    assert max(reader(path / "cycles.py")["verify"]().values()) == 77
+    comparisons = reader(path / "arrival.py")["check"]()
+    assert [comparisons[False, z, 73] for z in ("B", "AB", "BB")] == [
+        (73, 150, None),
+        (73, 158, None),
+        (73, None, 158),
+    ]
+    assert list(map(len, reader(path / "anywhere.py")["check"]())) == [70, 216, 77]
+    rel = reader(path / "relative.py")
+    assert rel["check"]() == {0: 8, 1: 88, 2: 54}
+    assert {
+        val for w, val in rel["dictionary"]().items() if w.startswith("-ab--a-b-a")
+    } == {0, 1}
+    steps = [
+        frame(
+            "Make the second reading without time stamps",
+            "On a fresh copy of 1744, give 34 one grant, 37 one grant, both or neither. Let each clear. Load 1 with 138 grants and 0 with 138 on its second new receipt.",
+            "32 · incoming + and outgoing −",
+            "After loading, stop paying. At 32 keep just the signs. In postings 97–144, each twelve-entry period has six of each.",
+            "D stands for ++−− and S for +−+−. The order changes. The period stays the same.",
+            ("Neither", "DSS"),
+            ("Either", "DDS"),
+            ("Both", "SDS"),
+        ),
+        frame(
+            "Predict the cost of a later job",
+            "After clearance, how many more grants must be spent before a single release at 26 gives both 13 and 16 at least three receipts?",
+            "32 · phase from the blank",
+            "The first harmonic of those signs advances one sixth of a turn per grant saved. Even two grants at 37 save just one.",
+            "The 72 comparisons work at 1744. The joint test fails on opening 519. The price changes phase while the period stays fixed.",
+            ("0°", "Spend 2"),
+            ("60°", "Spend 1"),
+            ("120°", "Spend 0"),
+        ),
+        frame(
+            "Hide the launch",
+            "Inside the repeating rhythm, 32 distinguishes two contacts, a and b. Two consecutive receipts make a double.",
+            "32 · who paid next",
+            "If doubles begin four or eight entries apart, spend one. If twelve apart, take the next four isolated receipts and compare their two pairs.",
+            "Each pair uses both contacts. The table needs eleven entries here. With preparation complete before launch, 34 entries anywhere in the discharge suffice.",
+            ("a b then a b", "Spend 2"),
+            ("a b then b a", "Spend 0"),
+            ("Tested releases", 150),
+        ),
+        frame(
+            "Watch for the first change",
+            "Now load 576 at each source. Add one grant at 37 after its 73rd new receipt. Compare each detector to a copy without that extra grant.",
+            "32 and 33 · postings since launch",
+            "The first sign change depends on the preparation. After a prior grant at 37, the extra grant shows up only at 33 through posting 288.",
+            "All 72 comparisons match. The shift includes handling. Neither a travel speed nor a frequency tied to rest energy follows.",
+            ("Nothing prepared", "32 at 150"),
+            ("34 prepared", "32 at 158"),
+            ("37 prepared", "33 at 158"),
+        ),
+    ]
+    for step, page in zip(
+        steps, ["PLAN.md", "README.md", "RELATIVE.md", "ARRIVAL.md"], strict=True
+    ):
+        step["source"] = source + page
+    return steps
 
 
 def export(candidate):
@@ -169,7 +236,7 @@ def export(candidate):
             source=SOURCE + "/BLIND.md",
             preparation="Workers 34 and 37 each receive an early or late grant. A separate operator at 0 changes when worker 31 can tell whether the choices match.",
             scope="A controlled test on opening 1744. The laboratory supplies the appointments and grants. Each observer counts its own receipts.",
-            frames=steps,
+            frames=steps + rhythm(candidate),
             payments=tickets,
             paymentsLayout="ledger",
             paymentsLabel="Worker 31’s first 17 entries with both appointments early and 0 acting at receipt 2. Entries and credits include settlement. Compare payments 16 and 17.",

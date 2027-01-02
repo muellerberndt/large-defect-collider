@@ -33,7 +33,7 @@ export const openwaveCases = [
   {id: 'joint-bill', file: 'joint-bill', revision: 'aba6e25a0 / 1e6c107d7', rows: ['OW-03', 'OW-30'], question: 'Can a buyer tell when two launches disagree?'},
   {id: 'next-receipt', file: 'next-receipt', revision: '606427927', rows: ['OW-03', 'OW-30'], question: 'Can one grant move a payment to the earlier intake?'},
   {id: 'signal-balance', file: 'signal-balance', revision: '580a001a4 / 288f1c2a1 / 250ac4952 / 7589ef0e3 / 2386703ba', rows: ['OW-03', 'OW-30'], question: 'Who saves a grant when a payment arrives early?'},
-  {id: 'blind-switch', file: 'blind-switch', revision: '3b11f6827', rows: ['OW-03', 'OW-30'], question: 'Can 0 switch on a comparison without knowing either choice?'},
+  {id: 'blind-switch', file: 'blind-switch', revision: '2eb4a4d4b', rows: ['OW-03', 'OW-30'], question: 'Can 0 switch on a comparison without knowing either choice?'},
   {id: 'remote-work', file: 'remote-work', revision: 'b4a59cc68', rows: ['OW-02', 'OW-04'], question: 'Can two settled changes buy one job at a remote receiver?'},
   {id: 'phase-mixer', file: 'phase-mixer', revision: 'cbab517d9 / 5376d4df8 / c3e0fb8b0 / 09773d99e / d36c8808a', rows: ['OW-03', 'OW-30'], question: 'Can D tell whether the two outer launches match?'},
   {id: 'tracked-return', file: 'flight', rows: ['OW-03', 'OW-04', 'OW-26', 'OW-27', 'OW-30'], question: 'Which payment returns to observer 0 on the bounded Level 202 patch?'},

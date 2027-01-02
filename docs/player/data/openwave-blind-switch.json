@@ -6,7 +6,7 @@
       "OW-30"
     ],
     "title": "Can 0 switch on a comparison without knowing either choice?",
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3b11f682785a62f608a43c0d828d128c2a4caffa/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/switch/BLIND.md",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/2eb4a4d4bc64cb509a3c4b31164dede41a2661d6/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/switch/BLIND.md",
     "preparation": "Workers 34 and 37 each receive an early or late grant. A separate operator at 0 changes when worker 31 can tell whether the choices match.",
     "scope": "A controlled test on opening 1744. The laboratory supplies the appointments and grants. Each observer counts its own receipts.",
     "frames": [
@@ -30,7 +30,7 @@
             "value": "1 / 4"
           }
         ],
-        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3b11f682785a62f608a43c0d828d128c2a4caffa/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/switch/BLIND_PLAN.md"
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/2eb4a4d4bc64cb509a3c4b31164dede41a2661d6/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/switch/BLIND_PLAN.md"
       },
       {
         "label": "Let 0 set the switch",
@@ -136,7 +136,7 @@
             "value": "3 of 4"
           }
         ],
-        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3b11f682785a62f608a43c0d828d128c2a4caffa/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/switch/FRONTS.md"
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/2eb4a4d4bc64cb509a3c4b31164dede41a2661d6/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/switch/FRONTS.md"
       },
       {
         "label": "Ask two questions with one instrument",
@@ -162,7 +162,7 @@
             "value": "115"
           }
         ],
-        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3b11f682785a62f608a43c0d828d128c2a4caffa/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/switch/RELAY.md"
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/2eb4a4d4bc64cb509a3c4b31164dede41a2661d6/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/switch/RELAY.md"
       },
       {
         "label": "Try every next choice",
@@ -188,6 +188,94 @@
             "value": "128"
           }
         ]
+      },
+      {
+        "label": "Make the second reading without time stamps",
+        "substrate": "On a fresh copy of 1744, give 34 one grant, 37 one grant, both or neither. Let each clear. Load 1 with 138 grants and 0 with 138 on its second new receipt.",
+        "observer": "32 · incoming + and outgoing −",
+        "clock": "After loading, stop paying. At 32 keep just the signs. In postings 97–144, each twelve-entry period has six of each.",
+        "reading": "D stands for ++−− and S for +−+−. The order changes. The period stays the same.",
+        "values": [
+          {
+            "label": "Neither",
+            "value": "DSS"
+          },
+          {
+            "label": "Either",
+            "value": "DDS"
+          },
+          {
+            "label": "Both",
+            "value": "SDS"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/2eb4a4d4bc64cb509a3c4b31164dede41a2661d6/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/rhythm/PLAN.md"
+      },
+      {
+        "label": "Predict the cost of a later job",
+        "substrate": "After clearance, how many more grants must be spent before a single release at 26 gives both 13 and 16 at least three receipts?",
+        "observer": "32 · phase from the blank",
+        "clock": "The first harmonic of those signs advances one sixth of a turn per grant saved. Even two grants at 37 save just one.",
+        "reading": "The 72 comparisons work at 1744. The joint test fails on opening 519. The price changes phase while the period stays fixed.",
+        "values": [
+          {
+            "label": "0°",
+            "value": "Spend 2"
+          },
+          {
+            "label": "60°",
+            "value": "Spend 1"
+          },
+          {
+            "label": "120°",
+            "value": "Spend 0"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/2eb4a4d4bc64cb509a3c4b31164dede41a2661d6/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/rhythm/README.md"
+      },
+      {
+        "label": "Hide the launch",
+        "substrate": "Inside the repeating rhythm, 32 distinguishes two contacts, a and b. Two consecutive receipts make a double.",
+        "observer": "32 · who paid next",
+        "clock": "If doubles begin four or eight entries apart, spend one. If twelve apart, take the next four isolated receipts and compare their two pairs.",
+        "reading": "Each pair uses both contacts. The table needs eleven entries here. With preparation complete before launch, 34 entries anywhere in the discharge suffice.",
+        "values": [
+          {
+            "label": "a b then a b",
+            "value": "Spend 2"
+          },
+          {
+            "label": "a b then b a",
+            "value": "Spend 0"
+          },
+          {
+            "label": "Tested releases",
+            "value": "150"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/2eb4a4d4bc64cb509a3c4b31164dede41a2661d6/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/rhythm/RELATIVE.md"
+      },
+      {
+        "label": "Watch for the first change",
+        "substrate": "Now load 576 at each source. Add one grant at 37 after its 73rd new receipt. Compare each detector to a copy without that extra grant.",
+        "observer": "32 and 33 · postings since launch",
+        "clock": "The first sign change depends on the preparation. After a prior grant at 37, the extra grant shows up only at 33 through posting 288.",
+        "reading": "All 72 comparisons match. The shift includes handling. Neither a travel speed nor a frequency tied to rest energy follows.",
+        "values": [
+          {
+            "label": "Nothing prepared",
+            "value": "32 at 150"
+          },
+          {
+            "label": "34 prepared",
+            "value": "32 at 158"
+          },
+          {
+            "label": "37 prepared",
+            "value": "33 at 158"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/2eb4a4d4bc64cb509a3c4b31164dede41a2661d6/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/rhythm/ARRIVAL.md"
       }
     ],
     "payments": [
