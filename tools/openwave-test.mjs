@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
 import {entryHref, openwaveCases, viewNamed} from '../docs/player/registry.js';
 
-const ledgerSizes = new Map([['joint-bill', 9], ['signal-balance', 28]]);
+const ledgerSizes = new Map([['joint-bill', 9], ['signal-balance', 28], ['blind-switch', 17]]);
 
 function checkLedger({id, payments}) {
   assert.equal(payments.length, ledgerSizes.get(id), id + ' ledger size');

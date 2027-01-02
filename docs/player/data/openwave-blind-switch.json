@@ -1,0 +1,368 @@
+[
+  {
+    "id": "blind-switch",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "title": "Can 0 switch on a comparison without knowing either choice?",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3b11f682785a62f608a43c0d828d128c2a4caffa/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/switch/BLIND.md",
+    "preparation": "Workers 34 and 37 each receive an early or late grant. A separate operator at 0 changes when worker 31 can tell whether the choices match.",
+    "scope": "A controlled test on opening 1744. The laboratory supplies the appointments and grants. Each observer counts its own receipts.",
+    "frames": [
+      {
+        "label": "Choose two appointments",
+        "substrate": "On Level 0, opening 1744, let 37 pay once to collection, then 34. Set aside one grant for each as the next round begins.",
+        "observer": "34 and 37 · local receipts",
+        "clock": "Each worker gets its last grant early or late on its own receipt counter. Try all four combinations.",
+        "reading": "Matching means both early or both late. The workers need no shared clock.",
+        "values": [
+          {
+            "label": "Worker",
+            "value": "Early / late"
+          },
+          {
+            "label": "34",
+            "value": "2 / 4"
+          },
+          {
+            "label": "37",
+            "value": "1 / 4"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3b11f682785a62f608a43c0d828d128c2a4caffa/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/switch/BLIND_PLAN.md"
+      },
+      {
+        "label": "Let 0 set the switch",
+        "substrate": "At worker 0 the operator adds two grants after its second new receipt. Repeat with the same grants one receipt later.",
+        "observer": "0 · switch operator",
+        "clock": "At either setting compare every signed entry at 0 through both closing batches. Include the record of its grants.",
+        "reading": "Worker 0 can tell which setting it used. Its own book reveals neither appointment.",
+        "values": [
+          {
+            "label": "Settings",
+            "value": "2 or 3"
+          },
+          {
+            "label": "Inputs per setting",
+            "value": "4"
+          },
+          {
+            "label": "Books at 0 per setting",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Read both sides of the payment",
+        "substrate": "Use the second receipt at 0 and two early appointments. In Payments, follow 31’s first 17 entries in order.",
+        "observer": "31 · ordinary payer priority",
+        "clock": "Count both issues and receipts. The first 15 entries agree across all four choices. Entry 16 reveals whether the appointments match.",
+        "reading": "On a match, 31 pays 36 before hearing from 36. On a difference the order reverses. Listing only the incoming payers hides the distinction.",
+        "values": [
+          {
+            "label": "Starting credit",
+            "value": "77"
+          },
+          {
+            "label": "Entry 16",
+            "value": "To 36"
+          },
+          {
+            "label": "Entry 17",
+            "value": "From 36"
+          },
+          {
+            "label": "New credit",
+            "value": "86"
+          }
+        ]
+      },
+      {
+        "label": "Wait one more receipt",
+        "substrate": "Let 0 act at receipt 3. Keep both workers’ appointment choices and the total funding unchanged.",
+        "observer": "31 · signed payments",
+        "clock": "Worker 31 now receives from 36 at entry 16 on all four trials. The signed payments stay identical through both closing batches.",
+        "reading": "Under reversed priority the first distinction comes at entry 15. This compares signed payments only.",
+        "values": [
+          {
+            "label": "Ordinary · first difference",
+            "value": "16"
+          },
+          {
+            "label": "Reversed · first difference",
+            "value": "15"
+          },
+          {
+            "label": "Late setting · distinct books",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Check what each side knows",
+        "substrate": "Give both matching choices equal weight. Do the same for the two differing choices. Keep 0’s setting fixed.",
+        "observer": "7 and 37 · signed payments",
+        "clock": "Worker 7 can identify 34’s choice. Worker 37 knows its own. Each sees the same two signed pages equally often in both groups.",
+        "reading": "Together they can compare choices directly. The laboratory supplies the balance between trials.",
+        "values": [
+          {
+            "label": "Each side · early",
+            "value": "1 in 2"
+          },
+          {
+            "label": "Each side · late",
+            "value": "1 in 2"
+          },
+          {
+            "label": "Together",
+            "value": "Match or differ"
+          }
+        ]
+      },
+      {
+        "label": "Check the clock marks too",
+        "substrate": "Each arrival carries the latest credits known for 0 and 11. The journal at 31 omits the history of those two numbers.",
+        "observer": "31 · a richer instrument",
+        "clock": "At the later setting, 31 could sample the marks on receipts 6 and 7. They distinguish three cases even though all signed payments agree.",
+        "reading": "The best guess about agreement improves from one half to three quarters. Observer 0 still has no information about the choices.",
+        "values": [
+          {
+            "label": "Only signed entries",
+            "value": "2 of 4"
+          },
+          {
+            "label": "With marks",
+            "value": "3 of 4"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3b11f682785a62f608a43c0d828d128c2a4caffa/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/switch/FRONTS.md"
+      },
+      {
+        "label": "Ask two questions with one instrument",
+        "substrate": "At 9 the same 42 signed entries occur in every round. Save the latest credit of 0 on receipts 3 and 13. Take the difference.",
+        "observer": "9 · a difference of 13 or 14",
+        "clock": "When 0 acts on 2, a difference of 14 means the choices match. When 0 acts on 3, it means 34 chose early. Otherwise the difference is 13.",
+        "reading": "In the first round, 9 starts this comparison at 102. Workers 24 and 27 receive the same final mark in turn.",
+        "values": [
+          {
+            "label": "Match, 0 acts on 2",
+            "value": "116"
+          },
+          {
+            "label": "Differ, 0 acts on 2",
+            "value": "115"
+          },
+          {
+            "label": "34 early, 0 acts on 3",
+            "value": "116"
+          },
+          {
+            "label": "34 late, 0 acts on 3",
+            "value": "115"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3b11f682785a62f608a43c0d828d128c2a4caffa/model/candidate_laws/level_indexed_repair/openwave/anchor_test/full_opening/exits/switch/RELAY.md"
+      },
+      {
+        "label": "Try every next choice",
+        "substrate": "Run every ordered pair of the eight settings without resetting the workers. Repeat with reversed payer priority.",
+        "observer": "31 · two successive comparisons",
+        "clock": "Close each round with grants at 0 and 1, then a final pulse at 1. The original probe at 26 gives the same signed record after every pair.",
+        "reading": "This tests a paid comparison of local timing. Ordinary transfers explain it. No quantum phase, rest frequency or wave speed is measured.",
+        "values": [
+          {
+            "label": "Ordered pairs",
+            "value": "128"
+          },
+          {
+            "label": "Comparisons",
+            "value": "256"
+          },
+          {
+            "label": "Issues per comparison",
+            "value": "762"
+          },
+          {
+            "label": "Unchanged probes",
+            "value": "128"
+          }
+        ]
+      }
+    ],
+    "payments": [
+      {
+        "from": 28,
+        "to": 31,
+        "door": 2,
+        "ordinal": 27,
+        "sendEntry": 157,
+        "receiveEntry": 158,
+        "sendCredit": 77,
+        "receiveCredit": 78
+      },
+      {
+        "from": 36,
+        "to": 31,
+        "door": 0,
+        "ordinal": 20,
+        "sendEntry": 113,
+        "receiveEntry": 159,
+        "sendCredit": 54,
+        "receiveCredit": 79
+      },
+      {
+        "from": 31,
+        "to": 28,
+        "door": 0,
+        "ordinal": 27,
+        "sendEntry": 160,
+        "receiveEntry": 158,
+        "sendCredit": 79,
+        "receiveCredit": 78
+      },
+      {
+        "from": 31,
+        "to": 36,
+        "door": 1,
+        "ordinal": 28,
+        "sendEntry": 161,
+        "receiveEntry": 115,
+        "sendCredit": 79,
+        "receiveCredit": 55
+      },
+      {
+        "from": 28,
+        "to": 31,
+        "door": 2,
+        "ordinal": 28,
+        "sendEntry": 163,
+        "receiveEntry": 162,
+        "sendCredit": 80,
+        "receiveCredit": 80
+      },
+      {
+        "from": 36,
+        "to": 31,
+        "door": 0,
+        "ordinal": 21,
+        "sendEntry": 118,
+        "receiveEntry": 163,
+        "sendCredit": 56,
+        "receiveCredit": 81
+      },
+      {
+        "from": 31,
+        "to": 18,
+        "door": 2,
+        "ordinal": 28,
+        "sendEntry": 164,
+        "receiveEntry": 190,
+        "sendCredit": 81,
+        "receiveCredit": 94
+      },
+      {
+        "from": 31,
+        "to": 28,
+        "door": 0,
+        "ordinal": 28,
+        "sendEntry": 165,
+        "receiveEntry": 164,
+        "sendCredit": 81,
+        "receiveCredit": 81
+      },
+      {
+        "from": 18,
+        "to": 31,
+        "door": 1,
+        "ordinal": 33,
+        "sendEntry": 193,
+        "receiveEntry": 166,
+        "sendCredit": 95,
+        "receiveCredit": 82
+      },
+      {
+        "from": 31,
+        "to": 36,
+        "door": 1,
+        "ordinal": 29,
+        "sendEntry": 167,
+        "receiveEntry": 119,
+        "sendCredit": 82,
+        "receiveCredit": 57
+      },
+      {
+        "from": 28,
+        "to": 31,
+        "door": 2,
+        "ordinal": 29,
+        "sendEntry": 169,
+        "receiveEntry": 168,
+        "sendCredit": 83,
+        "receiveCredit": 83
+      },
+      {
+        "from": 31,
+        "to": 18,
+        "door": 2,
+        "ordinal": 29,
+        "sendEntry": 169,
+        "receiveEntry": 196,
+        "sendCredit": 83,
+        "receiveCredit": 97
+      },
+      {
+        "from": 18,
+        "to": 31,
+        "door": 1,
+        "ordinal": 34,
+        "sendEntry": 200,
+        "receiveEntry": 170,
+        "sendCredit": 99,
+        "receiveCredit": 84
+      },
+      {
+        "from": 31,
+        "to": 28,
+        "door": 0,
+        "ordinal": 29,
+        "sendEntry": 171,
+        "receiveEntry": 170,
+        "sendCredit": 84,
+        "receiveCredit": 84
+      },
+      {
+        "from": 18,
+        "to": 31,
+        "door": 1,
+        "ordinal": 35,
+        "sendEntry": 205,
+        "receiveEntry": 172,
+        "sendCredit": 101,
+        "receiveCredit": 85
+      },
+      {
+        "from": 31,
+        "to": 36,
+        "door": 1,
+        "ordinal": 30,
+        "sendEntry": 173,
+        "receiveEntry": 124,
+        "sendCredit": 85,
+        "receiveCredit": 60
+      },
+      {
+        "from": 36,
+        "to": 31,
+        "door": 0,
+        "ordinal": 22,
+        "sendEntry": 125,
+        "receiveEntry": 174,
+        "sendCredit": 60,
+        "receiveCredit": 86
+      }
+    ],
+    "paymentsLayout": "ledger",
+    "paymentsLabel": "Worker 31’s first 17 entries with both appointments early and 0 acting at receipt 2. Entries and credits include settlement. Compare payments 16 and 17."
+  }
+]
