@@ -1,0 +1,155 @@
+[
+  {
+    "id": "turn-pair",
+    "title": "Can two payments switch a distant rhythm and predict the next price?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/12f03f01c8206a6c06d9e6ce261a5397f8c82d64/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/TURN_PAIR.md",
+    "preparation": "Opening 3 on two bounded Level 202 patches and a complete Level 5 sphere. On the patch, 65176 chooses when to pay 65165, who immediately pays 65166. No extra grants or further drive.",
+    "scope": "The clocks count local arrivals. Separate copies measure the prices. A free response follows the timed preparation. Its phase and costs alone give neither a rest energy nor a matter dispersion law.",
+    "paymentsLabel": "The early pulse on the first Level 202 patch. Both observers use funds already available. Counts start at the opening.",
+    "payments": [
+      {
+        "from": 65176,
+        "to": 65165,
+        "sendEntry": 18,
+        "receiveEntry": 17,
+        "sendCredit": 9,
+        "receiveCredit": 9,
+        "door": 0,
+        "ordinal": 3
+      },
+      {
+        "from": 65165,
+        "to": 65166,
+        "sendEntry": 18,
+        "receiveEntry": 20,
+        "sendCredit": 9,
+        "receiveCredit": 10,
+        "door": 1,
+        "ordinal": 3
+      }
+    ],
+    "frames": [
+      {
+        "label": "Choose the launch",
+        "substrate": "Run the same two payments once, early or late. Then leave the system to settle.",
+        "observer": "65176 and 65165",
+        "clock": "Trigger on 65176’s own receipt count. Check both ends of each payment.",
+        "reading": "The same two neighbours receive the payments in the same order. Only the launch count is chosen.",
+        "values": [
+          {
+            "label": "Early receipt",
+            "value": "9"
+          },
+          {
+            "label": "Late receipt",
+            "value": "12"
+          },
+          {
+            "label": "First receiver",
+            "value": "65165"
+          },
+          {
+            "label": "Second receiver",
+            "value": "65166"
+          }
+        ]
+      },
+      {
+        "label": "Read four marks",
+        "substrate": "At 65180 label payments from 65157 as P and from 65171 as S. The two payers keep identical payment histories across the early and late copies.",
+        "observer": "65180",
+        "clock": "Read P5, S5, P6 and S6. Write one if 65183 also pays in the same intake.",
+        "reading": "The early and late shots give opposite phases. Omitting the pulse or firing twice gives different words.",
+        "values": [
+          {
+            "label": "Early",
+            "value": "0011"
+          },
+          {
+            "label": "Late",
+            "value": "1100"
+          },
+          {
+            "label": "No pulse",
+            "value": "1010"
+          },
+          {
+            "label": "Both",
+            "value": "0101"
+          }
+        ]
+      },
+      {
+        "label": "Price the two marks",
+        "substrate": "Stop separate copies after the fifth P and S intakes. At 65176 buy twelve jobs on each copy.",
+        "observer": "65176",
+        "clock": "Count the grants needed to finish each purchase.",
+        "reading": "The early shot saves one at P5 and costs one more at S5. The two prices sum to 21 on either schedule.",
+        "values": [
+          {
+            "label": "Early P5",
+            "value": "9"
+          },
+          {
+            "label": "Late P5",
+            "value": "10"
+          },
+          {
+            "label": "Early S5",
+            "value": "12"
+          },
+          {
+            "label": "Late S5",
+            "value": "11"
+          }
+        ]
+      },
+      {
+        "label": "Predict the next price",
+        "substrate": "Use the fifth S mark to predict what twelve jobs will cost after the sixth P mark.",
+        "observer": "65180 and 65176",
+        "clock": "Subtract the S5 bit at 65180 from ten. Compare with the next P purchase at 65176.",
+        "reading": "A one predicts a saving of one grant. A zero predicts the full ten.",
+        "values": [
+          {
+            "label": "Early forecast",
+            "value": "10"
+          },
+          {
+            "label": "Early paid",
+            "value": "10"
+          },
+          {
+            "label": "Late forecast",
+            "value": "9"
+          },
+          {
+            "label": "Late paid",
+            "value": "9"
+          }
+        ]
+      },
+      {
+        "label": "Move the trigger earlier",
+        "substrate": "Include launches at receipts 3 and 6. Repeat the comparison at both receiving priorities on all three placements.",
+        "observer": "65180 and its Level 5 counterpart 2034",
+        "clock": "Use each S mark from the fifth onward to predict the next P price wherever both were tested.",
+        "reading": "Every held comparison agrees. These settings reuse one opening.",
+        "values": [
+          {
+            "label": "Held tests",
+            "value": "108"
+          },
+          {
+            "label": "Matches",
+            "value": "108"
+          }
+        ]
+      }
+    ]
+  }
+]
