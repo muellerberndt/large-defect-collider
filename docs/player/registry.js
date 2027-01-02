@@ -28,6 +28,7 @@ export const openwaveCases = [
   {id: 'resting-pair', file: 'resting-pair', revision: 'e481ec907', rows: ['OW-02', 'OW-03'], question: 'Can the price of two jobs predict a turn at U?'},
   {id: 'batch-test', file: 'batch-test', revision: '9cc133825', rows: ['OW-04'], question: 'Can split grants predict a single handoff?'},
   {id: 'two-payers', file: 'two-payers', revision: '7f842d2f1', rows: ['OW-03'], question: 'Can C identify five preparations from two receipts?'},
+  {id: 'two-sides', file: 'two-sides', revision: '7c529aa0f', rows: ['OW-03', 'OW-30'], question: 'Can one payment reveal what neither side can tell?'},
   {id: 'tracked-return', file: 'flight', rows: ['OW-03', 'OW-04', 'OW-26', 'OW-27', 'OW-30'], question: 'Which payment returns to observer 0 on the bounded Level 202 patch?'},
   {id: 'parked-charge', file: 'matter', revision: '1e1aeb234 / 4ad3c140c', rows: ['OW-01'], question: 'What can returning probes tell a paid junction about its source?'},
   {id: 'rest-energy', file: 'chamber', rows: ['OW-02'], question: 'What mass does the chamber infer from the kicks of a prepared wave?'},

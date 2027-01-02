@@ -1,0 +1,278 @@
+[
+  {
+    "id": "two-sides",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "title": "Can one payment reveal what neither side can tell?",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7c529aa0fafe052170a090aead569bbad973a5eb/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/price_current/resting_pair/rim/probe/RESULT.md",
+    "preparation": "A bounded Level 202 patch. Two lists give the same odds on either side alone. A joint test reads the difference between them.",
+    "scope": "OW-03 and OW-30 need phase measurements. This is a binary correlation. The laboratory supplies the equal weights. Two classical bits reproduce it. A free matter clock and its frequency–wavelength relation remain open.",
+    "frames": [
+      {
+        "label": "Prepare two lists",
+        "substrate": "On opening 54, add nine grants at the listed site. Leave A (64784) occupied or empty. Use each row once.",
+        "observer": "U · 65180",
+        "clock": "Stop a copy after the group containing P’s eighth or ninth payment to U. Call these marks P8 and P9.",
+        "reading": "The laboratory gives each row half the weight in its list. The preparations differ.",
+        "values": [
+          {
+            "label": "I · a",
+            "value": "62094, A, P9"
+          },
+          {
+            "label": "I · b",
+            "value": "64844, A, P8"
+          },
+          {
+            "label": "II · a",
+            "value": "64844, A, P9"
+          },
+          {
+            "label": "II · b",
+            "value": "64844, empty, P8"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7c529aa0fafe052170a090aead569bbad973a5eb/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/price_current/resting_pair/rim/probe/SIDES.md"
+      },
+      {
+        "label": "Listen on a free copy",
+        "substrate": "Let payments continue without intervention. Listen at the chosen payment from P (65157) and then at the next payment from S (65171).",
+        "observer": "U · 65180",
+        "clock": "Write 1 when C pays U alongside the signal and 0 otherwise. Read P first and S second.",
+        "reading": "C joins each signal half the time in either list. In list I the two answers agree. In list II they differ.",
+        "values": [
+          {
+            "label": "I · a",
+            "value": "00"
+          },
+          {
+            "label": "I · b",
+            "value": "11"
+          },
+          {
+            "label": "II · a",
+            "value": "01"
+          },
+          {
+            "label": "II · b",
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "label": "Ask each side alone",
+        "substrate": "On separate copies pause ordinary service at the P mark. Each letter offers one job, with no extra funds. Try X X C on the left and D D on the right.",
+        "observer": "C · 65183 and D · 65178",
+        "clock": "Write 1 if C pays D, then 1 if D’s second offer pays C. Write 0 for each no.",
+        "reading": "Each side says yes once in each list. The two answers differ in list I and agree in list II.",
+        "values": [
+          {
+            "label": "I · a",
+            "value": "10"
+          },
+          {
+            "label": "I · b",
+            "value": "01"
+          },
+          {
+            "label": "II · a",
+            "value": "11"
+          },
+          {
+            "label": "II · b",
+            "value": "00"
+          }
+        ]
+      },
+      {
+        "label": "Allow more questions",
+        "substrate": "Start fresh books. Offer jobs only to the four stations on the left or only to the three on the right. The other side can receive but cannot answer.",
+        "observer": "Observers on one side",
+        "clock": "Compare the available jobs and next doors. Each side has the same two starting conditions in either list.",
+        "reading": "Matching conditions give the same first reply and the same update. This holds for any sequence on one side, even if a reply determines the next offer. Earlier records could distinguish the lists.",
+        "values": [
+          {
+            "label": "Left · U X C H",
+            "value": "½ each"
+          },
+          {
+            "label": "Right · V Y D",
+            "value": "½ each"
+          }
+        ]
+      },
+      {
+        "label": "Ask both sides together",
+        "substrate": "On a new copy at the same P mark, offer jobs in order D D C X D C D. Continue after every refusal.",
+        "observer": "D · 65178",
+        "clock": "Keep just the last payment or refusal. Does the seventh request succeed?",
+        "reading": "D pays exactly when the isolated bits differ. The payment reads the relative sign of U’s two free answers. A payment means agreement (+1). A refusal means disagreement (−1).",
+        "values": [
+          {
+            "label": "I · a",
+            "value": "C"
+          },
+          {
+            "label": "I · b",
+            "value": "Y"
+          },
+          {
+            "label": "II · a",
+            "value": "Refusal"
+          },
+          {
+            "label": "II · b",
+            "value": "Refusal"
+          }
+        ]
+      },
+      {
+        "label": "Compare the two P9 stops",
+        "substrate": "Use row a from each list. U has the same earlier book on both trials. So does C. Only the site receiving nine grants changes.",
+        "observer": "U · 65180 and D · 65178",
+        "clock": "On stopped copies, read D’s last answer. On untouched copies, check whether C joins the next payment from S.",
+        "reading": "The different replies predict what U will hear. U need not learn either test result before S arrives.",
+        "values": [
+          {
+            "label": "I · D’s reply",
+            "value": "C"
+          },
+          {
+            "label": "I · C with S",
+            "value": "No"
+          },
+          {
+            "label": "II · D’s reply",
+            "value": "Refusal"
+          },
+          {
+            "label": "II · C with S",
+            "value": "Yes"
+          }
+        ]
+      },
+      {
+        "label": "Trace a success",
+        "substrate": "Use list I, row b. X pays C on request four. D refuses request five. C then pays D and D can pay Y.",
+        "observer": "D · 65178 and Y · 65163",
+        "clock": "Open Matched payments to follow five transfers. D and Y record the last transfer in separate books.",
+        "reading": "The two entries describe the same payment. Each credit count belongs to its own station.",
+        "values": [
+          {
+            "label": "D’s entry",
+            "value": "49"
+          },
+          {
+            "label": "D’s credit",
+            "value": "24"
+          },
+          {
+            "label": "Y’s entry",
+            "value": "49"
+          },
+          {
+            "label": "Y’s credit",
+            "value": "25"
+          }
+        ]
+      },
+      {
+        "label": "Swap two requests",
+        "substrate": "Exchange requests five and six. The order is now D D C X C D D.",
+        "observer": "D · 65178",
+        "clock": "Count successful final payments on opening 54. Each list contains two trials.",
+        "reading": "D spends any returned payment before the final request. All four trials end in refusal.",
+        "values": [
+          {
+            "label": "Original · I",
+            "value": "2 of 2"
+          },
+          {
+            "label": "Original · II",
+            "value": "0 of 2"
+          },
+          {
+            "label": "Swap · I",
+            "value": "0 of 2"
+          },
+          {
+            "label": "Swap · II",
+            "value": "0 of 2"
+          }
+        ]
+      },
+      {
+        "label": "Carry the table forward",
+        "substrate": "Choose the four preparations on opening 54. Before testing 71 and 84, fix the marks, offers and predictions.",
+        "observer": "U, C and D",
+        "clock": "Compare the free pair, both isolated replies, the joint payment and the swapped order.",
+        "reading": "All eight further trials agree. The seven stations repeat their local payment conditions even though V’s earlier book differs. All three openings came from an earlier selection.",
+        "values": [
+          {
+            "label": "Opening 71",
+            "value": "4 of 4"
+          },
+          {
+            "label": "Opening 84",
+            "value": "4 of 4"
+          }
+        ]
+      }
+    ],
+    "payments": [
+      {
+        "from": 65178,
+        "to": 65183,
+        "door": 1,
+        "ordinal": 8,
+        "sendEntry": 47,
+        "receiveEntry": 43,
+        "sendCredit": 23,
+        "receiveCredit": 22
+      },
+      {
+        "from": 65183,
+        "to": 65176,
+        "door": 2,
+        "ordinal": 8,
+        "sendEntry": 44,
+        "receiveEntry": 45,
+        "sendCredit": 22,
+        "receiveCredit": 24
+      },
+      {
+        "from": 65176,
+        "to": 65183,
+        "door": 1,
+        "ordinal": 8,
+        "sendEntry": 46,
+        "receiveEntry": 45,
+        "sendCredit": 24,
+        "receiveCredit": 23
+      },
+      {
+        "from": 65183,
+        "to": 65178,
+        "door": 0,
+        "ordinal": 8,
+        "sendEntry": 46,
+        "receiveEntry": 48,
+        "sendCredit": 23,
+        "receiveCredit": 24
+      },
+      {
+        "from": 65178,
+        "to": 65163,
+        "door": 2,
+        "ordinal": 9,
+        "sendEntry": 49,
+        "receiveEntry": 49,
+        "sendCredit": 24,
+        "receiveCredit": 25
+      }
+    ],
+    "paymentsLabel": "Opening 54, list I, row b. Follow requests 2, 3, 4, 6 and 7. The first goes to station 65173 outside this route. D refuses the fifth."
+  }
+]
