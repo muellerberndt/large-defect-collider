@@ -1,0 +1,107 @@
+[
+  {
+    "id": "last-issue",
+    "title": "Can 19 recover the phase when the report stays flat?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f13e8744faf3f397cb49ff0d90bb015b97b98056/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/LAST_ISSUE.md",
+    "preparation": "Bounded Level 202, seed 1486. Take direct hold in the six-unit test. At relay 8 compare thresholds 114 and 115. Match signed payments in all eight books.",
+    "scope": "The comparison uses shared local orders. It does not give an elapsed flight time. The pooled reading also fails on some later probes.",
+    "frames": [
+      {
+        "label": "Predict one more issue",
+        "substrate": "Compare paying 23 and paying 3. Count receipts between the two payments.",
+        "observer": "10",
+        "clock": "At receipt 54, take the last four complete gaps. Subtract the common gap from three and halve the result.",
+        "reading": "The second return at 19 should have a later payment from 40 in its past. This prediction uses the phase alone.",
+        "values": [
+          {
+            "label": "Gap",
+            "value": "1"
+          },
+          {
+            "label": "Increase",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Check the two reports",
+        "substrate": "Keep 40 registered with 19. Change only when 8 buys one more unit.",
+        "observer": "19",
+        "clock": "Read the counts of receipts at 40 carried on returns 41 and 42.",
+        "reading": "The increase disappears at threshold 115. All of 19’s own payments and both measured purchase limits agree.",
+        "values": [
+          {
+            "label": "114 first",
+            "value": "40"
+          },
+          {
+            "label": "114 next",
+            "value": "41"
+          },
+          {
+            "label": "115 first",
+            "value": "40"
+          },
+          {
+            "label": "115 next",
+            "value": "40"
+          }
+        ]
+      },
+      {
+        "label": "Trace both returns",
+        "substrate": "Follow matched payments backwards in the shared books. A working issue is the third payment of a turn at 40.",
+        "observer": "19 and 40",
+        "clock": "Find the last working issue from 40 that can reach each return. Count issues from one.",
+        "reading": "Both histories gain one working issue. The earlier phase prediction survives.",
+        "values": [
+          {
+            "label": "114 first",
+            "value": "78"
+          },
+          {
+            "label": "114 next",
+            "value": "79"
+          },
+          {
+            "label": "115 first",
+            "value": "78"
+          },
+          {
+            "label": "115 next",
+            "value": "79"
+          }
+        ]
+      },
+      {
+        "label": "Locate the missing receipt",
+        "substrate": "At 40 every turn’s issue precedes the receipt on that turn. Check the local position of receipt 41.",
+        "observer": "40",
+        "clock": "Compare the turn of that receipt with the two working issues.",
+        "reading": "Only the earlier probe puts receipt 41 between the issues. The issue prediction passed all fresh central tests. At threshold 116 the eight switches via 3 failed.",
+        "values": [
+          {
+            "label": "114 turn",
+            "value": "78"
+          },
+          {
+            "label": "115 turn",
+            "value": "79"
+          },
+          {
+            "label": "Fresh tests",
+            "value": "64"
+          },
+          {
+            "label": "Misses at 116",
+            "value": "8"
+          }
+        ]
+      }
+    ]
+  }
+]

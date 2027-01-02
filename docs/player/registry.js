@@ -275,6 +275,7 @@ export const openwaveCases = [
   {id: 'two-optical-catches', file: 'followups', revision: 'ca5ace46e', rows: ['OW-02', 'OW-09'], question: 'What can the other optical catch pay?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'two-clock-bits', file: 'phases', group: '2b', revision: 'b25459a3f', rows: ['OW-26', 'OW-27'], question: 'How much must observer 186 remember from one clock report?'},
+  {id: 'last-issue', file: 'lastissue', revision: 'f13e8744f', rows: ['OW-03', 'OW-27'], question: 'Can 19 recover the phase when the report stays flat?'},
   {id: 'six-units', file: 'six', revision: '035836319', rows: ['OW-03'], question: 'Can one payment reveal a phase hidden from 19?'},
   {id: 'three-registers', file: 'six', revision: '035836319', rows: ['OW-03'], question: 'Can one observer recover both report streams?'},
   {id: 'fourth-square', file: 'six', revision: '035836319', rows: ['OW-02', 'OW-03'], question: 'Can three counts around the ring predict a fourth?'},
