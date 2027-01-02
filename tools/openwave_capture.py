@@ -13,7 +13,7 @@ from openwave_flight import frame
 from openwave_reflection import reader
 from openwave_six_receipts import payment
 
-REV = "4acebdf40a046a60a10a96039f53155c8b26f533"
+REV = "e7e72e3fb37ed2ea09f8d4e1a420804d2d74e384"
 SOURCE = f"https://github.com/FloatingPragma/observer-patch-holography/blob/{REV}/model/candidate_laws/level_indexed_repair/{PASSIVE}/CAPTURE.md"
 OUT = Path(__file__).resolve().parents[1] / "docs/player/data/openwave-capture.json"
 DIGEST = "91ea389f8cf1d8dd523b89828445dcea7526c93e23ed41a4ed4b254df80e47ed"
@@ -101,6 +101,23 @@ def limits(g, here):
                 plan
             )
     assert matches == {23: 12, 25: 12, 26: 16}
+    advance = reader(here / "advance_price.py")
+    purchases, v_changes, u_changes = advance["verify"]()
+    delayed = json.loads(decompress(advance["FILE"].read_bytes()))
+    (example,) = [
+        trials
+        for level, rev, priority, plan, (_, trials), _ in delayed[0]
+        if (level, rev, priority, plan) == (202, False, 0, "56")
+    ]
+    chart, roles = g["layout"](202, 0)
+    u, _, _, _, v, y = roles[:6]
+    example_jobs = []
+    for _, pos, sale, books in example[:2]:
+        cut = advance["unpack"](roles, books, pos)
+        (_, at_d), tickets = advance["job"](chart, roles, cut, sale, 12)
+        assert next(t for t in tickets if t[1] == u)[5] == 36
+        example_jobs.append((g["issues"](cut[v]), g["issues"](cut[y]), at_d))
+    assert example_jobs == [(36, 35, 1), (37, 36, 0)]
     return [
         frame(
             "Restore all seven buyers",
@@ -125,6 +142,28 @@ def limits(g, here):
             "The larger preparation recovers four missed prices. Bringing the edge inward fails to move the first error earlier.",
             *((f"Radius {r}", matches[r]) for r in (23, 25, 26)),
             ("Tests each", 16),
+        ),
+        frame(
+            "Move one grant earlier",
+            "Launch at receipts 15 and 18 on the radius 25 preparation. Give V one grant at S11 or P12. Both copies have it by P12.",
+            "V · 65166 and Y · 65163",
+            "Compare the two books just before the purchase. Only the early grant lets V make issue 37 and Y make issue 36 to D.",
+            "U’s book is identical through P12. C’s payment reaches U as receipt 36 on both copies. D saves one grant.",
+            ("Late V issues", example_jobs[0][0]),
+            ("Early V issues", example_jobs[1][0]),
+            ("Late D bill", example_jobs[0][2]),
+            ("Early D bill", example_jobs[1][2]),
+        ),
+        frame(
+            "Predict both bills",
+            "Test 60 preparations. Move V’s grant between two dates. Then give U a grant too and vary both dates independently.",
+            "C · 65183 and D · 65178",
+            "At S11 count units available at U and V including early grants. C needs help below two at U. D needs help below three at V.",
+            "Both rules hold. An extra payment by U can also change U’s own receipt number. A clock reading alone cannot set this price.",
+            ("V changes D", v_changes),
+            ("U changes C", u_changes),
+            ("Pairs each", len(delayed) * len(delayed[0])),
+            ("Purchases", purchases),
         ),
     ]
 

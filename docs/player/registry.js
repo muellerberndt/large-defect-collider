@@ -281,7 +281,7 @@ export const openwaveCases = [
   {id: 'three-probes', file: 'repeated', revision: 'd4bdb2f6a', rows: ['OW-02', 'OW-03'], question: 'Can 19 read the first and third reports while skipping the second?'},
   {id: 'first-job', file: 'first-job', revision: '55e922499', rows: ['OW-03', 'OW-30'], question: 'Can two paid returns predict a neighbour’s next eight readings?'},
   {id: 'joint-current', file: 'joint-current', revision: '4acebdf40', rows: ['OW-03', 'OW-30'], question: 'Do two loop currents turn together?'},
-  {id: 'capture', file: 'capture', revision: '4acebdf40', rows: ['OW-03', 'OW-30'], question: 'Can three buyers finish the same payment with fewer grants?'},
+  {id: 'capture', file: 'capture', revision: 'e7e72e3fb', rows: ['OW-03', 'OW-30'], question: 'Can three buyers finish the same payment with fewer grants?'},
   {id: 'upstream', file: 'upstream', revision: '00870c51b', rows: ['OW-03', 'OW-27'], question: 'Which two reports does H subtract?'},
   {id: 'command-transfer', file: 'upstream', revision: '00870c51b', rows: ['OW-03', 'OW-30'], question: 'Does a sign decay at the same rate as its square?'},
   {id: 'phase-power', file: 'phase-pair', revision: '596b5d790', rows: ['OW-03', 'OW-30'], question: 'Can a neighbour see a signal without learning its sign?'},

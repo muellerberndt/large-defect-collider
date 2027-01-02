@@ -6,7 +6,7 @@
       "OW-03",
       "OW-30"
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/4acebdf40a046a60a10a96039f53155c8b26f533/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/CAPTURE.md",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e7e72e3fb37ed2ea09f8d4e1a420804d2d74e384/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/CAPTURE.md",
     "preparation": "Opening 3 on a bounded Level 202 patch. At 65176’s receipt 9 or 12, launch a two-payment pulse. Try neither, early, late and both. Use a fresh copy at each mark on U’s book.",
     "scope": "These prices measure the grants needed for a particular purchase. The three buyers finish with matching doors and one resident each. Their savings depend on which jobs are included. No universal rest energy follows.",
     "paymentsLabel": "At the fifth mark with both pulses, D pays C and C later pays U. Both payments belong to the same purchase. Neither needs a grant.",
@@ -201,6 +201,56 @@
           {
             "label": "Tests each",
             "value": "16"
+          }
+        ]
+      },
+      {
+        "label": "Move one grant earlier",
+        "substrate": "Launch at receipts 15 and 18 on the radius 25 preparation. Give V one grant at S11 or P12. Both copies have it by P12.",
+        "observer": "V · 65166 and Y · 65163",
+        "clock": "Compare the two books just before the purchase. Only the early grant lets V make issue 37 and Y make issue 36 to D.",
+        "reading": "U’s book is identical through P12. C’s payment reaches U as receipt 36 on both copies. D saves one grant.",
+        "values": [
+          {
+            "label": "Late V issues",
+            "value": "36"
+          },
+          {
+            "label": "Early V issues",
+            "value": "37"
+          },
+          {
+            "label": "Late D bill",
+            "value": "1"
+          },
+          {
+            "label": "Early D bill",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Predict both bills",
+        "substrate": "Test 60 preparations. Move V’s grant between two dates. Then give U a grant too and vary both dates independently.",
+        "observer": "C · 65183 and D · 65178",
+        "clock": "At S11 count units available at U and V including early grants. C needs help below two at U. D needs help below three at V.",
+        "reading": "Both rules hold. An extra payment by U can also change U’s own receipt number. A clock reading alone cannot set this price.",
+        "values": [
+          {
+            "label": "V changes D",
+            "value": "32"
+          },
+          {
+            "label": "U changes C",
+            "value": "24"
+          },
+          {
+            "label": "Pairs each",
+            "value": "60"
+          },
+          {
+            "label": "Purchases",
+            "value": "360"
           }
         ]
       }
