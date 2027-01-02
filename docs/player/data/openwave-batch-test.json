@@ -1,0 +1,565 @@
+[
+  {
+    "id": "batch-test",
+    "title": "Can split grants predict a single handoff?",
+    "rows": [
+      "OW-04"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/9cc1338253f21358a95134d43ef8ad57a65ef3e0/model/candidate_laws/level_indexed_repair/openwave/free_persistence/batches/README.md",
+    "preparation": "Whole Level 0 sphere, seed 5007, ordinary receipt order. Begin with all balances zero and worker 0 ready at door 1. Fund only 0.",
+    "scope": "OW-04 tests whether one extra job can travel without splitting. This replay checks known routes. Local payment counts set no lifetime or particle identity.",
+    "payments": [
+      {
+        "from": 0,
+        "to": 3,
+        "door": 0,
+        "ordinal": 35,
+        "sendEntry": 206,
+        "sendCredit": 101,
+        "receiveEntry": 198,
+        "receiveCredit": 98
+      },
+      {
+        "from": 3,
+        "to": 12,
+        "door": 1,
+        "ordinal": 34,
+        "sendEntry": 199,
+        "sendCredit": 98,
+        "receiveEntry": 186,
+        "receiveCredit": 92
+      },
+      {
+        "from": 12,
+        "to": 15,
+        "door": 2,
+        "ordinal": 32,
+        "sendEntry": 187,
+        "sendCredit": 92,
+        "receiveEntry": 184,
+        "receiveCredit": 91
+      },
+      {
+        "from": 15,
+        "to": 10,
+        "door": 2,
+        "ordinal": 32,
+        "sendEntry": 185,
+        "sendCredit": 91,
+        "receiveEntry": 196,
+        "receiveCredit": 97
+      },
+      {
+        "from": 10,
+        "to": 19,
+        "door": 1,
+        "ordinal": 34,
+        "sendEntry": 197,
+        "sendCredit": 97,
+        "receiveEntry": 186,
+        "receiveCredit": 92
+      },
+      {
+        "from": 19,
+        "to": 10,
+        "door": 0,
+        "ordinal": 32,
+        "sendEntry": 187,
+        "sendCredit": 92,
+        "receiveEntry": 198,
+        "receiveCredit": 98
+      },
+      {
+        "from": 10,
+        "to": 1,
+        "door": 2,
+        "ordinal": 34,
+        "sendEntry": 199,
+        "sendCredit": 98,
+        "receiveEntry": 202,
+        "receiveCredit": 100
+      },
+      {
+        "from": 1,
+        "to": 4,
+        "door": 2,
+        "ordinal": 35,
+        "sendEntry": 203,
+        "sendCredit": 100,
+        "receiveEntry": 200,
+        "receiveCredit": 99
+      },
+      {
+        "from": 4,
+        "to": 1,
+        "door": 0,
+        "ordinal": 34,
+        "sendEntry": 201,
+        "sendCredit": 99,
+        "receiveEntry": 204,
+        "receiveCredit": 101
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "door": 0,
+        "ordinal": 35,
+        "sendEntry": 205,
+        "sendCredit": 101,
+        "receiveEntry": 196,
+        "receiveCredit": 97
+      },
+      {
+        "from": 2,
+        "to": 1,
+        "door": 2,
+        "ordinal": 34,
+        "sendEntry": 197,
+        "sendCredit": 97,
+        "receiveEntry": 206,
+        "receiveCredit": 102
+      },
+      {
+        "from": 1,
+        "to": 10,
+        "door": 1,
+        "ordinal": 35,
+        "sendEntry": 207,
+        "sendCredit": 102,
+        "receiveEntry": 200,
+        "receiveCredit": 99
+      },
+      {
+        "from": 10,
+        "to": 15,
+        "door": 0,
+        "ordinal": 34,
+        "sendEntry": 201,
+        "sendCredit": 99,
+        "receiveEntry": 186,
+        "receiveCredit": 92
+      },
+      {
+        "from": 15,
+        "to": 12,
+        "door": 0,
+        "ordinal": 32,
+        "sendEntry": 187,
+        "sendCredit": 92,
+        "receiveEntry": 188,
+        "receiveCredit": 93
+      },
+      {
+        "from": 12,
+        "to": 3,
+        "door": 0,
+        "ordinal": 32,
+        "sendEntry": 189,
+        "sendCredit": 93,
+        "receiveEntry": 200,
+        "receiveCredit": 99
+      },
+      {
+        "from": 3,
+        "to": 0,
+        "door": 2,
+        "ordinal": 34,
+        "sendEntry": 201,
+        "sendCredit": 99,
+        "receiveEntry": 207,
+        "receiveCredit": 102
+      },
+      {
+        "from": 0,
+        "to": 11,
+        "door": 1,
+        "ordinal": 36,
+        "sendEntry": 208,
+        "sendCredit": 102,
+        "receiveEntry": 202,
+        "receiveCredit": 100
+      },
+      {
+        "from": 11,
+        "to": 14,
+        "door": 0,
+        "ordinal": 35,
+        "sendEntry": 203,
+        "sendCredit": 100,
+        "receiveEntry": 188,
+        "receiveCredit": 93
+      },
+      {
+        "from": 14,
+        "to": 13,
+        "door": 0,
+        "ordinal": 32,
+        "sendEntry": 189,
+        "sendCredit": 93,
+        "receiveEntry": 184,
+        "receiveCredit": 91
+      },
+      {
+        "from": 13,
+        "to": 14,
+        "door": 2,
+        "ordinal": 32,
+        "sendEntry": 185,
+        "sendCredit": 91,
+        "receiveEntry": 190,
+        "receiveCredit": 94
+      },
+      {
+        "from": 14,
+        "to": 29,
+        "door": 1,
+        "ordinal": 33,
+        "sendEntry": 191,
+        "sendCredit": 94,
+        "receiveEntry": 160,
+        "receiveCredit": 79
+      },
+      {
+        "from": 29,
+        "to": 34,
+        "door": 1,
+        "ordinal": 28,
+        "sendEntry": 161,
+        "sendCredit": 79,
+        "receiveEntry": 112,
+        "receiveCredit": 55
+      },
+      {
+        "from": 34,
+        "to": 23,
+        "door": 0,
+        "ordinal": 20,
+        "sendEntry": 113,
+        "sendCredit": 55,
+        "receiveEntry": 160,
+        "receiveCredit": 79
+      },
+      {
+        "from": 23,
+        "to": 12,
+        "door": 2,
+        "ordinal": 28,
+        "sendEntry": 161,
+        "sendCredit": 79,
+        "receiveEntry": 190,
+        "receiveCredit": 94
+      },
+      {
+        "from": 12,
+        "to": 23,
+        "door": 1,
+        "ordinal": 33,
+        "sendEntry": 191,
+        "sendCredit": 94,
+        "receiveEntry": 162,
+        "receiveCredit": 80
+      },
+      {
+        "from": 23,
+        "to": 20,
+        "door": 0,
+        "ordinal": 28,
+        "sendEntry": 163,
+        "sendCredit": 80,
+        "receiveEntry": 160,
+        "receiveCredit": 79
+      },
+      {
+        "from": 20,
+        "to": 7,
+        "door": 0,
+        "ordinal": 28,
+        "sendEntry": 161,
+        "sendCredit": 79,
+        "receiveEntry": 186,
+        "receiveCredit": 92
+      },
+      {
+        "from": 7,
+        "to": 2,
+        "door": 2,
+        "ordinal": 32,
+        "sendEntry": 187,
+        "sendCredit": 92,
+        "receiveEntry": 198,
+        "receiveCredit": 98
+      },
+      {
+        "from": 2,
+        "to": 7,
+        "door": 0,
+        "ordinal": 34,
+        "sendEntry": 199,
+        "sendCredit": 98,
+        "receiveEntry": 188,
+        "receiveCredit": 93
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "door": 0,
+        "ordinal": 32,
+        "sendEntry": 189,
+        "sendCredit": 93,
+        "receiveEntry": 184,
+        "receiveCredit": 91
+      },
+      {
+        "from": 8,
+        "to": 5,
+        "door": 0,
+        "ordinal": 32,
+        "sendEntry": 185,
+        "sendCredit": 91,
+        "receiveEntry": 200,
+        "receiveCredit": 99
+      },
+      {
+        "from": 5,
+        "to": 8,
+        "door": 2,
+        "ordinal": 34,
+        "sendEntry": 201,
+        "sendCredit": 99,
+        "receiveEntry": 186,
+        "receiveCredit": 92
+      },
+      {
+        "from": 8,
+        "to": 25,
+        "door": 1,
+        "ordinal": 32,
+        "sendEntry": 187,
+        "sendCredit": 92,
+        "receiveEntry": 156,
+        "receiveCredit": 77
+      },
+      {
+        "from": 25,
+        "to": 8,
+        "door": 2,
+        "ordinal": 27,
+        "sendEntry": 157,
+        "sendCredit": 77,
+        "receiveEntry": 188,
+        "receiveCredit": 93
+      },
+      {
+        "from": 8,
+        "to": 7,
+        "door": 2,
+        "ordinal": 32,
+        "sendEntry": 189,
+        "sendCredit": 93,
+        "receiveEntry": 190,
+        "receiveCredit": 94
+      },
+      {
+        "from": 7,
+        "to": 20,
+        "door": 1,
+        "ordinal": 33,
+        "sendEntry": 191,
+        "sendCredit": 94,
+        "receiveEntry": 162,
+        "receiveCredit": 80
+      },
+      {
+        "from": 20,
+        "to": 33,
+        "door": 1,
+        "ordinal": 28,
+        "sendEntry": 163,
+        "sendCredit": 80,
+        "receiveEntry": 112,
+        "receiveCredit": 55
+      },
+      {
+        "from": 33,
+        "to": 20,
+        "door": 2,
+        "ordinal": 20,
+        "sendEntry": 113,
+        "sendCredit": 55,
+        "receiveEntry": 164,
+        "receiveCredit": 81
+      },
+      {
+        "from": 20,
+        "to": 23,
+        "door": 2,
+        "ordinal": 28,
+        "sendEntry": 165,
+        "sendCredit": 81,
+        "receiveEntry": 164,
+        "receiveCredit": 81
+      },
+      {
+        "from": 23,
+        "to": 34,
+        "door": 1,
+        "ordinal": 28,
+        "sendEntry": 165,
+        "sendCredit": 81,
+        "receiveEntry": 114,
+        "receiveCredit": 56
+      },
+      {
+        "from": 34,
+        "to": 38,
+        "door": 1,
+        "ordinal": 20,
+        "sendEntry": 115,
+        "sendCredit": 56,
+        "receiveEntry": null,
+        "receiveCredit": null
+      }
+    ],
+    "paymentsLabel": "Follow the separate release from worker 0. Match each ticket by sender, door and ordinal. Each credit count belongs to its own worker. 38 denotes the collector.",
+    "frames": [
+      {
+        "label": "Split four grants",
+        "substrate": "Give worker 0 four grants at once. On a fresh copy give two, wait until payments stop, then give two more.",
+        "observer": "Worker 0 and its neighbours",
+        "clock": "Read 0’s payments in book order. The doors cycle from 1 to 2 to 0.",
+        "reading": "Both trials give the same three payments. The neighbours’ receipt books agree too. No payment returns to 0.",
+        "values": [
+          {
+            "label": "Four · payees",
+            "value": "11 → 5 → 3"
+          },
+          {
+            "label": "Two then two",
+            "value": "11 → 5 → 3"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/9cc1338253f21358a95134d43ef8ad57a65ef3e0/model/candidate_laws/level_indexed_repair/openwave/free_persistence/batches/PLAN.md"
+      },
+      {
+        "label": "Change the rule",
+        "substrate": "Try spending both units whenever the balance is two. Then try spending both only when door 0 is next. Leave every other response unchanged.",
+        "observer": "Worker 0",
+        "clock": "Count payments by 0 at clearance. Compare the same two funding plans.",
+        "reading": "The first change adds a fourth payment on the split. The door-specific change passes both tests.",
+        "values": [
+          {
+            "label": "Always · 4",
+            "value": "3"
+          },
+          {
+            "label": "Always · 2 + 2",
+            "value": "4"
+          },
+          {
+            "label": "Door 0 · 4",
+            "value": "3"
+          },
+          {
+            "label": "Door 0 · 2 + 2",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "label": "Stop after three",
+        "substrate": "Give three grants on each of two copies. On the second copy add one grant after clearance.",
+        "observer": "Worker 0 and its neighbours",
+        "clock": "Compare the original rule with the door-specific change. Three grants pay 11 and 5, leaving one unit with door 0 ready.",
+        "reading": "At balance two the original rule pays 3 once. The changed rule pays 3 and then 11. Only the first gives three payments in total.",
+        "values": [
+          {
+            "label": "Original · 3",
+            "value": "11 → 5"
+          },
+          {
+            "label": "Original · 3 + 1",
+            "value": "11 → 5 → 3"
+          },
+          {
+            "label": "Changed · 3",
+            "value": "11 → 5"
+          },
+          {
+            "label": "Changed · 3 + 1",
+            "value": "11 → 5 → 3 → 11"
+          }
+        ]
+      },
+      {
+        "label": "Test every door",
+        "substrate": "Repeat three and three plus one from every starting door at each worker. Use only the totals at clearance.",
+        "observer": "All 38 workers",
+        "clock": "Two payments leave the third door ready. Varying the start tests every possible next door.",
+        "reading": "If each worker uses the same response to balance and next door across trials, one unit stays quiet and two give one payment in every case.",
+        "values": [
+          {
+            "label": "Workers",
+            "value": "38"
+          },
+          {
+            "label": "Doors per worker",
+            "value": "3"
+          },
+          {
+            "label": "Cases matched",
+            "value": "114"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/9cc1338253f21358a95134d43ef8ad57a65ef3e0/model/candidate_laws/level_indexed_repair/openwave/free_persistence/batches/Batches.lean"
+      },
+      {
+        "label": "Make a free prediction",
+        "substrate": "Switch to the original settled sphere. Each worker has one unit. Give 0 one extra unit once. Follow the next door in each worker’s book.",
+        "observer": "Workers 0 and 3",
+        "clock": "0 pays at its credit 101. Worker 3 receives at its own credit 98.",
+        "reading": "Door 0 sends the extra payment to 3. Both record ticket 35. Worker 3 then pays 12. Open Matched payments to follow the entire release.",
+        "values": [
+          {
+            "label": "0’s entry",
+            "value": "206"
+          },
+          {
+            "label": "3’s entry",
+            "value": "198"
+          },
+          {
+            "label": "3’s next entry",
+            "value": "199"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/9cc1338253f21358a95134d43ef8ad57a65ef3e0/model/candidate_laws/level_indexed_repair/openwave/free_persistence/README.md"
+      },
+      {
+        "label": "Follow one job",
+        "substrate": "Predict a route from every starting worker on a fresh copy. After each receipt only the recipient can make the extra payment.",
+        "observer": "All 38 workers",
+        "clock": "Match each issue to its receipt until a worker pays the collector. Only the sender records that last payment.",
+        "reading": "All 38 routes agree. The release from 0 ends when worker 34 pays the collector. The number of payments varies with the start.",
+        "values": [
+          {
+            "label": "Routes matched",
+            "value": "38"
+          },
+          {
+            "label": "Issues from 0’s run",
+            "value": "41"
+          },
+          {
+            "label": "All issues",
+            "value": "1,879"
+          },
+          {
+            "label": "Range",
+            "value": "13–81"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/9cc1338253f21358a95134d43ef8ad57a65ef3e0/model/candidate_laws/level_indexed_repair/openwave/free_persistence/README.md"
+      }
+    ]
+  }
+]

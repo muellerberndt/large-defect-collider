@@ -26,6 +26,7 @@ export const openwaveCases = [
   {id: 'whole-book', file: 'whole-book', revision: '2e6cef663', rows: ['OW-03'], question: 'Can W’s identical books hide four different responses?'},
   {id: 'relative-jobs', file: 'relative-jobs', revision: '5bc4c15e4', rows: ['OW-03', 'OW-30'], question: 'Why can D pay after either launch but refuse after both?'},
   {id: 'resting-pair', file: 'resting-pair', revision: 'e481ec907', rows: ['OW-02', 'OW-03'], question: 'Can the price of two jobs predict a turn at U?'},
+  {id: 'batch-test', file: 'batch-test', revision: '9cc133825', rows: ['OW-04'], question: 'Can split grants predict a single handoff?'},
   {id: 'tracked-return', file: 'flight', rows: ['OW-03', 'OW-04', 'OW-26', 'OW-27', 'OW-30'], question: 'Which payment returns to observer 0 on the bounded Level 202 patch?'},
   {id: 'parked-charge', file: 'matter', revision: '1e1aeb234 / 4ad3c140c', rows: ['OW-01'], question: 'What can returning probes tell a paid junction about its source?'},
   {id: 'rest-energy', file: 'chamber', rows: ['OW-02'], question: 'What mass does the chamber infer from the kicks of a prepared wave?'},
