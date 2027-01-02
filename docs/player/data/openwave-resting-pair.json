@@ -1,0 +1,193 @@
+[
+  {
+    "id": "resting-pair",
+    "title": "Can the price of two jobs predict a turn at U?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e481ec9077bafe2e76459d4d94f34002c7bbd941/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/price_current/resting_pair/README.md",
+    "preparation": "Opening 54 on the first bounded Level 202 patch, ordinary receipt order. The experimenters chose these two sites after screening early currents.",
+    "scope": "The match through S10 was part of the selection. Grants measure work in a declared unit. This test identifies no particle, rest energy or universal clock rate.",
+    "frames": [
+      {
+        "label": "Buy two jobs",
+        "substrate": "To fill a site, have its neighbour pay through all three doors. Try neither site, either alone and both. Test each on fresh copies.",
+        "observer": "A · 64784 and B · 65248",
+        "clock": "Offer one or two grants each. At first service require one payment from A to 64881 and one from B to 65201.",
+        "reading": "Each filled site saves one grant on these two payments. The bill excludes preparation.",
+        "values": [
+          {
+            "label": "Neither",
+            "value": "4"
+          },
+          {
+            "label": "A alone",
+            "value": "3"
+          },
+          {
+            "label": "B alone",
+            "value": "3"
+          },
+          {
+            "label": "Both",
+            "value": "2"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e481ec9077bafe2e76459d4d94f34002c7bbd941/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/price_current/resting_pair/SECOND_PLAN.md"
+      },
+      {
+        "label": "Predict the turns",
+        "substrate": "On separate copies give all four preparations the same release budget. Let them run freely. For every grant saved, predict a quarter turn per mark.",
+        "observer": "U · 65180",
+        "clock": "Mark the ends of receipt groups from P and S in turn. P5 contains P’s fifth payment to U. S5 follows.",
+        "reading": "Read the two currents from 24 books as an arrow. By convention (1, 1) and (−1, −1) both point the same way as (1, 0).",
+        "values": [
+          {
+            "label": "Neither",
+            "value": "No turn"
+          },
+          {
+            "label": "A alone",
+            "value": "¼ turn"
+          },
+          {
+            "label": "B alone",
+            "value": "¼ turn"
+          },
+          {
+            "label": "Both",
+            "value": "½ turn"
+          }
+        ]
+      },
+      {
+        "label": "Read both currents",
+        "substrate": "Take the first four marks on the two single preparations. For each loop, count payments in one direction minus those in reverse since the previous mark.",
+        "observer": "U and the loop observers",
+        "clock": "Read left to right at P5, S5, P6 and S6. The rows show the two components separately.",
+        "reading": "Both singles start at (−1, 0) and turn a quarter turn each time. All four preparations follow their predicted patterns through S10.",
+        "values": [
+          {
+            "label": "A · loop 1",
+            "value": "−1 0 1 0"
+          },
+          {
+            "label": "A · loop 5",
+            "value": "0 −1 0 1"
+          },
+          {
+            "label": "B · loop 1",
+            "value": "−1 0 1 0"
+          },
+          {
+            "label": "B · loop 5",
+            "value": "0 −1 0 1"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e481ec9077bafe2e76459d4d94f34002c7bbd941/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/JOINT_CURRENT.md"
+      },
+      {
+        "label": "Compare neither and both",
+        "substrate": "Read the two currents together at the first two marks. Repeat for all six pairs of marks through S10.",
+        "observer": "U and the loop observers",
+        "clock": "The first entry counts loop 1 and the second counts loop 5.",
+        "reading": "With neither site filled the currents reverse together, keeping the detector direction fixed. With both filled only the first current reverses, giving a half turn.",
+        "values": [
+          {
+            "label": "Neither · P5",
+            "value": "(1, 1)"
+          },
+          {
+            "label": "Neither · S5",
+            "value": "(−1, −1)"
+          },
+          {
+            "label": "Both · P5",
+            "value": "(−1, 0)"
+          },
+          {
+            "label": "Both · S5",
+            "value": "(1, 0)"
+          }
+        ]
+      },
+      {
+        "label": "Keep watching",
+        "substrate": "Continue through S12 without changing the predictions. A single wrong component breaks the predicted pair.",
+        "observer": "U and the loop observers",
+        "clock": "Compare the first misses against the two predicted currents.",
+        "reading": "With neither filled the first miss is P11. A alone misses the raw pair at P12, though its arrow still matches. B alone and both match through S12.",
+        "values": [
+          {
+            "label": "Expected · P11",
+            "value": "(1, 1)"
+          },
+          {
+            "label": "Observed · P11",
+            "value": "(1, 2)"
+          },
+          {
+            "label": "Expected · P12",
+            "value": "(1, 0)"
+          },
+          {
+            "label": "Observed · P12",
+            "value": "(1, 1)"
+          }
+        ]
+      },
+      {
+        "label": "Check the outer books",
+        "substrate": "Take only the 30 workers with a link beyond the 166 enrolled workers. Count receipts from the 136 inside minus payments back to them.",
+        "observer": "30 outer workers",
+        "clock": "Close the count when the release clears, before replacing any missing units.",
+        "reading": "Each grant saved adds one to the net count. Replacing the missing units afterwards brings all four totals to 90. The directed payment totals then agree too.",
+        "values": [
+          {
+            "label": "Neither",
+            "value": "88"
+          },
+          {
+            "label": "A alone",
+            "value": "89"
+          },
+          {
+            "label": "B alone",
+            "value": "89"
+          },
+          {
+            "label": "Both",
+            "value": "90"
+          }
+        ]
+      },
+      {
+        "label": "Keep the bills fixed",
+        "substrate": "Use the original sites Y and H on opening 54, then A and B on opening 3. Each setup gives the same four bills and the same four outer counts.",
+        "observer": "U and the loop observers",
+        "clock": "Read the first two marks after filling one site. A one-grant saving predicts a quarter turn.",
+        "reading": "H alone gives a half turn. A alone on opening 3 leaves the detector direction fixed. The price alone cannot predict the motion across preparations.",
+        "values": [
+          {
+            "label": "H on 54 · P5",
+            "value": "(−1, 0)"
+          },
+          {
+            "label": "H on 54 · S5",
+            "value": "(1, 0)"
+          },
+          {
+            "label": "A on 3 · P5",
+            "value": "(1, 1)"
+          },
+          {
+            "label": "A on 3 · S5",
+            "value": "(−1, −1)"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e481ec9077bafe2e76459d4d94f34002c7bbd941/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/independent_time/price_current/resting_pair/PLAN.md"
+      }
+    ]
+  }
+]
